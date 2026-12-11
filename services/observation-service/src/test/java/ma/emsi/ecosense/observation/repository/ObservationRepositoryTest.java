@@ -77,8 +77,8 @@ class ObservationRepositoryTest {
 		station.setDataset(DatasetType.JENA_CLIMATE);
 		stations.save(station);
 
-		Variable temperature = variable("T", "degC", -50.0, 60.0);
-		Variable pressure = variable("p", "mbar", 800.0, 1100.0);
+		Variable temperature = variables.findByCode("T").orElseThrow();
+		Variable pressure = variables.findByCode("p").orElseThrow();
 
 		Sensor sensor = new Sensor();
 		sensor.setStation(station);
@@ -116,7 +116,8 @@ class ObservationRepositoryTest {
 
 	@Test
 	void variableRangeAndMissingCode() {
-		Variable co = variable("CO", "mg/m3", 0.0, null);
+		Variable co = new Variable();
+		co.setMinValid(0.0);
 		co.setMissingCode(-200.0);
 
 		assertThat(co.isMissing(-200.0)).isTrue();
@@ -124,16 +125,6 @@ class ObservationRepositoryTest {
 		assertThat(co.isMissing(1.2)).isFalse();
 		assertThat(co.isInRange(1.2)).isTrue();
 		assertThat(co.isInRange(-0.1)).isFalse();
-	}
-
-	private Variable variable(String code, String unit, Double min, Double max) {
-		Variable v = new Variable();
-		v.setCode(code);
-		v.setLabel(code);
-		v.setUnit(unit);
-		v.setMinValid(min);
-		v.setMaxValid(max);
-		return variables.save(v);
 	}
 
 }
