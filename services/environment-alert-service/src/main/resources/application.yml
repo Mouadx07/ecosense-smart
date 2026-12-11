@@ -1,0 +1,20 @@
+server:
+  port: ${ALERT_SERVICE_PORT:8083}
+
+spring:
+  application:
+    name: environment-alert-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: ${CONFIG_FAIL_FAST:false}
+      retry:
+        max-attempts: 10
+  mongodb:
+    uri: mongodb://${ALERT_DB_USER:ecosense}:${ALERT_DB_PASSWORD:ecosense}@${ALERT_DB_HOST:localhost}:${ALERT_DB_PORT:27017}/${ALERT_DB_NAME:alert_db}?authSource=admin
+    representation:
+      uuid: standard
+  data:
+    mongodb:
+      auto-index-creation: true

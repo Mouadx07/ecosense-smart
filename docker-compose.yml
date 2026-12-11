@@ -279,6 +279,43 @@ services:
       retries: 12
       start_period: 40s
 
+  environment-alert-service:
+    <<: *core
+    build: ./services/environment-alert-service
+    image: ecosense/environment-alert-service
+    environment:
+      CONFIG_SERVER_URL: http://config-server:8888
+      CONFIG_FAIL_FAST: "true"
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+      ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      ALERT_DB_HOST: mongo
+      ALERT_DB_PORT: 27017
+      ALERT_DB_NAME: ${ALERT_DB_NAME}
+      ALERT_DB_USER: ${ALERT_DB_USER}
+      ALERT_DB_PASSWORD: ${ALERT_DB_PASSWORD}
+    ports:
+      - "${ALERT_SERVICE_PORT}:8083"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8083 &&
+          printf 'GET /actuator/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
   ai-inference:
     <<: *core
     build: ./services/ai-inference
