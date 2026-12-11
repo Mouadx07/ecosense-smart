@@ -1,0 +1,23 @@
+server:
+  port: ${OBSERVATION_SERVICE_PORT:8081}
+
+spring:
+  application:
+    name: observation-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: ${CONFIG_FAIL_FAST:false}
+      retry:
+        max-attempts: 10
+  datasource:
+    url: jdbc:postgresql://${OBSERVATION_DB_HOST:localhost}:${OBSERVATION_DB_PORT:5433}/${OBSERVATION_DB_NAME:observation_db}
+    username: ${OBSERVATION_DB_USER:ecosense}
+    password: ${OBSERVATION_DB_PASSWORD:ecosense}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
