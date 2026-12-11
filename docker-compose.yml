@@ -1,0 +1,7 @@
+name: ecosense
+
+services: {}
+
+networks:
+  ecosense-net:
+    name: ecosense-net
