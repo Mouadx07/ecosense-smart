@@ -242,6 +242,34 @@ services:
       retries: 12
       start_period: 40s
 
+  ai-inference:
+    <<: *core
+    build: ./services/ai-inference
+    image: ecosense/ai-inference
+    environment:
+      MODELS_DIR: /models
+      SERVICE_HOST: ai-inference
+      SERVICE_PORT: 8000
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    expose:
+      - "8000"
+    volumes:
+      - ./models:/models:ro
+    depends_on:
+      consul:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
   prometheus:
     <<: *obs
     image: prom/prometheus:v3.5.0
