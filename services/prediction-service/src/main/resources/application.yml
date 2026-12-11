@@ -1,0 +1,26 @@
+server:
+  port: ${PREDICTION_SERVICE_PORT:8082}
+
+spring:
+  application:
+    name: prediction-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: ${CONFIG_FAIL_FAST:false}
+      retry:
+        max-attempts: 10
+    openfeign:
+      circuitbreaker:
+        enabled: true
+  datasource:
+    url: jdbc:postgresql://${PREDICTION_DB_HOST:localhost}:${PREDICTION_DB_PORT:5434}/${PREDICTION_DB_NAME:prediction_db}
+    username: ${PREDICTION_DB_USER:ecosense}
+    password: ${PREDICTION_DB_PASSWORD:ecosense}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
