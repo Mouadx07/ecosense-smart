@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
@@ -21,8 +22,12 @@ abstract class AbstractApiTest {
 	static final PostgreSQLContainer TIMESCALE = new PostgreSQLContainer(
 			DockerImageName.parse("timescale/timescaledb:2.17.2-pg16").asCompatibleSubstituteFor("postgres"));
 
+	@ServiceConnection
+	static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
+
 	static {
 		TIMESCALE.start();
+		KAFKA.start();
 	}
 
 	@LocalServerPort
