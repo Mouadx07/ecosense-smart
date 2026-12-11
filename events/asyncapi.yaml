@@ -1,0 +1,273 @@
+asyncapi: 2.6.0
+info:
+  title: EcoSense Smart -- événements Kafka
+  version: 1.1.0
+servers:
+  kafka:
+    url: kafka:9092
+    protocol: kafka
+channels:
+  observation.ingested:
+    description: Émis après validation et enregistrement d'un lot de mesures.
+    publish:
+      summary: Publié par observation-service
+      message:
+        $ref: '#/components/messages/ObservationIngestedEvent'
+    bindings:
+      kafka:
+        partitions: 3
+        replicas: 1
+  prediction.created:
+    description: Émis après l'archivage d'une prévision.
+    publish:
+      summary: Publié par prediction-service
+      message:
+        $ref: '#/components/messages/PredictionCreatedEvent'
+    bindings:
+      kafka:
+        partitions: 3
+        replicas: 1
+  alert.raised:
+    description: Émis à la création d'une alerte.
+    publish:
+      summary: Publié par environment-alert-service
+      message:
+        $ref: '#/components/messages/AlertRaisedEvent'
+    bindings:
+      kafka:
+        partitions: 3
+        replicas: 1
+components:
+  messages:
+    ObservationIngestedEvent:
+      name: ObservationIngestedEvent
+      contentType: application/json
+      bindings:
+        kafka:
+          key:
+            type: string
+            format: uuid
+            description: sensorId
+      payload:
+        $ref: '#/components/schemas/ObservationIngestedEvent'
+      examples:
+      - payload:
+          eventId: 7c9e…
+          occurredAt: '2026-12-02T10:00:01Z'
+          sensorId: a1b2…
+          stationCode: JENA
+          timestamp: '2026-12-02T10:00:00Z'
+          values:
+          - variableCode: T
+            value: 21.4
+            quality: VALID
+    PredictionCreatedEvent:
+      name: PredictionCreatedEvent
+      contentType: application/json
+      bindings:
+        kafka:
+          key:
+            type: string
+            format: uuid
+            description: sensorId
+      payload:
+        $ref: '#/components/schemas/PredictionCreatedEvent'
+      examples:
+      - payload:
+          eventId: …
+          predictionId: …
+          sensorId: a1b2…
+          modelType: GRU
+          modelVersion: jena-gru-1.0
+          values:
+          - horizonHours: 6
+            targetTime: '2026-12-02T16:00:00Z'
+            variableCode: T
+            value: 20.9
+    AlertRaisedEvent:
+      name: AlertRaisedEvent
+      contentType: application/json
+      bindings:
+        kafka:
+          key:
+            type: string
+            format: uuid
+            description: sensorId
+      payload:
+        $ref: '#/components/schemas/AlertRaisedEvent'
+      examples:
+      - payload:
+          eventId: …
+          alertId: 65a…
+          sensorId: a1b2…
+          variableCode: CO
+          type: THRESHOLD
+          severity: CRITICAL
+          source: PREDICTION
+          value: 4.6
+          thresholdValue: 4.1
+  schemas:
+    AlertRaisedEvent:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        alertId:
+          type: string
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        type:
+          type: string
+          enum:
+          - THRESHOLD
+          - OUTLIER
+          - EARLY_WARNING
+          - MODEL_DRIFT
+        severity:
+          type: string
+          enum:
+          - INFO
+          - WARNING
+          - CRITICAL
+        source:
+          type: string
+          enum:
+          - OBSERVATION
+          - PREDICTION
+        value:
+          type: number
+          format: double
+        thresholdValue:
+          type: number
+          format: double
+        residual:
+          type: number
+          format: double
+      required:
+      - eventId
+      - occurredAt
+      - alertId
+      - sensorId
+      - variableCode
+      - type
+      - severity
+      - source
+      - value
+    MeasurementValueEvent:
+      type: object
+      properties:
+        variableCode:
+          type: string
+        value:
+          type: number
+          format: double
+        quality:
+          type: string
+          enum:
+          - VALID
+          - OUT_OF_RANGE
+          - MISSING
+      required:
+      - variableCode
+      - quality
+    ObservationIngestedEvent:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        sensorId:
+          type: string
+          format: uuid
+        stationCode:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeasurementValueEvent'
+      required:
+      - eventId
+      - occurredAt
+      - sensorId
+      - stationCode
+      - timestamp
+      - values
+    PredictedValueDto:
+      type: object
+      properties:
+        horizonHours:
+          type: integer
+        targetTime:
+          type: string
+          format: date-time
+        variableCode:
+          type: string
+        value:
+          type: number
+          format: double
+        lowerBound:
+          type: number
+          format: double
+          nullable: true
+        upperBound:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - horizonHours
+      - targetTime
+      - variableCode
+      - value
+    PredictionCreatedEvent:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        predictionId:
+          type: string
+          format: uuid
+        sensorId:
+          type: string
+          format: uuid
+        modelType:
+          type: string
+        modelVersion:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/PredictedValueDto'
+        exceedanceProbability:
+          type: number
+          format: double
+          nullable: true
+        residualSigma1h:
+          type: number
+          format: double
+          nullable: true
+          description: Sigma des résidus +1 h (validation) du modèle, pour OUTLIER et MODEL_DRIFT
+      required:
+      - eventId
+      - occurredAt
+      - predictionId
+      - sensorId
+      - modelType
+      - modelVersion
+      - values

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="536px" preserveAspectRatio="none" style="width:855px;height:536px;" version="1.1" viewBox="0 0 855 536" width="855px" zoomAndPan="magnify"><defs/><g><!--entity ctrl--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="136" x="454" y="15.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="55" x="464" y="37.125">controller</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="464" y="51.6445">PredictionController</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="464" y="66.1641">EvaluationController</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="464" y="80.6836">ModelController</text><!--entity dto--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="212" x="625" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="635" y="29.625">dto</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="635" y="44.1445">PredictionCreateRequest</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="635" y="58.6641">PredictionResponse</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="114" x="635" y="73.1836">EvaluationResponse</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="192" x="635" y="87.7031">PredictRequest · PredictResponse</text><!--entity svc--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="144" x="450" y="161"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="43" x="460" y="182.625">service</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="460" y="197.1445">PredictionService</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="124" x="460" y="211.6641">NormalizationService</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="103" x="460" y="226.1836">EvaluationService</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="460" y="240.7031">PredictionScheduler</text><!--entity map--><rect fill="#FFFFFF" height="49.0391" style="stroke: #333333; stroke-width: 1.5;" width="137" x="662.5" y="183"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="46" x="672.5" y="204.625">mapper</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="68" x="721.5" y="204.625">(MapStruct)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="672.5" y="219.1445">PredictionMapper</text><!--entity cli--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="206" x="6" y="168.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="31" x="16" y="190.125">client</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="152" x="50" y="190.125">(OpenFeign + Resilience4j)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="16" y="204.6445">ObservationClient</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="16" y="219.1641">InferenceClient</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="16" y="233.6836">InferenceFallback</text><!--entity msg--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="167" x="247.5" y="175.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="65" x="257.5" y="197.125">messaging</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="257.5" y="211.6445">PredictionEventPublisher</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="257.5" y="226.1641">ObservationEventListener</text><!--entity repo--><rect fill="#FFFFFF" height="107.1172" style="stroke: #333333; stroke-width: 1.5;" width="192" x="426" y="314"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="60" x="436" y="335.625">repository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="499" y="335.625">(Spring Data JPA)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="165" x="436" y="350.1445">PredictionRequestRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="436" y="364.6641">PredictionRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="148" x="436" y="379.1836">PredictedValueRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="170" x="436" y="393.7031">ForecastEvaluationRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="436" y="408.2227">PredictionScheduleRepository</text><!--entity ent--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="191" x="653.5" y="321"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="32" x="663.5" y="342.625">entity</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="171" x="663.5" y="357.1445">PredictionRequest · Prediction</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="663.5" y="371.6641">PredictedValue</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="109" x="663.5" y="386.1836">ForecastEvaluation</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="663.5" y="400.7031">PredictionSchedule</text><!--entity db--><path d="M478,491 C478,481 522,481 522,481 C522,481 566,481 566,491 L566,514.5195 C566,524.5195 522,524.5195 522,524.5195 C522,524.5195 478,524.5195 478,514.5195 L478,491 " fill="#FFFFFF" style="stroke: #333333; stroke-width: 1.5;"/><path d="M478,491 C478,501 522,501 522,501 C522,501 566,501 566,491 " fill="none" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="68" x="488" y="516.625">PostgreSQL</text><!--entity k--><path d="M258,340.5 L386,340.5 C391,340.5 391,367.2793 391,367.2793 C391,367.2793 391,394.0586 386,394.0586 L258,394.0586 C253,394.0586 253,367.2793 253,367.2793 C253,367.2793 253,340.5 258,340.5 " fill="#F0F0F0" style="stroke: #333333; stroke-width: 1.5;"/><path d="M386,340.5 C381,340.5 381,367.2793 381,367.2793 C381,394.0586 386,394.0586 386,394.0586 " fill="none" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="258" y="357.125">Kafka</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="258" y="371.6445">prediction.created</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="118" x="258" y="386.1641">observation.ingested</text><!--entity ext--><rect fill="#FFFFFF" height="49.0391" style="stroke: #333333; stroke-width: 1.5;" width="135" x="41.5" y="343"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="51.5" y="364.625">observation-service</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="51.5" y="379.1445">ai-inference</text><!--link ctrl to svc--><path d="M522,93.6 C522,112.45 522,135.46 522,155.77 " fill="none" id="ctrl-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="522,160.87,526,151.87,522,155.87,518,151.87,522,160.87" style="stroke: #333333; stroke-width: 1.0;"/><!--link ctrl to dto--><path d="M590.17,54.5 C600.01,54.5 609.85,54.5 619.68,54.5 " fill="none" id="ctrl-dto" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="624.83,54.5,615.83,50.5,619.83,54.5,615.83,58.5,624.83,54.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to map--><path d="M594.25,207.5 C615.27,207.5 636.29,207.5 657.3,207.5 " fill="none" id="svc-map" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="662.36,207.5,653.36,203.5,657.36,207.5,653.36,211.5,662.36,207.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link dto to map--><path d="M731,106.33 C731,132.2 731,162.41 731,182.83 " fill="none" id="dto-map" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="731,101.21,727,110.21,731,106.21,735,110.21,731,101.21" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to repo--><path d="M522,254.2 C522,271.28 522,290.9 522,308.91 " fill="none" id="svc-repo" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="522,313.94,526,304.94,522,308.94,518,304.94,522,313.94" style="stroke: #333333; stroke-width: 1.0;"/><!--link repo to ent--><path d="M618.21,367.5 C628.22,367.5 638.22,367.5 648.23,367.5 " fill="none" id="repo-ent" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="653.46,367.5,644.46,363.5,648.46,367.5,644.46,371.5,653.46,367.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link map to ent--><path d="M733.69,232.15 C736.2,254.12 740.01,287.55 743.2,315.57 " fill="none" id="map-ent" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="743.79,320.73,746.7628,311.3405,743.2331,315.7611,738.8125,312.2315,743.79,320.73" style="stroke: #333333; stroke-width: 1.0;"/><!--link repo to db--><path d="M522,421.26 C522,439.99 522,460.26 522,475.8 " fill="none" id="repo-db" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="522,480.88,526,471.88,522,475.88,518,471.88,522,480.88" style="stroke: #333333; stroke-width: 1.0;"/><!--link cli to svc--><path d="M168.86,165.79 C192.29,151.85 220.08,138.07 247.5,131 C319.37,112.47 343.8,108.41 414.5,131 C434.25,137.31 453.47,148.72 470.06,160.83 " fill="none" id="cli-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="164.54,168.39,174.3125,167.1656,168.8212,165.807,170.1797,160.3157,164.54,168.39" style="stroke: #333333; stroke-width: 1.0;"/><!--link cli to ext--><path d="M109,246.75 C109,274.71 109,312.06 109,337.57 " fill="none" id="cli-ext" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="109,342.82,113,333.82,109,337.82,105,333.82,109,342.82" style="stroke: #333333; stroke-width: 1.0;"/><!--link msg to svc--><path d="M414.56,207.5 C424.57,207.5 434.58,207.5 444.58,207.5 " fill="none" id="msg-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="449.82,207.5,440.82,203.5,444.82,207.5,440.82,211.5,449.82,207.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link msg to k--><path d="M329.22,239.72 C327.64,267.4 325.35,307.63 323.78,335.31 " fill="none" id="msg-k" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="323.49,340.32,327.9984,331.5636,323.7761,335.3282,320.0115,331.1059,323.49,340.32" style="stroke: #333333; stroke-width: 1.0;"/><!--
+@startuml ar_prediction
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>controller</b>\nPredictionController\nEvaluationController\nModelController" as ctrl
+rectangle "<b>dto</b>\nPredictionCreateRequest\nPredictionResponse\nEvaluationResponse\nPredictRequest · PredictResponse" as dto
+rectangle "<b>service</b>\nPredictionService\nNormalizationService\nEvaluationService\nPredictionScheduler" as svc
+rectangle "<b>mapper</b> (MapStruct)\nPredictionMapper" as map
+rectangle "<b>client</b> (OpenFeign + Resilience4j)\nObservationClient\nInferenceClient\nInferenceFallback" as cli
+rectangle "<b>messaging</b>\nPredictionEventPublisher\nObservationEventListener" as msg
+rectangle "<b>repository</b> (Spring Data JPA)\nPredictionRequestRepository\nPredictionRepository\nPredictedValueRepository\nForecastEvaluationRepository\nPredictionScheduleRepository" as repo
+rectangle "<b>entity</b>\nPredictionRequest · Prediction\nPredictedValue\nForecastEvaluation\nPredictionSchedule" as ent
+database "PostgreSQL" as db
+queue "Kafka\nprediction.created\nobservation.ingested" as k
+rectangle "observation-service\nai-inference" as ext
+ctrl -down-> svc
+ctrl -right-> dto
+svc -right-> map
+map .up.> dto
+svc -down-> repo
+repo -right-> ent
+map .down.> ent
+repo -down-> db
+svc -left-> cli
+cli -down-> ext
+msg -right-> svc
+msg -down-> k
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

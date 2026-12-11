@@ -1,0 +1,41 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|L{1.0cm}|L{3.7cm}|Y|L{2.3cm}|L{2.4cm}|L{1.3cm}|L{1.2cm}|}
+\hline
+\en \textbf{Méth.} & \textbf{Endpoint} & \textbf{Description} & \textbf{DTO requête} & \textbf{DTO réponse} & \textbf{Codes} & \textbf{Rôle} \\ \hline
+\endhead
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}observations} & Ingérer un lot de mesures horodatées & Measurement\allowbreak{}Batch\allowbreak{}Request & Measurement\allowbreak{}Batch\allowbreak{}Response & 201, 400, 401, 404 & \texttt{SENSOR} \\ \hline
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}data/\allowbreak{}import} & Importer un fichier CSV (multipart, traitement asynchrone) & multipart/\allowbreak{}form-data & Import\allowbreak{}Job\allowbreak{}Response & 202, 400, 401, 403 & \texttt{ANALYST} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}data/\allowbreak{}import/\allowbreak{}\{job\allowbreak{}Id\}} & Suivre l'état d'un import & -- & Import\allowbreak{}Job\allowbreak{}Response & 200, 404 & \texttt{ANALYST} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}observations/\allowbreak{}\{id\}} & Consulter une mesure & -- & Measurement\allowbreak{}Response & 200, 404 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}observations} & Rechercher des mesures (sensorId, variable, from, to, page) & -- & Page\textless{}Measurement\allowbreak{}Response\textgreater{} & 200, 400 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}observations/\allowbreak{}trends} & Tendances agrégées par intervalle & -- & Trend\allowbreak{}Response & 200, 400 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}observations/\allowbreak{}window} & Fenêtre W $\times$ F pour l'inférence (interne) & -- & Window\allowbreak{}Response & 200, 404 & \texttt{SERVICE} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}sensors} & Lister les capteurs & -- & List\textless{}Sensor\allowbreak{}Dto\textgreater{} & 200 & \texttt{VIEWER} \\ \hline
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}sensors} & Créer un capteur & Sensor\allowbreak{}Dto & Sensor\allowbreak{}Dto & 201, 400, 409 & \texttt{ADMIN} \\ \hline
+\texttt{PUT} & \texttt{/\allowbreak{}api/\allowbreak{}sensors/\allowbreak{}\{id\}} & Modifier un capteur & Sensor\allowbreak{}Dto & Sensor\allowbreak{}Dto & 200, 404 & \texttt{ADMIN} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}variables} & Lister les variables et plages valides & -- & List\textless{}Variable\allowbreak{}Dto\textgreater{} & 200 & \texttt{VIEWER} \\ \hline
+\texttt{PUT} & \texttt{/\allowbreak{}api/\allowbreak{}variables/\allowbreak{}\{id\}} & Modifier une variable (plage valide) & Variable\allowbreak{}Dto & Variable\allowbreak{}Dto & 200, 404 & \texttt{ADMIN} \\ \hline
+\caption{Catalogue des API REST de observation-service.}\label{tab:api-obs}
+\end{xltabular}
+}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\en \textbf{DTO} & \textbf{Champs (? = optionnel)} \\ \hline
+\endhead
+\texttt{Measurement\allowbreak{}Batch\allowbreak{}Request} & \texttt{sensorCode}~: String, \texttt{timestamp}~: Instant, \texttt{values}~: MeasurementValue[] \\ \hline
+\texttt{Measurement\allowbreak{}Value} & \texttt{variableCode}~: String, \texttt{value}?~: double \\ \hline
+\texttt{Measurement\allowbreak{}Batch\allowbreak{}Response} & \texttt{sensorId}~: UUID, \texttt{timestamp}~: Instant, \texttt{accepted}~: int, \texttt{flagged}~: int, \texttt{measurements}~: MeasurementResponse[] \\ \hline
+\texttt{Measurement\allowbreak{}Response} & \texttt{sensorId}~: UUID, \texttt{variableCode}~: String, \texttt{time}~: Instant, \texttt{value}?~: double, \texttt{quality}~: enum, \texttt{source}~: enum \\ \hline
+\texttt{Trend\allowbreak{}Response} & \texttt{sensorId}~: UUID, \texttt{variableCode}~: String, \texttt{bucket}~: String, \texttt{points}~: TrendPoint[] \\ \hline
+\texttt{Trend\allowbreak{}Point} & \texttt{time}~: Instant, \texttt{avg}~: double, \texttt{min}~: double, \texttt{max}~: double, \texttt{validRatio}~: double \\ \hline
+\texttt{Window\allowbreak{}Response} & \texttt{sensorId}~: UUID, \texttt{variables}~: String[], \texttt{timestamps}~: Instant[], \texttt{values}~: float[][], \texttt{complete}~: boolean, \texttt{missingRatio}~: double \\ \hline
+\texttt{Import\allowbreak{}Job\allowbreak{}Response} & \texttt{id}~: UUID, \texttt{fileName}~: String, \texttt{status}~: enum, \texttt{totalRows}~: int, \texttt{acceptedRows}~: int, \texttt{flaggedRows}~: int, \texttt{startedAt}?~: Instant, \texttt{finishedAt}?~: Instant \\ \hline
+\texttt{Sensor\allowbreak{}Dto} & \texttt{id}?~: UUID, \texttt{stationId}~: UUID, \texttt{code}~: String, \texttt{name}~: String, \texttt{status}~: enum, \texttt{variableCodes}~: String[] \\ \hline
+\texttt{Variable\allowbreak{}Dto} & \texttt{id}?~: UUID, \texttt{code}~: String, \texttt{label}~: String, \texttt{unit}~: String, \texttt{minValid}?~: double, \texttt{maxValid}?~: double, \texttt{missingCode}?~: double \\ \hline
+\caption{DTO de observation-service.}\label{tab:dto-obs}
+\end{xltabular}
+}

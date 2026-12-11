@@ -1,0 +1,67 @@
+@startuml cd_ai
+!include ../common.iuml
+skinparam linetype ortho
+class ModelRegistry {
+  - models : dict[str, LoadedModel]
+  + load_all(path : str) : None
+  + get(dataset : str, model_type : str) : LoadedModel
+  + list() : list[ModelMetadata]
+}
+class LoadedModel {
+  - key : str
+  - keras_model : keras.Model
+  - metadata : ModelMetadata
+}
+class ModelMetadata <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + version : str
+  + variables : list[str]
+  + target : str
+  + window_size : int
+  + input_rows_required : int
+  + horizons : list[int]
+  + threshold_p90 : float
+  + tau_probability : float
+  + residual_sigma_1h : float
+  + conformal_q : dict[str, float]
+  + test_metrics : dict
+}
+class Preprocessing <<module partagé>> {
+  + prepare_window(rows, timestamps, meta) : ndarray
+  + denormalize(y, meta) : ndarray
+  + exceedance_probability(values, meta) : float
+}
+class InferenceService {
+  - registry : ModelRegistry
+  + predict(req : PredictRequest) : PredictResponse
+  - check_rows(rows, timestamps, meta) : None
+}
+class PredictRequest <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + rows : list[list[float | None]]
+  + timestamps : list[datetime]
+}
+class PredictResponse <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + model_version : str
+  + horizons : list[int]
+  + variables : list[str]
+  + values : list[list[float]]
+  + intervals : list[IntervalDto]
+  + exceedance_probability : float
+  + latency_ms : float
+}
+ModelRegistry "1" *-- "6" LoadedModel : charge >
+LoadedModel "1" *-- "1" ModelMetadata
+InferenceService --> "1" ModelRegistry : utilise >
+InferenceService ..> Preprocessing : utilise >
+InferenceService ..> PredictRequest
+InferenceService ..> PredictResponse
+note bottom of Preprocessing
+  Code généré par le notebook :
+  identique à l'entraînement
+end note
+@enduml

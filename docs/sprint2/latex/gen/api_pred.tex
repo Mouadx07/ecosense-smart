@@ -1,0 +1,33 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|L{1.0cm}|L{3.7cm}|Y|L{2.3cm}|L{2.4cm}|L{1.3cm}|L{1.2cm}|}
+\hline
+\en \textbf{Méth.} & \textbf{Endpoint} & \textbf{Description} & \textbf{DTO requête} & \textbf{DTO réponse} & \textbf{Codes} & \textbf{Rôle} \\ \hline
+\endhead
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}predictions} & Demander une prévision & Prediction\allowbreak{}Create\allowbreak{}Request & Prediction\allowbreak{}Response & 201, 400, 404, 422, 503 & \texttt{ANALYST} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}predictions/\allowbreak{}\{id\}} & Consulter une prévision & -- & Prediction\allowbreak{}Response & 200, 404 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}predictions} & Rechercher (sensorId, model, horizon, from, to, page) & -- & Page\textless{}Prediction\allowbreak{}Response\textgreater{} & 200 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}predictions/\allowbreak{}evaluation} & MAE et RMSE réels par modèle et horizon & -- & List\textless{}Evaluation\allowbreak{}Response\textgreater{} & 200 & \texttt{ANALYST} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}models} & Lister les modèles disponibles & -- & List\textless{}Model\allowbreak{}Info\textgreater{} & 200, 503 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}schedules} & Lister les planifications & -- & List\textless{}Schedule\allowbreak{}Dto\textgreater{} & 200 & \texttt{ADMIN} \\ \hline
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}schedules} & Créer une planification & Schedule\allowbreak{}Dto & Schedule\allowbreak{}Dto & 201, 400 & \texttt{ADMIN} \\ \hline
+\texttt{DELETE} & \texttt{/\allowbreak{}api/\allowbreak{}schedules/\allowbreak{}\{id\}} & Supprimer une planification & -- & -- & 204, 404 & \texttt{ADMIN} \\ \hline
+\caption{Catalogue des API REST de prediction-service.}\label{tab:api-pred}
+\end{xltabular}
+}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\en \textbf{DTO} & \textbf{Champs (? = optionnel)} \\ \hline
+\endhead
+\texttt{Prediction\allowbreak{}Create\allowbreak{}Request} & \texttt{sensorId}~: UUID, \texttt{modelType}~: enum, \texttt{horizons}?~: int[] \\ \hline
+\texttt{Prediction\allowbreak{}Response} & \texttt{id}~: UUID, \texttt{requestId}~: UUID, \texttt{sensorId}~: UUID, \texttt{modelType}~: String, \texttt{modelVersion}~: String, \texttt{windowStart}~: Instant, \texttt{windowEnd}~: Instant, \texttt{latencyMs}~: double, \texttt{exceedanceProbability}?~: double, \texttt{values}~: PredictedValueDto[], \texttt{createdAt}~: Instant \\ \hline
+\texttt{Predicted\allowbreak{}Value\allowbreak{}Dto} & \texttt{horizonHours}~: int, \texttt{targetTime}~: Instant, \texttt{variableCode}~: String, \texttt{value}~: double, \texttt{lowerBound}?~: double, \texttt{upperBound}?~: double \\ \hline
+\texttt{Evaluation\allowbreak{}Response} & \texttt{modelType}~: String, \texttt{horizonHours}~: int, \texttt{variableCode}~: String, \texttt{count}~: int, \texttt{mae}~: double, \texttt{rmse}~: double, \texttt{intervalCoverage}?~: double \\ \hline
+\texttt{Model\allowbreak{}Info} & \texttt{dataset}~: String, \texttt{modelType}~: String, \texttt{version}~: String, \texttt{variables}~: String[], \texttt{windowSize}~: int, \texttt{horizons}~: int[], \texttt{target}~: String, \texttt{card}?~: object \\ \hline
+\texttt{Schedule\allowbreak{}Dto} & \texttt{id}?~: UUID, \texttt{sensorId}~: UUID, \texttt{modelType}~: enum, \texttt{cronExpression}~: String, \texttt{active}~: boolean \\ \hline
+\caption{DTO de prediction-service.}\label{tab:dto-pred}
+\end{xltabular}
+}

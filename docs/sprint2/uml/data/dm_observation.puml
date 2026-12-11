@@ -1,0 +1,69 @@
+@startuml dm_observation
+!include ../common.iuml
+skinparam linetype ortho
+title Base observation_db (PostgreSQL + TimescaleDB)
+entity "station" as station {
+  * id : UUID <<PK>>
+  --
+  * code : VARCHAR(32) <<UNIQUE>>
+  * name : VARCHAR(100)
+  * dataset : VARCHAR(20)
+  latitude : DOUBLE PRECISION
+  longitude : DOUBLE PRECISION
+  * active : BOOLEAN
+}
+entity "sensor" as sensor {
+  * id : UUID <<PK>>
+  --
+  * station_id : UUID <<FK>>
+  * code : VARCHAR(32) <<UNIQUE>>
+  * name : VARCHAR(100)
+  * status : VARCHAR(16)
+  installed_at : TIMESTAMPTZ
+}
+entity "variable" as variable {
+  * id : UUID <<PK>>
+  --
+  * code : VARCHAR(16) <<UNIQUE>>
+  * label : VARCHAR(100)
+  * unit : VARCHAR(16)
+  min_valid : DOUBLE PRECISION
+  max_valid : DOUBLE PRECISION
+  missing_code : DOUBLE PRECISION
+}
+entity "sensor_variable" as sv {
+  * sensor_id : UUID <<PK, FK>>
+  * variable_id : UUID <<PK, FK>>
+  --
+  * position : SMALLINT
+}
+entity "measurement\n<<hypertable>>" as m {
+  * time : TIMESTAMPTZ <<PK>>
+  * sensor_id : UUID <<PK, FK>>
+  * variable_id : UUID <<PK, FK>>
+  --
+  value : DOUBLE PRECISION
+  * quality : VARCHAR(16)
+  * source : VARCHAR(16)
+  import_job_id : UUID <<FK>>
+  * ingested_at : TIMESTAMPTZ
+}
+entity "import_job" as job {
+  * id : UUID <<PK>>
+  --
+  * file_name : VARCHAR(255)
+  * status : VARCHAR(16)
+  total_rows : INTEGER
+  accepted_rows : INTEGER
+  flagged_rows : INTEGER
+  * created_by : VARCHAR(100)
+  started_at : TIMESTAMPTZ
+  finished_at : TIMESTAMPTZ
+}
+station ||--|{ sensor
+sensor ||--|{ sv
+variable ||--o{ sv
+sensor ||--o{ m
+variable ||--o{ m
+job |o--o{ m
+@enduml

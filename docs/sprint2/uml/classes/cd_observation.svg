@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="889px" preserveAspectRatio="none" style="width:597px;height:889px;" version="1.1" viewBox="0 0 597 889" width="597px" zoomAndPan="magnify"><defs/><g><!--class Station--><rect fill="#FFFFFF" height="154.2559" id="Station" style="stroke: #333333; stroke-width: 1.5;" width="149" x="285" y="8"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="340.5" y="22.6875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="40" x="339.5" y="36.7246">Station</text><line style="stroke: #333333; stroke-width: 1.5;" x1="286" x2="433" y1="44.6191" y2="44.6191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="54.3789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="304" y="60.2441">id : UUID</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="68.8984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="304" y="74.7637">code : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="83.418"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="304" y="89.2832">name : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="97.9375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="124" x="304" y="103.8027">dataset : DatasetType</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="112.457"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="91" x="304" y="118.3223">latitude : Double</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="126.9766"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="304" y="132.8418">longitude : Double</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="293" y="141.4961"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="304" y="147.3613">active : boolean</text><line style="stroke: #333333; stroke-width: 1.5;" x1="286" x2="433" y1="154.2559" y2="154.2559"/><!--class Sensor--><rect fill="#FFFFFF" height="139.7363" id="Sensor" style="stroke: #333333; stroke-width: 1.5;" width="144" x="114.5" y="258.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="167.5" y="273.1875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="40" x="166.5" y="287.2246">Sensor</text><line style="stroke: #333333; stroke-width: 1.5;" x1="115.5" x2="257.5" y1="295.1191" y2="295.1191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="122.5" y="304.8789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="133.5" y="310.7441">id : UUID</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="122.5" y="319.3984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="133.5" y="325.2637">code : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="122.5" y="333.918"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="133.5" y="339.7832">name : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="122.5" y="348.4375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="133.5" y="354.3027">status : SensorStatus</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="122.5" y="362.957"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="133.5" y="368.8223">installedAt : Instant</text><line style="stroke: #333333; stroke-width: 1.5;" x1="115.5" x2="257.5" y1="375.7168" y2="375.7168"/><ellipse cx="125.5" cy="388.4766" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="133.5" y="391.3418">isActive() : boolean</text><!--class SensorVariable--><rect fill="#FFFFFF" height="67.1387" id="SensorVariable" style="stroke: #333333; stroke-width: 1.5;" width="93" x="6" y="524"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="33.5" y="538.6875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="9" y="552.7246">SensorVariable</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="98" y1="560.6191" y2="560.6191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="14" y="570.3789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="67" x="25" y="576.2441">position : int</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="98" y1="583.1387" y2="583.1387"/><!--class Variable--><rect fill="#FFFFFF" height="183.2949" id="Variable" style="stroke: #333333; stroke-width: 1.5;" width="222" x="19.5" y="695"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="111.5" y="709.6875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="47" x="107" y="723.7246">Variable</text><line style="stroke: #333333; stroke-width: 1.5;" x1="20.5" x2="240.5" y1="731.6191" y2="731.6191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="741.3789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="38.5" y="747.2441">id : UUID</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="755.8984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="38.5" y="761.7637">code : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="770.418"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="38.5" y="776.2832">label : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="784.9375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="64" x="38.5" y="790.8027">unit : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="799.457"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="38.5" y="805.3223">minValid : Double</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="813.9766"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="38.5" y="819.8418">maxValid : Double</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="27.5" y="828.4961"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="122" x="38.5" y="834.3613">missingCode : Double</text><line style="stroke: #333333; stroke-width: 1.5;" x1="20.5" x2="240.5" y1="841.2559" y2="841.2559"/><ellipse cx="30.5" cy="854.0156" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="197" x="38.5" y="856.8809">isInRange(value : Double) : boolean</text><ellipse cx="30.5" cy="868.5352" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="194" x="38.5" y="871.4004">isMissing(value : Double) : boolean</text><!--class Measurement--><rect fill="#FFFFFF" height="125.2168" id="Measurement" style="stroke: #333333; stroke-width: 1.5;" width="193" x="270" y="495"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="347.5" y="509.6875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="79" x="327" y="523.7246">Measurement</text><line style="stroke: #333333; stroke-width: 1.5;" x1="271" x2="462" y1="531.6191" y2="531.6191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="278" y="541.3789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="72" x="289" y="547.2441">time : Instant</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="278" y="555.8984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="80" x="289" y="561.7637">value : Double</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="278" y="570.418"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="289" y="576.2832">quality : QualityFlag</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="278" y="584.9375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="168" x="289" y="590.8027">source : MeasurementSource</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="278" y="599.457"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="289" y="605.3223">ingestedAt : Instant</text><line style="stroke: #333333; stroke-width: 1.5;" x1="271" x2="462" y1="612.2168" y2="612.2168"/><!--class ImportJob--><rect fill="#FFFFFF" height="183.2949" id="ImportJob" style="stroke: #333333; stroke-width: 1.5;" width="141" x="296" y="237"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="38" x="347.5" y="251.6875">«Entity»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="337.5" y="265.7246">ImportJob</text><line style="stroke: #333333; stroke-width: 1.5;" x1="297" x2="436" y1="273.6191" y2="273.6191"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="283.3789"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="315" y="289.2441">id : UUID</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="297.8984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="315" y="303.7637">fileName : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="312.418"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="315" y="318.2832">status : ImportStatus</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="326.9375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="79" x="315" y="332.8027">totalRows : int</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="341.457"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="315" y="347.3223">acceptedRows : int</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="355.9766"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="315" y="361.8418">flaggedRows : int</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="370.4961"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="315" y="376.3613">createdBy : String</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="385.0156"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="99" x="315" y="390.8809">startedAt : Instant</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="304" y="399.5352"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="103" x="315" y="405.4004">finishedAt : Instant</text><line style="stroke: #333333; stroke-width: 1.5;" x1="297" x2="436" y1="412.2949" y2="412.2949"/><!--class DatasetType--><rect fill="#FFFFFF" height="81.6582" id="DatasetType" style="stroke: #333333; stroke-width: 1.5;" width="114" x="472.5" y="287.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="493.5" y="302.1875">«enumeration»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="493" y="316.2246">DatasetType</text><line style="stroke: #333333; stroke-width: 1.5;" x1="473.5" x2="585.5" y1="324.1191" y2="324.1191"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="478.5" y="339.7441">JENA_CLIMATE</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="478.5" y="354.2637">UCI_AIR_QUALITY</text><line style="stroke: #333333; stroke-width: 1.5;" x1="473.5" x2="585.5" y1="361.1582" y2="361.1582"/><!--class QualityFlag--><rect fill="#FFFFFF" height="96.1777" id="QualityFlag" style="stroke: #333333; stroke-width: 1.5;" width="105" x="451" y="738.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="467.5" y="753.1875">«enumeration»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="64" x="471.5" y="767.2246">QualityFlag</text><line style="stroke: #333333; stroke-width: 1.5;" x1="452" x2="555" y1="775.1191" y2="775.1191"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="35" x="457" y="790.7441">VALID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="93" x="457" y="805.2637">OUT_OF_RANGE</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="457" y="819.7832">MISSING</text><line style="stroke: #333333; stroke-width: 1.5;" x1="452" x2="555" y1="826.6777" y2="826.6777"/><!--class SensorStatus--><rect fill="#FFFFFF" height="96.1777" id="SensorStatus" style="stroke: #333333; stroke-width: 1.5;" width="100" x="134.5" y="509.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="148.5" y="524.1875">«enumeration»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="76" x="146.5" y="538.2246">SensorStatus</text><line style="stroke: #333333; stroke-width: 1.5;" x1="135.5" x2="233.5" y1="546.1191" y2="546.1191"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="140.5" y="561.7441">ACTIVE</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="55" x="140.5" y="576.2637">INACTIVE</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="140.5" y="590.7832">MAINTENANCE</text><line style="stroke: #333333; stroke-width: 1.5;" x1="135.5" x2="233.5" y1="597.6777" y2="597.6777"/><!--class MeasurementSource--><rect fill="#FFFFFF" height="81.6582" id="MeasurementSource" style="stroke: #333333; stroke-width: 1.5;" width="126" x="289.5" y="745.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="316.5" y="760.1875">«enumeration»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="292.5" y="774.2246">MeasurementSource</text><line style="stroke: #333333; stroke-width: 1.5;" x1="290.5" x2="414.5" y1="782.1191" y2="782.1191"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="50" x="295.5" y="797.7441">STREAM</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="295.5" y="812.2637">CSV_IMPORT</text><line style="stroke: #333333; stroke-width: 1.5;" x1="290.5" x2="414.5" y1="819.1582" y2="819.1582"/><!--class ImportStatus--><rect fill="#FFFFFF" height="110.6973" id="ImportStatus" style="stroke: #333333; stroke-width: 1.5;" width="79" x="498" y="502"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="72" x="501.5" y="516.6875">«enumeration»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="501" y="530.7246">ImportStatus</text><line style="stroke: #333333; stroke-width: 1.5;" x1="499" x2="576" y1="538.6191" y2="538.6191"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="54" x="504" y="554.2441">PENDING</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="56" x="504" y="568.7637">RUNNING</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="34" x="504" y="583.2832">DONE</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="41" x="504" y="597.8027">FAILED</text><line style="stroke: #333333; stroke-width: 1.5;" x1="499" x2="576" y1="604.6973" y2="604.6973"/><!--link Station to Sensor--><path d="M290.5,175.2 C290.5,175.2 290.5,329 290.5,329 C290.5,329 276.48,329 258.73,329 " fill="none" id="Station-Sensor" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="290.5,162.2,286.5,168.2,290.5,174.2,294.5,168.2,290.5,162.2" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="48" x="318.5" y="203.6563">regroupe</text><polygon fill="#000000" points="339,212.3096,341,216.3096,343,212.3096,339,212.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="279.7328" y="180.8365">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="16" x="266.3769" y="326.1117">1..*</text><!--link Sensor to SensorVariable--><path d="M124.5,411.6 C124.5,411.6 124.5,558 124.5,558 C124.5,558 113.07,558 99.32,558 " fill="none" id="Sensor-SensorVariable" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="124.5,398.6,120.5,404.6,124.5,410.6,128.5,404.6,124.5,398.6" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="114.2" y="416.8248">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="16" x="107.0291" y="554.8245">1..*</text><!--link SensorVariable to Variable--><path d="M59.25,591.29 C59.25,591.29 59.25,689.65 59.25,689.65 " fill="none" id="SensorVariable-Variable" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="59.25,694.65,63.25,685.65,59.25,689.65,55.25,685.65,59.25,694.65" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="39" x="79.5" y="661.6563">mesure</text><polygon fill="#000000" points="95.5,670.3096,97.5,674.3096,99.5,670.3096,95.5,670.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="19" x="39.7086" y="609.8952">0..*</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="49.4129" y="684.4696">1</text><!--link Sensor to Measurement--><path d="M250,398.72 C250,447.21 250,503 250,503 C250,503 257.98,503 269.76,503 " fill="none" id="Sensor-Measurement" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="39" x="259.5" y="461.6563">produit</text><polygon fill="#000000" points="275.5,470.3096,277.5,474.3096,279.5,470.3096,275.5,470.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="252.0539" y="416.9566">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="19" x="242.958" y="496.18">0..*</text><!--link Measurement to Variable--><path d="M269.76,613 C251.51,613 238,613 238,613 C238,613 238,689.92 238,689.92 " fill="none" id="Measurement-Variable" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="238,694.92,242,685.92,238,689.92,234,685.92,238,694.92" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="48" x="227.5" y="661.6563">porte sur</text><polygon fill="#000000" points="248,670.3096,250,674.3096,252,670.3096,248,670.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="19" x="242.958" y="614.2581">0..*</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="242.7367" y="684.4546">1</text><!--link ImportJob to Measurement--><path d="M366.5,420.32 C366.5,445.33 366.5,471.85 366.5,494.83 " fill="none" id="ImportJob-Measurement" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="41" x="367.5" y="461.6563">importe</text><polygon fill="#000000" points="384.5,470.3096,386.5,474.3096,388.5,470.3096,384.5,470.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="17" x="348.8227" y="438.8117">0..1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="19" x="346.4016" y="484.4938">0..*</text><!--link Station to DatasetType--><path d="M434.06,85 C479.74,85 529.5,85 529.5,85 C529.5,85 529.5,282.47 529.5,282.47 " fill="none" id="Station-DatasetType" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="529.5,287.47,533.5,278.47,529.5,282.47,525.5,278.47,529.5,287.47" style="stroke: #333333; stroke-width: 1.0;"/><!--link Measurement to QualityFlag--><path d="M457,620.08 C457,620.08 457,733.16 457,733.16 " fill="none" id="Measurement-QualityFlag" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="457,738.16,461,729.16,457,733.16,453,729.16,457,738.16" style="stroke: #333333; stroke-width: 1.0;"/><!--link Measurement to MeasurementSource--><path d="M352.5,620.08 C352.5,620.08 352.5,740.31 352.5,740.31 " fill="none" id="Measurement-MeasurementSource" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="352.5,745.31,356.5,736.31,352.5,740.31,348.5,736.31,352.5,745.31" style="stroke: #333333; stroke-width: 1.0;"/><!--link Sensor to SensorStatus--><path d="M184.5,398.76 C184.5,398.76 184.5,504.49 184.5,504.49 " fill="none" id="Sensor-SensorStatus" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="184.5,509.49,188.5,500.49,184.5,504.49,180.5,500.49,184.5,509.49" style="stroke: #333333; stroke-width: 1.0;"/><!--link ImportJob to ImportStatus--><path d="M437.04,395 C484.14,395 537.5,395 537.5,395 C537.5,395 537.5,496.58 537.5,496.58 " fill="none" id="ImportJob-ImportStatus" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="537.5,501.58,541.5,492.58,537.5,496.58,533.5,492.58,537.5,501.58" style="stroke: #333333; stroke-width: 1.0;"/><!--
+@startuml cd_observation
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam queue {
+  BackgroundColor #F0F0F0
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam linetype ortho
+class Station <<Entity>> {
+  - id : UUID
+  - code : String
+  - name : String
+  - dataset : DatasetType
+  - latitude : Double
+  - longitude : Double
+  - active : boolean
+}
+class Sensor <<Entity>> {
+  - id : UUID
+  - code : String
+  - name : String
+  - status : SensorStatus
+  - installedAt : Instant
+  + isActive() : boolean
+}
+class SensorVariable <<Entity>> {
+  - position : int
+}
+class Variable <<Entity>> {
+  - id : UUID
+  - code : String
+  - label : String
+  - unit : String
+  - minValid : Double
+  - maxValid : Double
+  - missingCode : Double
+  + isInRange(value : Double) : boolean
+  + isMissing(value : Double) : boolean
+}
+class Measurement <<Entity>> {
+  - time : Instant
+  - value : Double
+  - quality : QualityFlag
+  - source : MeasurementSource
+  - ingestedAt : Instant
+}
+class ImportJob <<Entity>> {
+  - id : UUID
+  - fileName : String
+  - status : ImportStatus
+  - totalRows : int
+  - acceptedRows : int
+  - flaggedRows : int
+  - createdBy : String
+  - startedAt : Instant
+  - finishedAt : Instant
+}
+enum DatasetType <<enumeration>> {
+  JENA_CLIMATE
+  UCI_AIR_QUALITY
+}
+enum QualityFlag <<enumeration>> {
+  VALID
+  OUT_OF_RANGE
+  MISSING
+}
+enum SensorStatus <<enumeration>> {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+enum MeasurementSource <<enumeration>> {
+  STREAM
+  CSV_IMPORT
+}
+enum ImportStatus <<enumeration>> {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+}
+Station "1" *- - "1..*" Sensor : regroupe >
+Sensor "1" *- - "1..*" SensorVariable
+SensorVariable "0..*" - -> "1" Variable : mesure >
+Sensor "1" - - "0..*" Measurement : produit >
+Measurement "0..*" - -> "1" Variable : porte sur >
+ImportJob "0..1" - - "0..*" Measurement : importe >
+Station ..> DatasetType
+Measurement ..> QualityFlag
+Measurement ..> MeasurementSource
+Sensor ..> SensorStatus
+ImportJob ..> ImportStatus
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

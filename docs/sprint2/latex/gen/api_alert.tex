@@ -1,0 +1,32 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|L{1.0cm}|L{3.7cm}|Y|L{2.3cm}|L{2.4cm}|L{1.3cm}|L{1.2cm}|}
+\hline
+\en \textbf{Méth.} & \textbf{Endpoint} & \textbf{Description} & \textbf{DTO requête} & \textbf{DTO réponse} & \textbf{Codes} & \textbf{Rôle} \\ \hline
+\endhead
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}alert-rules} & Lister les règles & -- & List\textless{}Alert\allowbreak{}Rule\allowbreak{}Response\textgreater{} & 200 & \texttt{ANALYST} \\ \hline
+\texttt{POST} & \texttt{/\allowbreak{}api/\allowbreak{}alert-rules} & Créer une règle & Alert\allowbreak{}Rule\allowbreak{}Request & Alert\allowbreak{}Rule\allowbreak{}Response & 201, 400 & \texttt{ADMIN} \\ \hline
+\texttt{PUT} & \texttt{/\allowbreak{}api/\allowbreak{}alert-rules/\allowbreak{}\{id\}} & Modifier une règle & Alert\allowbreak{}Rule\allowbreak{}Request & Alert\allowbreak{}Rule\allowbreak{}Response & 200, 400, 404 & \texttt{ADMIN} \\ \hline
+\texttt{PATCH} & \texttt{/\allowbreak{}api/\allowbreak{}alert-rules/\allowbreak{}\{id\}/\allowbreak{}enabled} & Activer ou désactiver une règle & -- & Alert\allowbreak{}Rule\allowbreak{}Response & 200, 404 & \texttt{ADMIN} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}alerts} & Rechercher les alertes (status, sensorId, from, to, page) & -- & Page\textless{}Alert\allowbreak{}Response\textgreater{} & 200 & \texttt{VIEWER} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}alerts/\allowbreak{}\{id\}} & Consulter une alerte et son historique & -- & Alert\allowbreak{}Response & 200, 404 & \texttt{VIEWER} \\ \hline
+\texttt{PATCH} & \texttt{/\allowbreak{}api/\allowbreak{}alerts/\allowbreak{}\{id\}/\allowbreak{}acknowledge} & Acquitter une alerte & Acknowledge\allowbreak{}Request & Alert\allowbreak{}Response & 200, 404, 409 & \texttt{ANALYST} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}api/\allowbreak{}alerts/\allowbreak{}stream} & Flux temps réel des alertes (text/event-stream) & -- & SSE\textless{}Alert\allowbreak{}Response\textgreater{} & 200 & \texttt{VIEWER} \\ \hline
+\caption{Catalogue des API REST de environment-alert-service.}\label{tab:api-alert}
+\end{xltabular}
+}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\en \textbf{DTO} & \textbf{Champs (? = optionnel)} \\ \hline
+\endhead
+\texttt{Alert\allowbreak{}Rule\allowbreak{}Request} & \texttt{name}~: String, \texttt{type}~: enum, \texttt{sensorId}~: UUID, \texttt{variableCode}~: String, \texttt{source}~: enum, \texttt{horizonHours}?~: int, \texttt{operator}?~: enum, \texttt{threshold}?~: double, \texttt{sigmaFactor}?~: double, \texttt{probabilityMin}?~: double, \texttt{driftRatio}?~: double, \texttt{driftWindowHours}?~: int, \texttt{severity}~: enum, \texttt{enabled}~: boolean \\ \hline
+\texttt{Alert\allowbreak{}Rule\allowbreak{}Response} & \texttt{id}~: String, \texttt{name}~: String, \texttt{type}~: String, \texttt{sensorId}~: UUID, \texttt{variableCode}~: String, \texttt{source}~: String, \texttt{threshold}?~: double, \texttt{sigmaFactor}?~: double, \texttt{probabilityMin}?~: double, \texttt{driftRatio}?~: double, \texttt{driftWindowHours}?~: int, \texttt{severity}~: String, \texttt{enabled}~: boolean, \texttt{createdAt}~: Instant \\ \hline
+\texttt{Alert\allowbreak{}Response} & \texttt{id}~: String, \texttt{ruleId}~: String, \texttt{sensorId}~: UUID, \texttt{variableCode}~: String, \texttt{type}~: String, \texttt{severity}~: String, \texttt{source}~: String, \texttt{eventTime}~: Instant, \texttt{observedValue}?~: double, \texttt{predictedValue}?~: double, \texttt{thresholdValue}?~: double, \texttt{residual}?~: double, \texttt{probability}?~: double, \texttt{driftRatio}?~: double, \texttt{modelType}?~: String, \texttt{status}~: enum, \texttt{raisedAt}~: Instant, \texttt{history}~: StatusChangeDto[] \\ \hline
+\texttt{Status\allowbreak{}Change\allowbreak{}Dto} & \texttt{status}~: String, \texttt{changedBy}~: String, \texttt{changedAt}~: Instant, \texttt{comment}?~: String \\ \hline
+\texttt{Acknowledge\allowbreak{}Request} & \texttt{comment}?~: String \\ \hline
+\caption{DTO de environment-alert-service.}\label{tab:dto-alert}
+\end{xltabular}
+}

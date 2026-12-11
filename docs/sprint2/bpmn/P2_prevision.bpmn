@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_P2" targetNamespace="http://ecosense-smart/bpmn" exporter="ecosense-smart" exporterVersion="1.0">
+  <collaboration id="Collab_P2">
+    <participant id="Pool_plan" name="Planificateur / Analyste" processRef="Proc_plan"/>
+    <participant id="Pool_pred" name="prediction-service" processRef="Proc_pred"/>
+    <participant id="Pool_obs2" name="observation-service" processRef="Proc_obs2"/>
+    <participant id="Pool_ai" name="ai-inference" processRef="Proc_ai"/>
+    <messageFlow id="MF_0" name="POST /api/predictions" sourceRef="p_req" targetRef="r_start"/>
+    <messageFlow id="MF_1" name="GET fenêtre" sourceRef="r_win" targetRef="q_start"/>
+    <messageFlow id="MF_2" name="mesures" sourceRef="q_end" targetRef="r_win"/>
+    <messageFlow id="MF_3" name="POST /predict" sourceRef="r_call" targetRef="i_start"/>
+    <messageFlow id="MF_4" name="valeurs prédites" sourceRef="i_end" targetRef="r_call"/>
+  </collaboration>
+  <process id="Proc_plan" name="Planificateur / Analyste" isExecutable="false">
+    <startEvent id="p_start" name="Échéance planifiée"><outgoing>SF_plan_0</outgoing><timerEventDefinition id="TED_p_start"/></startEvent>
+    <sendTask id="p_req" name="Demander une prévision"><incoming>SF_plan_0</incoming><outgoing>SF_plan_1</outgoing></sendTask>
+    <endEvent id="p_end" name="Demande envoyée"><incoming>SF_plan_1</incoming></endEvent>
+    <sequenceFlow id="SF_plan_0" sourceRef="p_start" targetRef="p_req"/>
+    <sequenceFlow id="SF_plan_1" sourceRef="p_req" targetRef="p_end"/>
+  </process>
+  <process id="Proc_pred" name="prediction-service" isExecutable="false">
+    <startEvent id="r_start" name="Demande reçue"><outgoing>SF_pred_0</outgoing><messageEventDefinition id="MED_r_start"/></startEvent>
+    <task id="r_valid" name="Valider la demande"><incoming>SF_pred_0</incoming><outgoing>SF_pred_1</outgoing></task>
+    <task id="r_win" name="Récupérer la fenêtre d'entrée"><incoming>SF_pred_1</incoming><outgoing>SF_pred_2</outgoing></task>
+    <exclusiveGateway id="r_g1" name="Fenêtre exploitable ?"><incoming>SF_pred_2</incoming><outgoing>SF_pred_3</outgoing><outgoing>SF_pred_4</outgoing></exclusiveGateway>
+    <endEvent id="r_422" name="Données insuffisantes (422)"><incoming>SF_pred_3</incoming><errorEventDefinition id="EED_r_422"/></endEvent>
+    <task id="r_norm" name="Joindre les horodatages"><incoming>SF_pred_4</incoming><outgoing>SF_pred_5</outgoing></task>
+    <task id="r_call" name="Appeler ai-inference"><incoming>SF_pred_5</incoming><outgoing>SF_pred_6</outgoing></task>
+    <exclusiveGateway id="r_g2" name="Réponse obtenue ?"><incoming>SF_pred_6</incoming><outgoing>SF_pred_7</outgoing><outgoing>SF_pred_8</outgoing></exclusiveGateway>
+    <endEvent id="r_503" name="Prévision indisponible (503)"><incoming>SF_pred_7</incoming><errorEventDefinition id="EED_r_503"/></endEvent>
+    <task id="r_save" name="Archiver la prévision"><incoming>SF_pred_8</incoming><outgoing>SF_pred_9</outgoing></task>
+    <intermediateThrowEvent id="r_pub" name="Publier prediction.created"><incoming>SF_pred_9</incoming><outgoing>SF_pred_10</outgoing><messageEventDefinition id="MED_r_pub"/></intermediateThrowEvent>
+    <endEvent id="r_end" name="Prévision archivée"><incoming>SF_pred_10</incoming></endEvent>
+    <sequenceFlow id="SF_pred_0" sourceRef="r_start" targetRef="r_valid"/>
+    <sequenceFlow id="SF_pred_1" sourceRef="r_valid" targetRef="r_win"/>
+    <sequenceFlow id="SF_pred_2" sourceRef="r_win" targetRef="r_g1"/>
+    <sequenceFlow id="SF_pred_3" name="non" sourceRef="r_g1" targetRef="r_422"/>
+    <sequenceFlow id="SF_pred_4" name="oui" sourceRef="r_g1" targetRef="r_norm"/>
+    <sequenceFlow id="SF_pred_5" sourceRef="r_norm" targetRef="r_call"/>
+    <sequenceFlow id="SF_pred_6" sourceRef="r_call" targetRef="r_g2"/>
+    <sequenceFlow id="SF_pred_7" name="non" sourceRef="r_g2" targetRef="r_503"/>
+    <sequenceFlow id="SF_pred_8" name="oui" sourceRef="r_g2" targetRef="r_save"/>
+    <sequenceFlow id="SF_pred_9" sourceRef="r_save" targetRef="r_pub"/>
+    <sequenceFlow id="SF_pred_10" sourceRef="r_pub" targetRef="r_end"/>
+  </process>
+  <process id="Proc_obs2" name="observation-service" isExecutable="false">
+    <startEvent id="q_start" name="Requête de fenêtre"><outgoing>SF_obs2_0</outgoing><messageEventDefinition id="MED_q_start"/></startEvent>
+    <task id="q_read" name="Lire les W + 6 dernières heures"><incoming>SF_obs2_0</incoming><outgoing>SF_obs2_1</outgoing></task>
+    <endEvent id="q_end" name="Fenêtre renvoyée"><incoming>SF_obs2_1</incoming><messageEventDefinition id="MED_q_end"/></endEvent>
+    <sequenceFlow id="SF_obs2_0" sourceRef="q_start" targetRef="q_read"/>
+    <sequenceFlow id="SF_obs2_1" sourceRef="q_read" targetRef="q_end"/>
+  </process>
+  <process id="Proc_ai" name="ai-inference" isExecutable="false">
+    <startEvent id="i_start" name="Requête /predict"><outgoing>SF_ai_0</outgoing><messageEventDefinition id="MED_i_start"/></startEvent>
+    <task id="i_shape" name="Préparer les entrées comme à l'entraînement"><incoming>SF_ai_0</incoming><outgoing>SF_ai_1</outgoing></task>
+    <task id="i_pred" name="Prédire, dénormaliser, intervalle et probabilité"><incoming>SF_ai_1</incoming><outgoing>SF_ai_2</outgoing></task>
+    <endEvent id="i_end" name="Prévision renvoyée"><incoming>SF_ai_2</incoming><messageEventDefinition id="MED_i_end"/></endEvent>
+    <sequenceFlow id="SF_ai_0" sourceRef="i_start" targetRef="i_shape"/>
+    <sequenceFlow id="SF_ai_1" sourceRef="i_shape" targetRef="i_pred"/>
+    <sequenceFlow id="SF_ai_2" sourceRef="i_pred" targetRef="i_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_P2"><bpmndi:BPMNPlane id="Plane_P2" bpmnElement="Collab_P2">
+    <bpmndi:BPMNShape id="Pool_plan_di" bpmnElement="Pool_plan" isHorizontal="true"><dc:Bounds x="0" y="0" width="1540" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="p_start_di" bpmnElement="p_start"><dc:Bounds x="92" y="57" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="35" y="97" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="p_req_di" bpmnElement="p_req"><dc:Bounds x="188" y="39" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="p_end_di" bpmnElement="p_end"><dc:Bounds x="364" y="57" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="307" y="97" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_plan_0_di" bpmnElement="SF_plan_0"><di:waypoint x="128" y="75"/><di:waypoint x="188" y="75"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_plan_1_di" bpmnElement="SF_plan_1"><di:waypoint x="304" y="75"/><di:waypoint x="364" y="75"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Pool_pred_di" bpmnElement="Pool_pred" isHorizontal="true"><dc:Bounds x="0" y="210" width="1540" height="242"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_start_di" bpmnElement="r_start"><dc:Bounds x="228" y="359" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="171" y="399" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_valid_di" bpmnElement="r_valid"><dc:Bounds x="324" y="341" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_win_di" bpmnElement="r_win"><dc:Bounds x="460" y="341" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_g1_di" bpmnElement="r_g1" isMarkerVisible="true"><dc:Bounds x="629" y="352" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="548" y="416" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_422_di" bpmnElement="r_422"><dc:Bounds x="772" y="267" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="715" y="307" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_norm_di" bpmnElement="r_norm"><dc:Bounds x="732" y="341" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_call_di" bpmnElement="r_call"><dc:Bounds x="868" y="341" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_g2_di" bpmnElement="r_g2" isMarkerVisible="true"><dc:Bounds x="1037" y="352" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="956" y="416" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_503_di" bpmnElement="r_503"><dc:Bounds x="1180" y="267" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1123" y="307" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_save_di" bpmnElement="r_save"><dc:Bounds x="1140" y="341" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_pub_di" bpmnElement="r_pub"><dc:Bounds x="1316" y="359" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1259" y="399" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_end_di" bpmnElement="r_end"><dc:Bounds x="1452" y="359" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1395" y="399" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_pred_0_di" bpmnElement="SF_pred_0"><di:waypoint x="264" y="377"/><di:waypoint x="324" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_1_di" bpmnElement="SF_pred_1"><di:waypoint x="440" y="377"/><di:waypoint x="460" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_2_di" bpmnElement="SF_pred_2"><di:waypoint x="576" y="377"/><di:waypoint x="629" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_3_di" bpmnElement="SF_pred_3"><di:waypoint x="654" y="352"/><di:waypoint x="654" y="285"/><di:waypoint x="772" y="285"/><bpmndi:BPMNLabel><dc:Bounds x="660" y="263" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_4_di" bpmnElement="SF_pred_4"><di:waypoint x="679" y="377"/><di:waypoint x="732" y="377"/><bpmndi:BPMNLabel><dc:Bounds x="686" y="355" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_5_di" bpmnElement="SF_pred_5"><di:waypoint x="848" y="377"/><di:waypoint x="868" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_6_di" bpmnElement="SF_pred_6"><di:waypoint x="984" y="377"/><di:waypoint x="1037" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_7_di" bpmnElement="SF_pred_7"><di:waypoint x="1062" y="352"/><di:waypoint x="1062" y="285"/><di:waypoint x="1180" y="285"/><bpmndi:BPMNLabel><dc:Bounds x="1068" y="263" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_8_di" bpmnElement="SF_pred_8"><di:waypoint x="1087" y="377"/><di:waypoint x="1140" y="377"/><bpmndi:BPMNLabel><dc:Bounds x="1094" y="355" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_9_di" bpmnElement="SF_pred_9"><di:waypoint x="1256" y="377"/><di:waypoint x="1316" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_pred_10_di" bpmnElement="SF_pred_10"><di:waypoint x="1352" y="377"/><di:waypoint x="1452" y="377"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Pool_obs2_di" bpmnElement="Pool_obs2" isHorizontal="true"><dc:Bounds x="0" y="512" width="1540" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="q_start_di" bpmnElement="q_start"><dc:Bounds x="364" y="569" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="307" y="609" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="q_read_di" bpmnElement="q_read"><dc:Bounds x="460" y="551" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="q_end_di" bpmnElement="q_end"><dc:Bounds x="636" y="569" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="579" y="609" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_obs2_0_di" bpmnElement="SF_obs2_0"><di:waypoint x="400" y="587"/><di:waypoint x="460" y="587"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_obs2_1_di" bpmnElement="SF_obs2_1"><di:waypoint x="576" y="587"/><di:waypoint x="636" y="587"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Pool_ai_di" bpmnElement="Pool_ai" isHorizontal="true"><dc:Bounds x="0" y="722" width="1540" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="i_start_di" bpmnElement="i_start"><dc:Bounds x="772" y="779" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="715" y="819" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="i_shape_di" bpmnElement="i_shape"><dc:Bounds x="868" y="761" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="i_pred_di" bpmnElement="i_pred"><dc:Bounds x="1004" y="761" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="i_end_di" bpmnElement="i_end"><dc:Bounds x="1180" y="779" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1123" y="819" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_ai_0_di" bpmnElement="SF_ai_0"><di:waypoint x="808" y="797"/><di:waypoint x="868" y="797"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_ai_1_di" bpmnElement="SF_ai_1"><di:waypoint x="984" y="797"/><di:waypoint x="1004" y="797"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_ai_2_di" bpmnElement="SF_ai_2"><di:waypoint x="1120" y="797"/><di:waypoint x="1180" y="797"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_0_di" bpmnElement="MF_0"><di:waypoint x="246" y="111"/><di:waypoint x="246" y="359"/><bpmndi:BPMNLabel><dc:Bounds x="252" y="228" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_1_di" bpmnElement="MF_1"><di:waypoint x="494" y="413"/><di:waypoint x="494" y="482"/><di:waypoint x="382" y="482"/><di:waypoint x="382" y="569"/><bpmndi:BPMNLabel><dc:Bounds x="378" y="465" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_2_di" bpmnElement="MF_2"><di:waypoint x="654" y="569"/><di:waypoint x="654" y="490"/><di:waypoint x="542" y="490"/><di:waypoint x="542" y="413"/><bpmndi:BPMNLabel><dc:Bounds x="538" y="493" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_3_di" bpmnElement="MF_3"><di:waypoint x="902" y="413"/><di:waypoint x="902" y="692"/><di:waypoint x="790" y="692"/><di:waypoint x="790" y="779"/><bpmndi:BPMNLabel><dc:Bounds x="786" y="675" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_4_di" bpmnElement="MF_4"><di:waypoint x="1198" y="779"/><di:waypoint x="1198" y="490"/><di:waypoint x="950" y="490"/><di:waypoint x="950" y="413"/><bpmndi:BPMNLabel><dc:Bounds x="1014" y="493" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

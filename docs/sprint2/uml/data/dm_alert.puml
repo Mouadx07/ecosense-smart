@@ -1,0 +1,86 @@
+@startuml dm_alert
+!include ../common.iuml
+title Base alert_db (MongoDB)
+class "alert_rules" as rules <<collection>> {
+  _id : ObjectId
+  name : string
+  type : "THRESHOLD" | "OUTLIER"
+       | "EARLY_WARNING" | "MODEL_DRIFT"
+  sensorId : UUID
+  variableCode : string
+  source : "OBSERVATION" | "PREDICTION"
+  horizonHours : int (optionnel)
+  operator : "GREATER_THAN" | "LESS_THAN"
+  threshold : double (optionnel)
+  sigmaFactor : double (optionnel)
+  probabilityMin : double (optionnel)
+  driftRatio : double (optionnel)
+  driftWindowHours : int (optionnel)
+  severity : string
+  enabled : bool
+  createdBy : string
+  createdAt : date
+  ..
+  index : { sensorId, variableCode, enabled }
+}
+class "alerts" as alerts <<collection>> {
+  _id : ObjectId
+  ruleId : ObjectId
+  sensorId : UUID
+  variableCode : string
+  type : string
+  severity : string
+  source : string
+  eventTime : date
+  observedValue : double
+  predictedValue : double
+  thresholdValue : double
+  residual : double
+  probability : double
+  driftRatio : double
+  status : "OPEN" | "ACKNOWLEDGED" | "RESOLVED"
+  raisedAt : date
+  history : [ { status, changedBy, changedAt, comment } ]
+  ..
+  index : { status, raisedAt: -1 }
+  index : { sensorId, eventTime: -1 }
+}
+class "forecast_snapshots" as fs <<collection>> {
+  _id : ObjectId
+  predictionId : UUID
+  sensorId : UUID
+  variableCode : string
+  targetTime : date
+  horizonHours : int
+  predictedValue : double
+  lowerBound : double
+  upperBound : double
+  exceedanceProbability : double
+  residualSigma1h : double
+  modelType : string
+  ..
+  unique : { sensorId, variableCode,
+             targetTime, horizonHours }
+  TTL : targetTime + 2 jours
+}
+class "processed_events" as pe <<collection>> {
+  _id : UUID (eventId)
+  processedAt : date
+  ..
+  TTL : 7 jours
+}
+class "residual_points" as rp <<collection>> {
+  _id : ObjectId
+  sensorId : UUID
+  variableCode : string
+  modelType : string
+  time : date
+  residual : double
+  sigma : double
+  ..
+  index : { sensorId, variableCode,
+            modelType, time }
+  TTL : 30 jours
+}
+rules "1" -- "0..*" alerts : ruleId
+@enduml

@@ -1,0 +1,17 @@
+{
+ "aq_GRU (ens.)_1": 0.476,
+ "aq_GRU (ens.)_6": 0.762,
+ "aq_GRU (ens.)_24": 0.916,
+ "aq_Transformer (ens.)_1": 0.542,
+ "aq_Transformer (ens.)_6": 0.875,
+ "aq_Transformer (ens.)_24": 0.818,
+ "aq_Transformer_MT (ens.)_1": 0.515,
+ "aq_Transformer_MT (ens.)_6": 0.726,
+ "aq_Transformer_MT (ens.)_24": 0.781,
+ "aq_Persistance_1": 0.515,
+ "aq_Persistance_6": 1.382,
+ "aq_Persistance_24": 0.786,
+ "aq_RefJournaliere_1": 0.774,
+ "aq_RefJournaliere_6": 0.777,
+ "aq_RefJournaliere_24": 0.786
+}

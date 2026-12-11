@@ -1,0 +1,29 @@
+@startuml ar_prediction
+!include ../common.iuml
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>controller</b>\nPredictionController\nEvaluationController\nModelController" as ctrl
+rectangle "<b>dto</b>\nPredictionCreateRequest\nPredictionResponse\nEvaluationResponse\nPredictRequest · PredictResponse" as dto
+rectangle "<b>service</b>\nPredictionService\nNormalizationService\nEvaluationService\nPredictionScheduler" as svc
+rectangle "<b>mapper</b> (MapStruct)\nPredictionMapper" as map
+rectangle "<b>client</b> (OpenFeign + Resilience4j)\nObservationClient\nInferenceClient\nInferenceFallback" as cli
+rectangle "<b>messaging</b>\nPredictionEventPublisher\nObservationEventListener" as msg
+rectangle "<b>repository</b> (Spring Data JPA)\nPredictionRequestRepository\nPredictionRepository\nPredictedValueRepository\nForecastEvaluationRepository\nPredictionScheduleRepository" as repo
+rectangle "<b>entity</b>\nPredictionRequest · Prediction\nPredictedValue\nForecastEvaluation\nPredictionSchedule" as ent
+database "PostgreSQL" as db
+queue "Kafka\nprediction.created\nobservation.ingested" as k
+rectangle "observation-service\nai-inference" as ext
+ctrl -down-> svc
+ctrl -right-> dto
+svc -right-> map
+map .up.> dto
+svc -down-> repo
+repo -right-> ent
+map .down.> ent
+repo -down-> db
+svc -left-> cli
+cli -down-> ext
+msg -right-> svc
+msg -down-> k
+@enduml

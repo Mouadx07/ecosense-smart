@@ -1,0 +1,27 @@
+@startuml uc_ai
+!include ../common.iuml
+left to right direction
+actor "prediction-service" as PS <<système>>
+actor "Consul" as C <<système>>
+actor "Prometheus" as P <<système>>
+rectangle "ai-inference" {
+  usecase "Obtenir une prévision" as I1
+  usecase "Valider la fenêtre brute\n(lignes, horodatages)" as I2
+  usecase "Préparer les entrées\ncomme à l'entraînement" as I3
+  usecase "Calculer intervalle\net probabilité" as I9
+  usecase "Mesurer la latence" as I4
+  usecase "Lister les modèles chargés" as I5
+  usecase "Consulter les métadonnées\nd'un modèle" as I6
+  usecase "Vérifier l'état de santé" as I7
+  usecase "Exposer les métriques" as I8
+}
+PS --> I1
+PS --> I5
+PS --> I6
+C --> I7
+P --> I8
+I1 ..> I2 : <<include>>
+I1 ..> I3 : <<include>>
+I1 ..> I4 : <<include>>
+I1 ..> I9 : <<include>>
+@enduml

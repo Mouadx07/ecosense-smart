@@ -1,0 +1,329 @@
+openapi: 3.0.3
+info:
+  title: ai-inference API
+  version: 1.1.0
+  description: 'Contrat REST de ai-inference -- EcoSense Smart. v1.1.0 : modèles V3 (fenêtre brute + horodatages,
+    prétraitement partagé avec le notebook, intervalles conformes, probabilité de dépassement).'
+servers:
+- url: http://ai-inference:8000
+  description: réseau Docker interne
+paths:
+  /predict:
+    post:
+      summary: Prévision multivariée à +1 h, +6 h et +24 h
+      tags:
+      - ai-inference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PredictResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Données non traitables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /models:
+    get:
+      summary: Lister les modèles chargés
+      tags:
+      - ai-inference
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ModelMetadata'
+  /models/{dataset}/{model_type}:
+    get:
+      summary: Métadonnées d'un modèle
+      tags:
+      - ai-inference
+      parameters:
+      - name: dataset
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: model_type
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelMetadata'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /health:
+    get:
+      summary: État de santé (Consul)
+      tags:
+      - ai-inference
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service indisponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /metrics:
+    get:
+      summary: Métriques Prometheus
+      tags:
+      - ai-inference
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        traceId:
+          type: string
+      required:
+      - timestamp
+      - status
+      - error
+      - message
+      - path
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - UP
+          - DOWN
+        models_loaded:
+          type: integer
+      required:
+      - status
+      - models_loaded
+    ModelMetadata:
+      type: object
+      properties:
+        dataset:
+          type: string
+        model_type:
+          type: string
+        version:
+          type: string
+        variables:
+          type: array
+          items:
+            type: string
+          description: Ordre des colonnes attendu dans rows
+        window_size:
+          type: integer
+        horizons:
+          type: array
+          items:
+            type: integer
+        mean:
+          type: array
+          items:
+            type: number
+            format: double
+        std:
+          type: array
+          items:
+            type: number
+            format: double
+        trained_at:
+          type: string
+          format: date-time
+        target:
+          type: string
+        input_rows_required:
+          type: integer
+          description: window_size + ffill_limit
+        ffill_limit:
+          type: integer
+        threshold_p90: &id001
+          type: number
+          format: double
+        tau_regression:
+          type: number
+          format: double
+          description: Seuil calibré sur validation (FPR ≤ 5 %) appliqué à la prévision +6 h
+        tau_probability:
+          type: number
+          format: double
+          nullable: true
+          description: Seuil calibré de la probabilité de dépassement (FPR validation ≤ 5 %)
+        residual_sigma_1h:
+          type: number
+          format: double
+          description: Écart-type des résidus à +1 h sur validation (règle OUTLIER et dérive)
+        conformal_q:
+          type: object
+          additionalProperties: *id001
+          description: Demi-largeur de l'intervalle conforme par horizon ("1","6","24")
+        test_metrics:
+          type: object
+          additionalProperties: true
+          description: Métriques de test (fiche modèle)
+      required:
+      - dataset
+      - model_type
+      - version
+      - variables
+      - window_size
+      - horizons
+      - mean
+      - std
+      - trained_at
+      - target
+      - input_rows_required
+      - threshold_p90
+      - tau_regression
+      - residual_sigma_1h
+      - conformal_q
+    PredictRequest:
+      type: object
+      properties:
+        dataset:
+          type: string
+          enum:
+          - jena_climate
+          - uci_air_quality
+        model_type:
+          type: string
+          enum:
+          - gru
+          - transformer
+          - transformer_mt
+        rows:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+              nullable: true
+          description: input_rows_required lignes horaires × F variables, de la plus ancienne à la plus récente,
+            en unités réelles ; null = valeur manquante. Ordre des colonnes = ModelMetadata.variables.
+        timestamps:
+          type: array
+          items:
+            type: string
+            format: date-time
+          description: Un horodatage horaire par ligne (même longueur que rows), utilisé pour les variables calendaires.
+      required:
+      - dataset
+      - model_type
+      - rows
+      - timestamps
+    PredictResponse:
+      type: object
+      properties:
+        dataset:
+          type: string
+        model_type:
+          type: string
+        model_version:
+          type: string
+        horizons:
+          type: array
+          items:
+            type: integer
+        variables:
+          type: array
+          items:
+            type: string
+        values:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+          description: Matrice 3 × F en unités réelles
+        intervals:
+          type: array
+          items:
+            $ref: '#/components/schemas/IntervalDto'
+          description: Intervalle conforme de la variable cible pour chaque horizon
+        exceedance_probability:
+          type: number
+          format: double
+          nullable: true
+          description: P(cible > seuil P90 à +6 h), calculée à partir de la prévision (calibration logistique sur validation), tous les modèles
+        latency_ms:
+          type: number
+          format: double
+      required:
+      - dataset
+      - model_type
+      - model_version
+      - horizons
+      - variables
+      - values
+      - intervals
+      - latency_ms
+    IntervalDto:
+      type: object
+      properties:
+        horizon:
+          type: integer
+        variable:
+          type: string
+        lower: *id001
+        upper: *id001
+        coverage:
+          type: number
+          format: double
+          description: Couverture visée, 0.9
+      required:
+      - horizon
+      - variable
+      - lower
+      - upper
+      - coverage

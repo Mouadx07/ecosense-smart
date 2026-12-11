@@ -1,0 +1,50 @@
+@startuml uc_global
+!include ../common.iuml
+left to right direction
+actor "Observateur" as Obs
+actor "Analyste\nenvironnemental" as Ana
+actor "Administrateur" as Adm
+actor "Simulateur\nde capteurs" as Sim <<système>>
+actor "Planificateur" as Plan <<système>>
+actor "Keycloak" as KC <<système>>
+Ana -up-|> Obs
+Adm -up-|> Ana
+
+rectangle "EcoSense Smart" {
+  package "observation-service" {
+    usecase "Consulter les mesures\net les tendances" as UC1
+    usecase "Importer des mesures (CSV)" as UC2
+    usecase "Gérer les capteurs\net les variables" as UC3
+    usecase "Transmettre une mesure" as UC4
+  }
+  package "prediction-service" {
+    usecase "Consulter les prévisions" as UC5
+    usecase "Demander une prévision" as UC6
+    usecase "Comparer GRU\net Transformer" as UC7
+  }
+  package "environment-alert-service" {
+    usecase "Recevoir les alertes\nen temps réel" as UC8
+    usecase "Acquitter une alerte" as UC9
+    usecase "Gérer les règles d'alerte" as UC10
+  }
+  usecase "S'authentifier" as AUTH
+}
+
+Obs --> UC1
+Obs --> UC5
+Obs --> UC8
+Ana --> UC2
+Ana --> UC6
+Ana --> UC7
+Ana --> UC9
+Adm --> UC3
+Adm --> UC10
+Sim --> UC4
+Plan --> UC6
+AUTH --> KC
+note right of KC
+  « S'authentifier » est inclus (<<include>>)
+  par tous les cas d'utilisation
+  des acteurs humains.
+end note
+@enduml

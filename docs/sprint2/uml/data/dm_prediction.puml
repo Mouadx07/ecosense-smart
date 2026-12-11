@@ -1,0 +1,66 @@
+@startuml dm_prediction
+!include ../common.iuml
+skinparam linetype ortho
+title Base prediction_db (PostgreSQL)
+entity "prediction_schedule" as sched {
+  * id : UUID <<PK>>
+  --
+  * sensor_id : UUID
+  * model_type : VARCHAR(16)
+  * cron_expression : VARCHAR(64)
+  * active : BOOLEAN
+  * created_by : VARCHAR(100)
+}
+entity "prediction_request" as req {
+  * id : UUID <<PK>>
+  --
+  * sensor_id : UUID
+  * dataset : VARCHAR(20)
+  * model_type : VARCHAR(16)
+  * trigger_type : VARCHAR(16)
+  schedule_id : UUID <<FK>>
+  * requested_by : VARCHAR(100)
+  * requested_at : TIMESTAMPTZ
+  * status : VARCHAR(16)
+  error_message : TEXT
+}
+entity "prediction" as pred {
+  * id : UUID <<PK>>
+  --
+  * request_id : UUID <<FK, UNIQUE>>
+  * model_version : VARCHAR(32)
+  * window_start : TIMESTAMPTZ
+  * window_end : TIMESTAMPTZ
+  * latency_ms : DOUBLE PRECISION
+  exceedance_probability : DOUBLE PRECISION
+  * created_at : TIMESTAMPTZ
+}
+entity "predicted_value" as pv {
+  * id : BIGSERIAL <<PK>>
+  --
+  * prediction_id : UUID <<FK>>
+  * horizon_hours : SMALLINT
+  * target_time : TIMESTAMPTZ
+  * variable_code : VARCHAR(16)
+  * value : DOUBLE PRECISION
+  lower_bound : DOUBLE PRECISION
+  upper_bound : DOUBLE PRECISION
+}
+entity "forecast_evaluation" as ev {
+  * id : BIGSERIAL <<PK>>
+  --
+  * predicted_value_id : BIGINT <<FK, UNIQUE>>
+  * observed_value : DOUBLE PRECISION
+  * absolute_error : DOUBLE PRECISION
+  * evaluated_at : TIMESTAMPTZ
+}
+entity "processed_event" as pe {
+  * event_id : UUID <<PK>>
+  --
+  * processed_at : TIMESTAMPTZ
+}
+sched |o--o{ req
+req ||--o| pred
+pred ||--|{ pv
+pv ||--o| ev
+@enduml

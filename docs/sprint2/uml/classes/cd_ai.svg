@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="822px" preserveAspectRatio="none" style="width:1106px;height:822px;" version="1.1" viewBox="0 0 1106 822" width="1106px" zoomAndPan="magnify"><defs/><g><!--class ModelRegistry--><rect fill="#FFFFFF" height="98.5977" id="ModelRegistry" style="stroke: #333333; stroke-width: 1.5;" width="298" x="6" y="209"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="114" y="225.625">ModelRegistry</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="303" y1="233.5195" y2="233.5195"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="14" y="243.2793"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="177" x="25" y="249.1445">models : dict[str, LoadedModel]</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="303" y1="256.0391" y2="256.0391"/><ellipse cx="17" cy="268.7988" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="138" x="25" y="271.6641">load_all(path : str) : None</text><ellipse cx="17" cy="283.3184" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="273" x="25" y="286.1836">get(dataset : str, model_type : str) : LoadedModel</text><ellipse cx="17" cy="297.8379" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="146" x="25" y="300.7031">list() : list[ModelMetadata]</text><!--class LoadedModel--><rect fill="#FFFFFF" height="84.0781" id="LoadedModel" style="stroke: #333333; stroke-width: 1.5;" width="177" x="66.5" y="425"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="116.5" y="441.625">LoadedModel</text><line style="stroke: #333333; stroke-width: 1.5;" x1="67.5" x2="242.5" y1="449.5195" y2="449.5195"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="74.5" y="459.2793"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="45" x="85.5" y="465.1445">key : str</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="74.5" y="473.7988"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="151" x="85.5" y="479.6641">keras_model : keras.Model</text><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="74.5" y="488.3184"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="152" x="85.5" y="494.1836">metadata : ModelMetadata</text><line style="stroke: #333333; stroke-width: 1.5;" x1="67.5" x2="242.5" y1="501.0781" y2="501.0781"/><!--class ModelMetadata--><rect fill="#FFFFFF" height="241.373" id="ModelMetadata" style="stroke: #333333; stroke-width: 1.5;" width="179" x="65.5" y="570"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="53" x="128.5" y="584.6875">«Pydantic»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="110.5" y="598.7246">ModelMetadata</text><line style="stroke: #333333; stroke-width: 1.5;" x1="66.5" x2="243.5" y1="606.6191" y2="606.6191"/><ellipse cx="76.5" cy="619.3789" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="84.5" y="622.2441">dataset : str</text><ellipse cx="76.5" cy="633.8984" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="84.5" y="636.7637">model_type : str</text><ellipse cx="76.5" cy="648.418" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="84.5" y="651.2832">version : str</text><ellipse cx="76.5" cy="662.9375" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="84.5" y="665.8027">variables : list[str]</text><ellipse cx="76.5" cy="677.457" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="84.5" y="680.3223">target : str</text><ellipse cx="76.5" cy="691.9766" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="95" x="84.5" y="694.8418">window_size : int</text><ellipse cx="76.5" cy="706.4961" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="137" x="84.5" y="709.3613">input_rows_required : int</text><ellipse cx="76.5" cy="721.0156" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="84.5" y="723.8809">horizons : list[int]</text><ellipse cx="76.5" cy="735.5352" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="114" x="84.5" y="738.4004">threshold_p90 : float</text><ellipse cx="76.5" cy="750.0547" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="84.5" y="752.9199">tau_probability : float</text><ellipse cx="76.5" cy="764.5742" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="135" x="84.5" y="767.4395">residual_sigma_1h : float</text><ellipse cx="76.5" cy="779.0938" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="84.5" y="781.959">conformal_q : dict[str, float]</text><ellipse cx="76.5" cy="793.6133" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="99" x="84.5" y="796.4785">test_metrics : dict</text><line style="stroke: #333333; stroke-width: 1.5;" x1="66.5" x2="243.5" y1="803.373" y2="803.373"/><!--class Preprocessing--><rect fill="#FFFFFF" height="96.1777" id="Preprocessing" style="stroke: #333333; stroke-width: 1.5;" width="316" x="339" y="210.5"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="87" x="453.5" y="225.1875">«module partagé»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="456" y="239.2246">Preprocessing</text><line style="stroke: #333333; stroke-width: 1.5;" x1="340" x2="654" y1="247.1191" y2="247.1191"/><line style="stroke: #333333; stroke-width: 1.5;" x1="340" x2="654" y1="255.1191" y2="255.1191"/><ellipse cx="350" cy="267.8789" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="291" x="358" y="270.7441">prepare_window(rows, timestamps, meta) : ndarray</text><ellipse cx="350" cy="282.3984" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="175" x="358" y="285.2637">denormalize(y, meta) : ndarray</text><ellipse cx="350" cy="296.918" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="249" x="358" y="299.7832">exceedance_probability(values, meta) : float</text><!--class InferenceService--><rect fill="#FFFFFF" height="84.0781" id="InferenceService" style="stroke: #333333; stroke-width: 1.5;" width="293" x="560.5" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="658" y="24.625">InferenceService</text><line style="stroke: #333333; stroke-width: 1.5;" x1="561.5" x2="852.5" y1="32.5195" y2="32.5195"/><rect fill="none" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="568.5" y="42.2793"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="135" x="579.5" y="48.1445">registry : ModelRegistry</text><line style="stroke: #333333; stroke-width: 1.5;" x1="561.5" x2="852.5" y1="55.0391" y2="55.0391"/><ellipse cx="571.5" cy="67.7988" fill="#84BE84" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="268" x="579.5" y="70.6641">predict(req : PredictRequest) : PredictResponse</text><rect fill="#F24D5C" height="6" style="stroke: #C82930; stroke-width: 1.0;" width="6" x="568.5" y="79.3184"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="250" x="579.5" y="85.1836">check_rows(rows, timestamps, meta) : None</text><!--class PredictRequest--><rect fill="#FFFFFF" height="110.6973" id="PredictRequest" style="stroke: #333333; stroke-width: 1.5;" width="175" x="690.5" y="203"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="53" x="751.5" y="217.6875">«Pydantic»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="734.5" y="231.7246">PredictRequest</text><line style="stroke: #333333; stroke-width: 1.5;" x1="691.5" x2="864.5" y1="239.6191" y2="239.6191"/><ellipse cx="701.5" cy="252.3789" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="709.5" y="255.2441">dataset : str</text><ellipse cx="701.5" cy="266.8984" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="709.5" y="269.7637">model_type : str</text><ellipse cx="701.5" cy="281.418" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="150" x="709.5" y="284.2832">rows : list[list[float | None]]</text><ellipse cx="701.5" cy="295.9375" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="149" x="709.5" y="298.8027">timestamps : list[datetime]</text><line style="stroke: #333333; stroke-width: 1.5;" x1="691.5" x2="864.5" y1="305.6973" y2="305.6973"/><!--class PredictResponse--><rect fill="#FFFFFF" height="183.2949" id="PredictResponse" style="stroke: #333333; stroke-width: 1.5;" width="194" x="901" y="167"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="53" x="971.5" y="181.6875">«Pydantic»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="950" y="195.7246">PredictResponse</text><line style="stroke: #333333; stroke-width: 1.5;" x1="902" x2="1094" y1="203.6191" y2="203.6191"/><ellipse cx="912" cy="216.3789" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="920" y="219.2441">dataset : str</text><ellipse cx="912" cy="230.8984" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="920" y="233.7637">model_type : str</text><ellipse cx="912" cy="245.418" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="920" y="248.2832">model_version : str</text><ellipse cx="912" cy="259.9375" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="920" y="262.8027">horizons : list[int]</text><ellipse cx="912" cy="274.457" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="920" y="277.3223">variables : list[str]</text><ellipse cx="912" cy="288.9766" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="920" y="291.8418">values : list[list[float]]</text><ellipse cx="912" cy="303.4961" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="145" x="920" y="306.3613">intervals : list[IntervalDto]</text><ellipse cx="912" cy="318.0156" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="169" x="920" y="320.8809">exceedance_probability : float</text><ellipse cx="912" cy="332.5352" fill="none" rx="3" ry="3" style="stroke: #038048; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="920" y="335.4004">latency_ms : float</text><line style="stroke: #333333; stroke-width: 1.5;" x1="902" x2="1094" y1="342.2949" y2="342.2949"/><path d="M401.5,447.5 L401.5,486.5391 A0,0 0 0 0 401.5,486.5391 L592.5,486.5391 A0,0 0 0 0 592.5,486.5391 L592.5,457.5 L582.5,447.5 L501,447.5 L497,306.6 L493,447.5 L401.5,447.5 A0,0 0 0 0 401.5,447.5 " fill="#FFFFF0" style="stroke: #999999; stroke-width: 1.0;"/><path d="M582.5,447.5 L582.5,457.5 L592.5,457.5 L582.5,447.5 " fill="#FFFFF0" style="stroke: #999999; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="170" x="407.5" y="464.125">Code généré par le notebook :</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="148" x="407.5" y="478.6445">identique à l'entraînement</text><!--link ModelRegistry to LoadedModel--><path d="M155,321.18 C155,321.18 155,424.74 155,424.74 " fill="none" id="ModelRegistry-LoadedModel" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="155,308.18,151,314.18,155,320.18,159,314.18,155,308.18" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="36" x="156" y="391.6563">charge</text><polygon fill="#000000" points="170.5,400.3096,172.5,404.3096,174.5,400.3096,170.5,400.3096" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="150.7438" y="326.0799">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="7" x="147.4203" y="414.3395">6</text><!--link LoadedModel to ModelMetadata--><path d="M155,522.04 C155,522.04 155,569.89 155,569.89 " fill="none" id="LoadedModel-ModelMetadata" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="155,509.04,151,515.04,155,521.04,159,515.04,155,509.04" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="150.6688" y="527.7549">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="150.8719" y="559.4012">1</text><!--link InferenceService to ModelRegistry--><path d="M560.16,50 C396.63,50 155,50 155,50 C155,50 155,203.82 155,203.82 " fill="none" id="InferenceService-ModelRegistry" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="155,208.82,159,199.82,155,203.82,151,199.82,155,208.82" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#000000" points="360,129.1548,356,131.1548,360,133.1548,360,129.1548" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="32" x="366" y="133.6563">utilise</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="150.7063" y="198.2771">1</text><!--link InferenceService to Preprocessing--><path d="M607.75,92.19 C607.75,92.19 607.75,205.16 607.75,205.16 " fill="none" id="InferenceService-Preprocessing" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="607.75,210.16,611.75,201.16,607.75,205.16,603.75,201.16,607.75,210.16" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="32" x="568" y="133.6563">utilise</text><polygon fill="#000000" points="580.5,142.3096,582.5,146.3096,584.5,142.3096,580.5,142.3096" style="stroke: #000000; stroke-width: 1.0;"/><!--link InferenceService to PredictRequest--><path d="M744.83,92.19 C744.83,92.19 744.83,197.92 744.83,197.92 " fill="none" id="InferenceService-PredictRequest" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="744.83,202.92,748.83,193.92,744.83,197.92,740.83,193.92,744.83,202.92" style="stroke: #333333; stroke-width: 1.0;"/><!--link InferenceService to PredictResponse--><path d="M799.17,92.34 C799.17,131.94 799.17,185 799.17,185 C799.17,185 895.91,185 895.91,185 " fill="none" id="InferenceService-PredictResponse" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="900.91,185,891.91,181,895.91,185,891.91,189,900.91,185" style="stroke: #333333; stroke-width: 1.0;"/><!--
+@startuml cd_ai
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam folder {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam linetype ortho
+class ModelRegistry {
+  - models : dict[str, LoadedModel]
+  + load_all(path : str) : None
+  + get(dataset : str, model_type : str) : LoadedModel
+  + list() : list[ModelMetadata]
+}
+class LoadedModel {
+  - key : str
+  - keras_model : keras.Model
+  - metadata : ModelMetadata
+}
+class ModelMetadata <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + version : str
+  + variables : list[str]
+  + target : str
+  + window_size : int
+  + input_rows_required : int
+  + horizons : list[int]
+  + threshold_p90 : float
+  + tau_probability : float
+  + residual_sigma_1h : float
+  + conformal_q : dict[str, float]
+  + test_metrics : dict
+}
+class Preprocessing <<module partagé>> {
+  + prepare_window(rows, timestamps, meta) : ndarray
+  + denormalize(y, meta) : ndarray
+  + exceedance_probability(values, meta) : float
+}
+class InferenceService {
+  - registry : ModelRegistry
+  + predict(req : PredictRequest) : PredictResponse
+  - check_rows(rows, timestamps, meta) : None
+}
+class PredictRequest <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + rows : list[list[float | None]]
+  + timestamps : list[datetime]
+}
+class PredictResponse <<Pydantic>> {
+  + dataset : str
+  + model_type : str
+  + model_version : str
+  + horizons : list[int]
+  + variables : list[str]
+  + values : list[list[float]]
+  + intervals : list[IntervalDto]
+  + exceedance_probability : float
+  + latency_ms : float
+}
+ModelRegistry "1" *- - "6" LoadedModel : charge >
+LoadedModel "1" *- - "1" ModelMetadata
+InferenceService - -> "1" ModelRegistry : utilise >
+InferenceService ..> Preprocessing : utilise >
+InferenceService ..> PredictRequest
+InferenceService ..> PredictResponse
+note bottom of Preprocessing
+  Code généré par le notebook :
+  identique à l'entraînement
+end note
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1523
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

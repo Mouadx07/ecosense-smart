@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1000px" preserveAspectRatio="none" style="width:1071px;height:1000px;" version="1.1" viewBox="0 0 1071 1000" width="1071px" zoomAndPan="magnify"><defs/><g><!--cluster EcoSense Smart--><rect fill="#FFFFFF" height="950" style="stroke: #333333; stroke-width: 1.5;" width="262" x="397" y="24"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="95" x="480.5" y="37.625">EcoSense Smart</text><!--cluster observation-service--><polygon fill="#FAFAFA" points="421,323,545,323,552,343.5195,635,343.5195,635,647,421,647,421,323" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="421" x2="552" y1="343.5195" y2="343.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="118" x="425" y="336.625">observation-service</text><!--cluster prediction-service--><polygon fill="#FAFAFA" points="430.5,671,544.5,671,551.5,691.5195,625.5,691.5195,625.5,912,430.5,912,430.5,671" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="430.5" x2="551.5" y1="691.5195" y2="691.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="108" x="434.5" y="684.625">prediction-service</text><!--cluster environment-alert-service--><polygon fill="#FAFAFA" points="431.5,65,590.5,65,597.5,85.5195,624.5,85.5195,624.5,299,431.5,299,431.5,65" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="431.5" x2="597.5" y1="85.5195" y2="85.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="153" x="435.5" y="78.625">environment-alert-service</text><ellipse cx="527.9137" cy="944.0827" fill="#FFFFFF" rx="55.9137" ry="13.5827" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="489.4137" y="947.8425">S'authentifier</text><ellipse cx="528.0569" cy="534.8725" fill="#FFFFFF" rx="87.0569" ry="22.3725" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="126" x="465.0569" y="533.0672">Consulter les mesures</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="482.0569" y="547.5867">et les tendances</text><ellipse cx="527.8499" cy="457.07" fill="#FFFFFF" rx="90.8499" ry="20.57" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="160" x="447.8499" y="460.8297">Importer des mesures (CSV)</text><ellipse cx="528.1194" cy="379.169" fill="#FFFFFF" rx="74.1194" ry="22.669" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="475.6194" y="376.9201">Gérer les capteurs</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="485.6194" y="391.4396">et les variables</text><ellipse cx="527.796" cy="611.8592" fill="#FFFFFF" rx="82.296" ry="18.8592" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="457.296" y="615.619">Transmettre une mesure</text><ellipse cx="528.1411" cy="876.8282" fill="#FFFFFF" rx="79.6411" ry="18.3282" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="135" x="460.6411" y="880.588">Consulter les prévisions</text><ellipse cx="527.9083" cy="805.1817" fill="#FFFFFF" rx="81.4083" ry="18.6817" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="139" x="458.4083" y="808.9414">Demander une prévision</text><ellipse cx="527.8428" cy="727.9751" fill="#FFFFFF" rx="64.3428" ry="23.4751" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="484.3428" y="724.5581">Comparer GRU</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="86" x="484.8428" y="739.0776">et Transformer</text><ellipse cx="528.1595" cy="120.2279" fill="#FFFFFF" rx="77.1595" ry="22.2279" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="472.1595" y="118.6421">Recevoir les alertes</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="489.6595" y="133.1616">en temps réel</text><ellipse cx="528.2353" cy="193.8471" fill="#FFFFFF" rx="69.7353" ry="16.3471" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="472.2353" y="197.6068">Acquitter une alerte</text><ellipse cx="528.0233" cy="264.0047" fill="#FFFFFF" rx="80.5233" ry="18.5047" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="137" x="459.5233" y="267.7644">Gérer les règles d'alerte</text><!--entity Obs--><ellipse cx="41.5" cy="414" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M41.5,422 L41.5,449 M28.5,430 L54.5,430 M41.5,449 L28.5,464 M41.5,449 L54.5,464 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="6" y="478.625">Observateur</text><!--entity Ana--><ellipse cx="185" cy="357" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M185,365 L185,392 M172,373 L198,373 M185,392 L172,407 M185,392 L198,407 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="137" y="421.625">Analyste</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="137" y="436.1445">environnemental</text><!--entity Adm--><ellipse cx="335" cy="300" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M335,308 L335,335 M322,316 L348,316 M335,335 L322,350 M335,335 L348,350 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="293" y="364.625">Administrateur</text><!--entity Sim--><ellipse cx="335" cy="570.0195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M335,578.0195 L335,605.0195 M322,586.0195 L348,586.0195 M335,605.0195 L322,620.0195 M335,605.0195 L348,620.0195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="62" x="301.5" y="634.6445">Simulateur</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="67" x="301.5" y="649.1641">de capteurs</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="304" y="557.125">«système»</text><!--entity Plan--><ellipse cx="335" cy="783.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M335,791.5195 L335,818.5195 M322,799.5195 L348,799.5195 M335,818.5195 L322,833.5195 M335,818.5195 L348,833.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="72" x="299" y="848.1445">Planificateur</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="304" y="770.625">«système»</text><!--entity KC--><ellipse cx="710" cy="922.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M710,930.5195 L710,957.5195 M697,938.5195 L723,938.5195 M710,957.5195 L697,972.5195 M710,957.5195 L723,972.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="53" x="683.5" y="987.1445">Keycloak</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="679" y="909.625">«système»</text><path d="M801,917 L801,940 L741.31,944 L801,948 L801,970.5586 A0,0 0 0 0 801,970.5586 L1059,970.5586 A0,0 0 0 0 1059,970.5586 L1059,927 L1049,917 L801,917 A0,0 0 0 0 801,917 " fill="#FFFFF0" style="stroke: #999999; stroke-width: 1.0;"/><path d="M1049,917 L1049,927 L1059,927 L1049,917 " fill="#FFFFF0" style="stroke: #999999; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="237" x="807" y="933.625">« S'authentifier » est inclus (&lt;&lt;include&gt;&gt;)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="807" y="948.1445">par tous les cas d'utilisation</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="807" y="962.6641">des acteurs humains.</text><!--link Obs to Ana--><path d="M96.43,423.94 C109.77,419.23 123.95,414.22 136.92,409.64 " fill="none" id="Obs-Ana" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="none" points="98.3,430.71,77.11,430.77,93.64,417.51,98.3,430.71" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to Adm--><path d="M251.78,364.56 C265.69,358.54 280,352.35 292.7,346.86 " fill="none" id="Ana-Adm" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="none" points="254.37,371.06,233.24,372.57,248.81,358.21,254.37,371.06" style="stroke: #333333; stroke-width: 1.0;"/><!--link Obs to UC1--><path d="M77.34,449.62 C155.41,464.44 345.8,500.59 452.11,520.78 " fill="none" id="Obs-UC1" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="457.1,521.73,449.0179,516.1015,452.1901,520.7852,447.5063,523.9574,457.1,521.73" style="stroke: #333333; stroke-width: 1.0;"/><!--link Obs to UC5--><path d="M50.37,482.06 C71.18,573.64 137.1,801.36 293,893 C320.57,909.21 402.41,899.5 461.54,889.58 " fill="none" id="Obs-UC5" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="466.47,888.74,456.9314,886.2875,461.5392,889.5689,458.2577,894.1767,466.47,888.74" style="stroke: #333333; stroke-width: 1.0;"/><!--link Obs to UC8--><path d="M70.42,403.88 C88.04,380.67 112.11,351.49 137,329 C237.07,238.6 266.79,217 389,160 C411.79,149.37 438.04,140.91 461.48,134.55 " fill="none" id="Obs-UC8" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="466.44,133.23,456.7138,131.6804,461.6084,134.5165,458.7723,139.4111,466.44,133.23" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to UC2--><path d="M233.06,401.83 C289.68,412.46 385.46,430.44 452.24,442.97 " fill="none" id="Ana-UC2" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="457.4,443.94,449.3021,438.3342,452.4874,443.009,447.8126,446.1943,457.4,443.94" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to UC6--><path d="M189.26,439.25 C197.99,548.11 225.96,815.35 293,869 C322.15,892.32 345.83,889.55 377,869 C388.3,861.55 378.74,849.83 389,841 C405.25,827.02 426.28,818.38 447.01,813.06 " fill="none" id="Ana-UC6" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="451.99,811.85,442.2981,810.0985,447.1326,813.0358,444.1954,817.8703,451.99,811.85" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to UC7--><path d="M190.8,439.14 C199.75,500.96 224.75,609.83 293,670 C338.3,709.94 406.88,723.28 458.1,727.32 " fill="none" id="Ana-UC7" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="463.31,727.7,454.6188,723.0672,458.3228,727.3427,454.0472,731.0467,463.31,727.7" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to UC9--><path d="M219.26,346.78 C238.68,322.22 264.85,292.88 293,272 C343.71,234.38 413.62,214.22 463.8,203.89 " fill="none" id="Ana-UC9" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="468.9,202.86,459.2819,200.7404,464.001,203.8598,460.8816,208.5789,468.9,202.86" style="stroke: #333333; stroke-width: 1.0;"/><!--link Adm to UC3--><path d="M377.44,339.85 C403.37,346.64 437.23,355.5 466.17,363.08 " fill="none" id="Adm-UC3" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="471.14,364.38,463.4552,358.2201,466.3048,363.1068,461.4181,365.9564,471.14,364.38" style="stroke: #333333; stroke-width: 1.0;"/><!--link Adm to UC10--><path d="M377.44,314.9 C406.71,304.94 446.07,291.54 477.07,280.99 " fill="none" id="Adm-UC10" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="481.97,279.32,472.1603,278.4422,477.2381,280.9354,474.745,286.0132,481.97,279.32" style="stroke: #333333; stroke-width: 1.0;"/><!--link Sim to UC4--><path d="M368.83,601.23 C389.43,602.64 417,604.51 443.34,606.31 " fill="none" id="Sim-UC4" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="448.59,606.66,439.8856,602.052,443.6018,606.317,439.3368,610.0331,448.59,606.66" style="stroke: #333333; stroke-width: 1.0;"/><!--link Plan to UC6--><path d="M371.03,805 C390.74,805 416.28,805 440.97,805 " fill="none" id="Plan-UC6" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="446.22,805,437.22,801,441.22,805,437.22,809,446.22,805" style="stroke: #333333; stroke-width: 1.0;"/><!--link AUTH to KC--><path d="M584.47,944 C613.5,944 648.18,944 673.56,944 " fill="none" id="AUTH-KC" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="678.83,944,669.83,940,673.83,944,669.83,948,678.83,944" style="stroke: #333333; stroke-width: 1.0;"/><!--
+@startuml uc_global
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam queue {
+  BackgroundColor #F0F0F0
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+left to right direction
+actor "Observateur" as Obs
+actor "Analyste\nenvironnemental" as Ana
+actor "Administrateur" as Adm
+actor "Simulateur\nde capteurs" as Sim <<système>>
+actor "Planificateur" as Plan <<système>>
+actor "Keycloak" as KC <<système>>
+Ana -up-|> Obs
+Adm -up-|> Ana
+
+rectangle "EcoSense Smart" {
+  package "observation-service" {
+    usecase "Consulter les mesures\net les tendances" as UC1
+    usecase "Importer des mesures (CSV)" as UC2
+    usecase "Gérer les capteurs\net les variables" as UC3
+    usecase "Transmettre une mesure" as UC4
+  }
+  package "prediction-service" {
+    usecase "Consulter les prévisions" as UC5
+    usecase "Demander une prévision" as UC6
+    usecase "Comparer GRU\net Transformer" as UC7
+  }
+  package "environment-alert-service" {
+    usecase "Recevoir les alertes\nen temps réel" as UC8
+    usecase "Acquitter une alerte" as UC9
+    usecase "Gérer les règles d'alerte" as UC10
+  }
+  usecase "S'authentifier" as AUTH
+}
+
+Obs - -> UC1
+Obs - -> UC5
+Obs - -> UC8
+Ana - -> UC2
+Ana - -> UC6
+Ana - -> UC7
+Ana - -> UC9
+Adm - -> UC3
+Adm - -> UC10
+Sim - -> UC4
+Plan - -> UC6
+AUTH - -> KC
+note right of KC
+  « S'authentifier » est inclus (<<include>>)
+  par tous les cas d'utilisation
+  des acteurs humains.
+end note
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

@@ -1,0 +1,140 @@
+{
+  "dataset": "uci_air_quality",
+  "model_type": "transformer_mt",
+  "version": "3.1.1",
+  "trained_at": "2026-12-10T21:51:18+00:00",
+  "tensorflow_version": "2.21.0",
+  "keras_version": "3.15.1",
+  "selected_seed": 456,
+  "features": [
+    "CO(GT)",
+    "PT08.S1(CO)",
+    "C6H6(GT)",
+    "NOx(GT)",
+    "NO2(GT)",
+    "T",
+    "RH",
+    "AH"
+  ],
+  "target": "CO(GT)",
+  "input_features": [
+    "CO(GT)",
+    "PT08.S1(CO)",
+    "C6H6(GT)",
+    "NOx(GT)",
+    "NO2(GT)",
+    "T",
+    "RH",
+    "AH",
+    "mask::CO(GT)",
+    "mask::PT08.S1(CO)",
+    "mask::C6H6(GT)",
+    "mask::NOx(GT)",
+    "mask::NO2(GT)",
+    "mask::T",
+    "mask::RH",
+    "mask::AH",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "window": 48,
+  "input_rows_required": 54,
+  "horizons": [
+    1,
+    6,
+    24
+  ],
+  "mean": [
+    2.1357085704803467,
+    1099.194091796875,
+    10.770051956176758,
+    201.06040954589844,
+    99.0890884399414,
+    21.6649112701416,
+    47.9146842956543,
+    1.175929069519043
+  ],
+  "std": [
+    1.4381710290908813,
+    219.731689453125,
+    7.644709587097168,
+    190.76974487304688,
+    40.873626708984375,
+    7.678988456726074,
+    17.433910369873047,
+    0.3535310626029968
+  ],
+  "ffill_limit": 6,
+  "use_mask_input": true,
+  "use_calendar": true,
+  "use_anchor": true,
+  "nonnegative": [
+    "CO(GT)",
+    "PT08.S1(CO)",
+    "C6H6(GT)",
+    "NOx(GT)",
+    "NO2(GT)",
+    "RH",
+    "AH"
+  ],
+  "calibration": {
+    "method": "platt",
+    "a": 0.46540349085927396,
+    "b": -0.9230916509720593
+  },
+  "outputs": {
+    "reg": [
+      3,
+      8
+    ],
+    "cls": "P(target > threshold at +6 h), raw; apply calibrate_probability(p, meta)"
+  },
+  "hyperparameters": {
+    "window": 48,
+    "d_model": 64,
+    "heads": 4,
+    "num_blocks": 1,
+    "dropout": 0.2,
+    "lr": 0.001
+  },
+  "param_count": 41585,
+  "alert": {
+    "threshold_p90": 4.099999904632568,
+    "horizon_h": 6,
+    "max_fpr_validation": 0.05,
+    "tau_regression": 4.5396728786968055,
+    "tau_probability": 0.427271572310375,
+    "probability_source": "forecast"
+  },
+  "outlier": {
+    "sigma_residual_1h_validation": 0.8964393138885498,
+    "k": 3.0
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "q_target_by_horizon": {
+      "1": 1.4792356491088867,
+      "6": 2.106940746307373,
+      "24": 2.4471147060394287
+    }
+  },
+  "metrics": {
+    "val_mae_target": 0.9003649950027466,
+    "test_mae_target_by_horizon": {
+      "1": 0.5279488563537598,
+      "6": 0.7550777792930603,
+      "24": 0.8063400387763977
+    }
+  },
+  "load": "import ecosense_layers; keras.models.load_model(path, compile=False)",
+  "forecast_probability": {
+    "method": "logistic",
+    "horizon": 6,
+    "a": 1.0508774617537076,
+    "b": -5.063633338417448,
+    "fitted_on": "validation",
+    "note": "p = sigmoid(a * forecast_target_6h + b)"
+  }
+}

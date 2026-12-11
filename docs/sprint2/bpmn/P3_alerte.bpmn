@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_P3" targetNamespace="http://ecosense-smart/bpmn" exporter="ecosense-smart" exporterVersion="1.0">
+  <collaboration id="Collab_P3">
+    <participant id="Pool_alert3" name="environment-alert-service" processRef="Proc_alert3"/>
+    <participant id="Pool_analyst" name="Analyste environnemental" processRef="Proc_analyst"/>
+    <messageFlow id="MF_0" name="SSE" sourceRef="b_sse" targetRef="n_start"/>
+    <messageFlow id="MF_1" name="PATCH /acknowledge" sourceRef="n_ack" targetRef="b_ack"/>
+  </collaboration>
+  <process id="Proc_alert3" name="environment-alert-service" isExecutable="false">
+    <startEvent id="b_start" name="Événement Kafka reçu"><outgoing>SF_alert3_0</outgoing><messageEventDefinition id="MED_b_start"/></startEvent>
+    <task id="b_rules" name="Sélectionner les règles applicables"><incoming>SF_alert3_0</incoming><outgoing>SF_alert3_1</outgoing></task>
+    <exclusiveGateway id="b_g1" name="Type d'événement ?"><incoming>SF_alert3_1</incoming><outgoing>SF_alert3_2</outgoing><outgoing>SF_alert3_3</outgoing></exclusiveGateway>
+    <task id="b_res" name="Calculer le résidu observé − prédit"><incoming>SF_alert3_2</incoming><outgoing>SF_alert3_4</outgoing></task>
+    <task id="b_thr" name="Comparer prévision ou probabilité au seuil"><incoming>SF_alert3_3</incoming><outgoing>SF_alert3_5</outgoing></task>
+    <exclusiveGateway id="b_gm" name=""><incoming>SF_alert3_4</incoming><incoming>SF_alert3_5</incoming><outgoing>SF_alert3_6</outgoing></exclusiveGateway>
+    <exclusiveGateway id="b_g2" name="Règle déclenchée ?"><incoming>SF_alert3_6</incoming><outgoing>SF_alert3_7</outgoing><outgoing>SF_alert3_8</outgoing></exclusiveGateway>
+    <endEvent id="b_none" name="Aucune alerte"><incoming>SF_alert3_7</incoming></endEvent>
+    <task id="b_create" name="Créer et historiser l'alerte (OPEN)"><incoming>SF_alert3_8</incoming><outgoing>SF_alert3_9</outgoing></task>
+    <intermediateThrowEvent id="b_pub" name="Publier alert.raised"><incoming>SF_alert3_9</incoming><outgoing>SF_alert3_10</outgoing><messageEventDefinition id="MED_b_pub"/></intermediateThrowEvent>
+    <sendTask id="b_sse" name="Diffuser l'alerte (SSE)"><incoming>SF_alert3_10</incoming><outgoing>SF_alert3_11</outgoing></sendTask>
+    <receiveTask id="b_ack" name="Enregistrer l'acquittement"><incoming>SF_alert3_11</incoming><outgoing>SF_alert3_12</outgoing></receiveTask>
+    <task id="b_close" name="Clôturer au retour à la normale"><incoming>SF_alert3_12</incoming><outgoing>SF_alert3_13</outgoing></task>
+    <endEvent id="b_end" name="Alerte résolue"><incoming>SF_alert3_13</incoming></endEvent>
+    <sequenceFlow id="SF_alert3_0" sourceRef="b_start" targetRef="b_rules"/>
+    <sequenceFlow id="SF_alert3_1" sourceRef="b_rules" targetRef="b_g1"/>
+    <sequenceFlow id="SF_alert3_2" name="mesure" sourceRef="b_g1" targetRef="b_res"/>
+    <sequenceFlow id="SF_alert3_3" name="prévision" sourceRef="b_g1" targetRef="b_thr"/>
+    <sequenceFlow id="SF_alert3_4" sourceRef="b_res" targetRef="b_gm"/>
+    <sequenceFlow id="SF_alert3_5" sourceRef="b_thr" targetRef="b_gm"/>
+    <sequenceFlow id="SF_alert3_6" sourceRef="b_gm" targetRef="b_g2"/>
+    <sequenceFlow id="SF_alert3_7" name="non" sourceRef="b_g2" targetRef="b_none"/>
+    <sequenceFlow id="SF_alert3_8" name="oui" sourceRef="b_g2" targetRef="b_create"/>
+    <sequenceFlow id="SF_alert3_9" sourceRef="b_create" targetRef="b_pub"/>
+    <sequenceFlow id="SF_alert3_10" sourceRef="b_pub" targetRef="b_sse"/>
+    <sequenceFlow id="SF_alert3_11" sourceRef="b_sse" targetRef="b_ack"/>
+    <sequenceFlow id="SF_alert3_12" sourceRef="b_ack" targetRef="b_close"/>
+    <sequenceFlow id="SF_alert3_13" sourceRef="b_close" targetRef="b_end"/>
+  </process>
+  <process id="Proc_analyst" name="Analyste environnemental" isExecutable="false">
+    <startEvent id="n_start" name="Alerte affichée"><outgoing>SF_analyst_0</outgoing><messageEventDefinition id="MED_n_start"/></startEvent>
+    <userTask id="n_anal" name="Analyser la mesure et la prévision"><incoming>SF_analyst_0</incoming><outgoing>SF_analyst_1</outgoing></userTask>
+    <userTask id="n_ack" name="Acquitter l'alerte"><incoming>SF_analyst_1</incoming><outgoing>SF_analyst_2</outgoing></userTask>
+    <endEvent id="n_end" name="Alerte prise en charge"><incoming>SF_analyst_2</incoming></endEvent>
+    <sequenceFlow id="SF_analyst_0" sourceRef="n_start" targetRef="n_anal"/>
+    <sequenceFlow id="SF_analyst_1" sourceRef="n_anal" targetRef="n_ack"/>
+    <sequenceFlow id="SF_analyst_2" sourceRef="n_ack" targetRef="n_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_P3"><bpmndi:BPMNPlane id="Plane_P3" bpmnElement="Collab_P3">
+    <bpmndi:BPMNShape id="Pool_alert3_di" bpmnElement="Pool_alert3" isHorizontal="true"><dc:Bounds x="0" y="0" width="1676" height="334"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_start_di" bpmnElement="b_start"><dc:Bounds x="92" y="149" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="35" y="189" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_rules_di" bpmnElement="b_rules"><dc:Bounds x="188" y="131" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_g1_di" bpmnElement="b_g1" isMarkerVisible="true"><dc:Bounds x="357" y="142" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="276" y="206" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_res_di" bpmnElement="b_res"><dc:Bounds x="460" y="39" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_thr_di" bpmnElement="b_thr"><dc:Bounds x="460" y="223" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_gm_di" bpmnElement="b_gm" isMarkerVisible="true"><dc:Bounds x="629" y="142" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="548" y="206" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_g2_di" bpmnElement="b_g2" isMarkerVisible="true"><dc:Bounds x="765" y="142" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="684" y="206" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_none_di" bpmnElement="b_none"><dc:Bounds x="908" y="57" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="851" y="97" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_create_di" bpmnElement="b_create"><dc:Bounds x="868" y="131" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_pub_di" bpmnElement="b_pub"><dc:Bounds x="1044" y="149" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="987" y="189" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_sse_di" bpmnElement="b_sse"><dc:Bounds x="1140" y="131" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_ack_di" bpmnElement="b_ack"><dc:Bounds x="1276" y="131" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_close_di" bpmnElement="b_close"><dc:Bounds x="1412" y="131" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="b_end_di" bpmnElement="b_end"><dc:Bounds x="1588" y="149" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1531" y="189" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_alert3_0_di" bpmnElement="SF_alert3_0"><di:waypoint x="128" y="167"/><di:waypoint x="188" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_1_di" bpmnElement="SF_alert3_1"><di:waypoint x="304" y="167"/><di:waypoint x="357" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_2_di" bpmnElement="SF_alert3_2"><di:waypoint x="382" y="142"/><di:waypoint x="382" y="75"/><di:waypoint x="460" y="75"/><bpmndi:BPMNLabel><dc:Bounds x="388" y="53" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_3_di" bpmnElement="SF_alert3_3"><di:waypoint x="382" y="192"/><di:waypoint x="382" y="259"/><di:waypoint x="460" y="259"/><bpmndi:BPMNLabel><dc:Bounds x="388" y="237" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_4_di" bpmnElement="SF_alert3_4"><di:waypoint x="576" y="75"/><di:waypoint x="654" y="75"/><di:waypoint x="654" y="142"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_5_di" bpmnElement="SF_alert3_5"><di:waypoint x="576" y="259"/><di:waypoint x="654" y="259"/><di:waypoint x="654" y="192"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_6_di" bpmnElement="SF_alert3_6"><di:waypoint x="679" y="167"/><di:waypoint x="765" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_7_di" bpmnElement="SF_alert3_7"><di:waypoint x="790" y="142"/><di:waypoint x="790" y="75"/><di:waypoint x="908" y="75"/><bpmndi:BPMNLabel><dc:Bounds x="796" y="53" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_8_di" bpmnElement="SF_alert3_8"><di:waypoint x="815" y="167"/><di:waypoint x="868" y="167"/><bpmndi:BPMNLabel><dc:Bounds x="822" y="145" width="70" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_9_di" bpmnElement="SF_alert3_9"><di:waypoint x="984" y="167"/><di:waypoint x="1044" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_10_di" bpmnElement="SF_alert3_10"><di:waypoint x="1080" y="167"/><di:waypoint x="1140" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_11_di" bpmnElement="SF_alert3_11"><di:waypoint x="1256" y="167"/><di:waypoint x="1276" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_12_di" bpmnElement="SF_alert3_12"><di:waypoint x="1392" y="167"/><di:waypoint x="1412" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_alert3_13_di" bpmnElement="SF_alert3_13"><di:waypoint x="1528" y="167"/><di:waypoint x="1588" y="167"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Pool_analyst_di" bpmnElement="Pool_analyst" isHorizontal="true"><dc:Bounds x="0" y="394" width="1676" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_start_di" bpmnElement="n_start"><dc:Bounds x="1180" y="451" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1123" y="491" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_anal_di" bpmnElement="n_anal"><dc:Bounds x="1276" y="433" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_ack_di" bpmnElement="n_ack"><dc:Bounds x="1412" y="433" width="116" height="72"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_end_di" bpmnElement="n_end"><dc:Bounds x="1588" y="451" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1531" y="491" width="150" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="SF_analyst_0_di" bpmnElement="SF_analyst_0"><di:waypoint x="1216" y="469"/><di:waypoint x="1276" y="469"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_analyst_1_di" bpmnElement="SF_analyst_1"><di:waypoint x="1392" y="469"/><di:waypoint x="1412" y="469"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="SF_analyst_2_di" bpmnElement="SF_analyst_2"><di:waypoint x="1528" y="469"/><di:waypoint x="1588" y="469"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_0_di" bpmnElement="MF_0"><di:waypoint x="1198" y="203"/><di:waypoint x="1198" y="451"/><bpmndi:BPMNLabel><dc:Bounds x="1204" y="320" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="MF_1_di" bpmnElement="MF_1"><di:waypoint x="1470" y="433"/><di:waypoint x="1470" y="364"/><di:waypoint x="1334" y="364"/><di:waypoint x="1334" y="203"/><bpmndi:BPMNLabel><dc:Bounds x="1342" y="347" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,20 @@
+@startuml ar_ai
+!include ../common.iuml
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>routers</b> (FastAPI)\npredict_router\nmodels_router\nhealth_router" as rt
+rectangle "<b>schemas</b> (Pydantic)\nPredictRequest\nPredictResponse\nModelMetadata" as sch
+rectangle "<b>services</b>\nInferenceService" as svc
+rectangle "<b>registry</b>\nModelRegistry\nLoadedModel" as reg
+rectangle "<b>core</b>\nSettings\nConsulRegistration\nMetricsInstrumentation" as core
+rectangle "<b>ml</b> (généré par le notebook)\necosense_preprocessing\necosense_layers" as ml
+folder "models/{dataset}/{modele}/\nmodel.keras\nmetadata.json\nparity_sample.json" as files
+rt -down-> svc
+rt -right-> sch
+svc -down-> reg
+reg -down-> files
+reg .up.> sch
+core -right-> rt
+svc -right-> ml
+@enduml

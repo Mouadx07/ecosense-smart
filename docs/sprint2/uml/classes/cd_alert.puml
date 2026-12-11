@@ -1,0 +1,108 @@
+@startuml cd_alert
+!include ../common.iuml
+skinparam linetype ortho
+class AlertRule <<Document>> {
+  - id : String
+  - name : String
+  - type : RuleType
+  - sensorId : UUID
+  - variableCode : String
+  - source : EventSource
+  - horizonHours : Integer
+  - operator : Comparator
+  - threshold : Double
+  - sigmaFactor : Double
+  - probabilityMin : Double
+  - driftRatio : Double
+  - driftWindowHours : Integer
+  - severity : Severity
+  - enabled : boolean
+  - createdBy : String
+  - createdAt : Instant
+  + matches(value : double) : boolean
+}
+class Alert <<Document>> {
+  - id : String
+  - sensorId : UUID
+  - variableCode : String
+  - type : RuleType
+  - severity : Severity
+  - source : EventSource
+  - eventTime : Instant
+  - observedValue : Double
+  - predictedValue : Double
+  - thresholdValue : Double
+  - residual : Double
+  - probability : Double
+  - driftRatio : Double
+  - status : AlertStatus
+  - raisedAt : Instant
+  + acknowledge(user : String) : void
+  + resolve() : void
+}
+class StatusChange <<Embedded>> {
+  - status : AlertStatus
+  - changedBy : String
+  - changedAt : Instant
+  - comment : String
+}
+class ForecastSnapshot <<Document>> {
+  - id : String
+  - predictionId : UUID
+  - sensorId : UUID
+  - variableCode : String
+  - targetTime : Instant
+  - horizonHours : int
+  - predictedValue : double
+  - lowerBound : Double
+  - upperBound : Double
+  - exceedanceProbability : Double
+  - residualSigma1h : double
+  - modelType : String
+}
+class ResidualPoint <<Document>> {
+  - sensorId : UUID
+  - variableCode : String
+  - modelType : String
+  - time : Instant
+  - residual : double
+  - sigma : double
+}
+class ProcessedEvent <<Document>> {
+  - eventId : UUID
+  - processedAt : Instant
+}
+enum RuleType <<enumeration>> {
+  THRESHOLD
+  OUTLIER
+  EARLY_WARNING
+  MODEL_DRIFT
+}
+enum EventSource <<enumeration>> {
+  OBSERVATION
+  PREDICTION
+}
+enum Comparator <<enumeration>> {
+  GREATER_THAN
+  LESS_THAN
+}
+enum Severity <<enumeration>> {
+  INFO
+  WARNING
+  CRITICAL
+}
+enum AlertStatus <<enumeration>> {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+AlertRule "1" -- "0..*" Alert : déclenche >
+Alert "1" *-- "1..*" StatusChange : historique >
+Alert ..> AlertStatus
+AlertRule ..> RuleType
+AlertRule ..> EventSource
+AlertRule ..> Comparator
+AlertRule ..> Severity
+ForecastSnapshot ..> Alert : sert au calcul du résidu >
+ResidualPoint ..> Alert : surveillance de dérive >
+@enduml

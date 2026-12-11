@@ -1,0 +1,25 @@
+@startuml ar_alert
+!include ../common.iuml
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>controller</b>\nAlertController\nAlertRuleController\nAlertStreamController (SSE)" as ctrl
+rectangle "<b>dto</b>\nAlertResponse\nAlertRuleRequest\nAlertRuleResponse\nAcknowledgeRequest" as dto
+rectangle "<b>service</b>\nAlertService\nAlertRuleService\nAlertEvaluationService\nSseBroadcaster" as svc
+rectangle "<b>mapper</b> (MapStruct)\nAlertMapper\nAlertRuleMapper" as map
+rectangle "<b>messaging</b>\nObservationEventListener\nPredictionEventListener\nAlertEventPublisher" as msg
+rectangle "<b>repository</b> (Spring Data MongoDB)\nAlertRepository\nAlertRuleRepository\nForecastSnapshotRepository\nProcessedEventRepository" as repo
+rectangle "<b>document</b>\nAlert · StatusChange\nAlertRule\nForecastSnapshot" as ent
+database "MongoDB" as db
+queue "Kafka\nobservation.ingested\nprediction.created\nalert.raised" as k
+ctrl -down-> svc
+ctrl -right-> dto
+svc -right-> map
+map .up.> dto
+svc -down-> repo
+repo -right-> ent
+map .down.> ent
+repo -down-> db
+msg -right-> svc
+k -up-> msg
+@enduml

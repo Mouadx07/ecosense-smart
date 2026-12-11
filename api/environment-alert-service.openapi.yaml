@@ -1,0 +1,446 @@
+openapi: 3.0.3
+info:
+  title: environment-alert-service API
+  version: 1.1.0
+  description: Contrat REST de environment-alert-service -- EcoSense Smart (Sprint 2).
+servers:
+- url: http://localhost:8083
+- url: http://localhost:8080
+  description: via api-gateway
+paths:
+  /api/alert-rules:
+    get:
+      summary: Lister les règles
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertRuleResponse'
+    post:
+      summary: Créer une règle
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+      responses:
+        '201':
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRuleResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/alert-rules/{id}:
+    put:
+      summary: Modifier une règle
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRuleResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/alert-rules/{id}/enabled:
+    patch:
+      summary: Activer ou désactiver une règle
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRuleResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/alerts:
+    get:
+      summary: Rechercher les alertes (status, sensorId, from, to, page)
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertResponse'
+  /api/alerts/{id}:
+    get:
+      summary: Consulter une alerte et son historique
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/alerts/{id}/acknowledge:
+    patch:
+      summary: Acquitter une alerte
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcknowledgeRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/alerts/stream:
+    get:
+      summary: Flux temps réel des alertes (text/event-stream)
+      tags:
+      - environment-alert-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/AlertResponse'
+components:
+  schemas:
+    AcknowledgeRequest:
+      type: object
+      properties:
+        comment:
+          type: string
+    AlertResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        ruleId:
+          type: string
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        type:
+          type: string
+        severity:
+          type: string
+        source:
+          type: string
+        eventTime:
+          type: string
+          format: date-time
+        observedValue:
+          type: number
+          format: double
+        predictedValue:
+          type: number
+          format: double
+        thresholdValue:
+          type: number
+          format: double
+        residual:
+          type: number
+          format: double
+        probability:
+          type: number
+          format: double
+          nullable: true
+          description: 'EARLY_WARNING : probabilité de dépassement'
+        driftRatio:
+          type: number
+          format: double
+          nullable: true
+          description: 'MODEL_DRIFT : ratio mesuré'
+        modelType:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+          - OPEN
+          - ACKNOWLEDGED
+          - RESOLVED
+        raisedAt:
+          type: string
+          format: date-time
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusChangeDto'
+      required:
+      - id
+      - ruleId
+      - sensorId
+      - variableCode
+      - type
+      - severity
+      - source
+      - eventTime
+      - status
+      - raisedAt
+      - history
+    AlertRuleRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum:
+          - THRESHOLD
+          - OUTLIER
+          - EARLY_WARNING
+          - MODEL_DRIFT
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        source:
+          type: string
+          enum:
+          - OBSERVATION
+          - PREDICTION
+        horizonHours:
+          type: integer
+        operator:
+          type: string
+          enum:
+          - GREATER_THAN
+          - LESS_THAN
+        threshold:
+          type: number
+          format: double
+        sigmaFactor:
+          type: number
+          format: double
+          description: k de la règle |observé − prédit| > k·σ
+        severity:
+          type: string
+          enum:
+          - INFO
+          - WARNING
+          - CRITICAL
+        enabled:
+          type: boolean
+        probabilityMin: &id001
+          type: number
+          format: double
+          nullable: true
+          description: 'EARLY_WARNING : probabilité minimale (ex. tau_probability du modèle)'
+        driftRatio: &id002
+          type: number
+          format: double
+          nullable: true
+          description: 'MODEL_DRIFT : alerte si RMSE glissante / sigma de validation > driftRatio (ex. 1.5)'
+        driftWindowHours: &id003
+          type: integer
+          nullable: true
+          description: 'MODEL_DRIFT : taille de la fenêtre glissante (ex. 72)'
+      required:
+      - name
+      - type
+      - sensorId
+      - variableCode
+      - source
+      - severity
+      - enabled
+    AlertRuleResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        source:
+          type: string
+        threshold:
+          type: number
+          format: double
+        sigmaFactor:
+          type: number
+          format: double
+        severity:
+          type: string
+        enabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        probabilityMin: *id001
+        driftRatio: *id002
+        driftWindowHours: *id003
+      required:
+      - id
+      - name
+      - type
+      - sensorId
+      - variableCode
+      - source
+      - severity
+      - enabled
+      - createdAt
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        traceId:
+          type: string
+      required:
+      - timestamp
+      - status
+      - error
+      - message
+      - path
+    StatusChangeDto:
+      type: object
+      properties:
+        status:
+          type: string
+        changedBy:
+          type: string
+        changedAt:
+          type: string
+          format: date-time
+        comment:
+          type: string
+      required:
+      - status
+      - changedBy
+      - changedAt
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

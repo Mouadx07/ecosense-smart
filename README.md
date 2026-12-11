@@ -1,0 +1,77 @@
+# EcoSense Smart (SAI-4)
+
+Plateforme microservices d'analyse de mesures environnementales : ingestion de mesures de capteurs,
+prévision multivariée à +1 h, +6 h et +24 h par réseaux de neurones (GRU et Transformer temporel compact)
+et détection d'alertes (dépassement de seuil, valeur atypique, alerte précoce, dérive d'un modèle).
+
+Projet réalisé à l'EMSI dans le cadre du module « Projet Spring Boot – Architecture et conception
+microservices ».
+
+## Architecture
+
+| Service | Rôle | Technologie | Port |
+|---|---|---|---|
+| `observation-service` | Capteurs, variables, mesures, import CSV | Spring Boot, PostgreSQL + TimescaleDB | 8081 |
+| `prediction-service` | Demandes et planification des prévisions, archivage, évaluation | Spring Boot, PostgreSQL | 8082 |
+| `environment-alert-service` | Règles et cycle de vie des alertes, diffusion temps réel (SSE) | Spring Boot, MongoDB | 8083 |
+| `ai-inference` | Service des 6 modèles de prévision | Python, FastAPI, TensorFlow | 8000 (interne) |
+| `api-gateway` | Point d'entrée unique, contrôle des jetons JWT | Spring Cloud Gateway | 8080 |
+| `config-server` | Configuration centralisée (dépôt Git) | Spring Cloud Config | 8888 |
+| `frontend` | Interface web (7 pages) | React, TypeScript, Vite | 5173 |
+
+Infrastructure : Consul (découverte de services), Keycloak (OAuth2 / OpenID Connect), Apache Kafka
+(événements `observation.ingested`, `prediction.created`, `alert.raised`), Prometheus, Grafana et Zipkin.
+
+Stack : Java 21, Spring Boot 4.1, Spring Cloud 2025.1, Python 3.12, TensorFlow 2.21, Docker Compose.
+
+## Modèles de prévision
+
+Les modèles sont entraînés dans le notebook `notebooks/EcoSense_GRU_vs_Transformer_V3_1.ipynb`
+(jeux UCI Air Quality et Jena Climate) et servis tels quels par `ai-inference`. Chaque modèle est livré
+avec sa fiche technique (`metadata.json`) et un cas de test de parité qui garantit que le service
+reproduit exactement les prévisions de l'entraînement. Détails : `models/README.md` et le rapport
+`docs/dl/Rapport_DL_EcoSense_Smart_V3.pdf`.
+
+## Démarrage
+
+Prérequis : Docker Desktop (8 Go de mémoire alloués), JDK 21, Node.js 24, Python 3.12.
+
+```bash
+cp .env.example .env
+python tools/download_data.py           # jeux de données dans data/
+docker compose --profile all up -d      # services, bases, Kafka, Keycloak, observabilité
+```
+
+| Interface | Adresse |
+|---|---|
+| Application web | http://localhost:5173 |
+| API (Swagger, via la passerelle) | http://localhost:8080 |
+| Keycloak | http://localhost:8180 |
+| Grafana | http://localhost:3000 |
+| Zipkin | http://localhost:9411 |
+| Consul | http://localhost:8500 |
+
+## Structure du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `services/` | Microservices métier et service d'inférence |
+| `infra/` | Passerelle, serveur de configuration, Keycloak, Prometheus, Grafana |
+| `frontend/` | Application web |
+| `tools/` | Téléchargement des données, simulateur de capteurs |
+| `api/` | Contrats OpenAPI 3.0 de chaque service |
+| `events/` | Contrat AsyncAPI des événements Kafka |
+| `models/` | Modèles entraînés et leurs fiches techniques |
+| `notebooks/` | Étude comparative GRU vs Transformer |
+| `docs/sprint1/` | Rapport du Sprint 1 : architecture microservices |
+| `docs/sprint2/` | Rapport du Sprint 2 : conception détaillée (BPMN, UML, modèles de données) |
+| `docs/dl/` | Rapport de l'étude Deep Learning |
+
+Les sources des diagrammes sont versionnées : PlantUML dans `docs/sprint2/uml/`, BPMN 2.0 dans
+`docs/sprint2/bpmn/` (lisibles sur https://demo.bpmn.io), schémas de bases dans `docs/sprint2/data/`.
+
+## Équipe
+
+Mohammed Amine NABIL · Zakaria LAALYEJ · Mouad HANDAJI
+
+Encadrement : Pr. Mohammed Lachgar · Pr. Oumayma Oudghiri

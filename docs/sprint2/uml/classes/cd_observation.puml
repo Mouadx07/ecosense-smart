@@ -1,0 +1,88 @@
+@startuml cd_observation
+!include ../common.iuml
+skinparam linetype ortho
+class Station <<Entity>> {
+  - id : UUID
+  - code : String
+  - name : String
+  - dataset : DatasetType
+  - latitude : Double
+  - longitude : Double
+  - active : boolean
+}
+class Sensor <<Entity>> {
+  - id : UUID
+  - code : String
+  - name : String
+  - status : SensorStatus
+  - installedAt : Instant
+  + isActive() : boolean
+}
+class SensorVariable <<Entity>> {
+  - position : int
+}
+class Variable <<Entity>> {
+  - id : UUID
+  - code : String
+  - label : String
+  - unit : String
+  - minValid : Double
+  - maxValid : Double
+  - missingCode : Double
+  + isInRange(value : Double) : boolean
+  + isMissing(value : Double) : boolean
+}
+class Measurement <<Entity>> {
+  - time : Instant
+  - value : Double
+  - quality : QualityFlag
+  - source : MeasurementSource
+  - ingestedAt : Instant
+}
+class ImportJob <<Entity>> {
+  - id : UUID
+  - fileName : String
+  - status : ImportStatus
+  - totalRows : int
+  - acceptedRows : int
+  - flaggedRows : int
+  - createdBy : String
+  - startedAt : Instant
+  - finishedAt : Instant
+}
+enum DatasetType <<enumeration>> {
+  JENA_CLIMATE
+  UCI_AIR_QUALITY
+}
+enum QualityFlag <<enumeration>> {
+  VALID
+  OUT_OF_RANGE
+  MISSING
+}
+enum SensorStatus <<enumeration>> {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+enum MeasurementSource <<enumeration>> {
+  STREAM
+  CSV_IMPORT
+}
+enum ImportStatus <<enumeration>> {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+}
+Station "1" *-- "1..*" Sensor : regroupe >
+Sensor "1" *-- "1..*" SensorVariable
+SensorVariable "0..*" --> "1" Variable : mesure >
+Sensor "1" -- "0..*" Measurement : produit >
+Measurement "0..*" --> "1" Variable : porte sur >
+ImportJob "0..1" -- "0..*" Measurement : importe >
+Station ..> DatasetType
+Measurement ..> QualityFlag
+Measurement ..> MeasurementSource
+Sensor ..> SensorStatus
+ImportJob ..> ImportStatus
+@enduml

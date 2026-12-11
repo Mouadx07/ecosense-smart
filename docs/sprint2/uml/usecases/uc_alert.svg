@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="745px" preserveAspectRatio="none" style="width:836px;height:745px;" version="1.1" viewBox="0 0 836 745" width="836px" zoomAndPan="magnify"><defs/><g><!--cluster environment-alert-service--><rect fill="#FFFFFF" height="710" style="stroke: #333333; stroke-width: 1.5;" width="446" x="379" y="24"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="153" x="525.5" y="37.625">environment-alert-service</text><ellipse cx="483.4223" cy="387.1845" fill="#FFFFFF" rx="71.4223" ry="16.6845" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="425.4223" y="390.9442">Consulter les alertes</text><ellipse cx="483.5202" cy="461.9881" fill="#FFFFFF" rx="82.0202" ry="23.4881" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="427.5202" y="458.5527">Recevoir les alertes</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="428.0202" y="473.0722">en temps réel (SSE)</text><ellipse cx="483.5841" cy="244.8596" fill="#FFFFFF" rx="81.5841" ry="21.8596" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="423.0841" y="243.843">Consulter l'historique</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="68" x="449.5841" y="258.3626">d'une alerte</text><ellipse cx="483.7353" cy="318.8471" fill="#FFFFFF" rx="69.7353" ry="16.3471" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="427.7353" y="322.6068">Acquitter une alerte</text><ellipse cx="483.5233" cy="76.0047" fill="#FFFFFF" rx="80.5233" ry="18.5047" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="137" x="415.0233" y="79.7644">Gérer les règles d'alerte</text><ellipse cx="483.4009" cy="166.0756" fill="#FFFFFF" rx="80.4009" ry="21.5756" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="422.9009" y="165.5091">Activer ou désactiver</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="53" x="456.9009" y="180.0286">une règle</text><ellipse cx="483.6555" cy="536.9311" fill="#FFFFFF" rx="70.1555" ry="16.4311" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="427.1555" y="540.6909">Évaluer une mesure</text><ellipse cx="483.4831" cy="701.1966" fill="#FFFFFF" rx="73.9831" ry="17.1966" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="122" x="422.4831" y="704.9564">Évaluer une prévision</text><ellipse cx="746.9903" cy="598.7981" fill="#FFFFFF" rx="61.9903" ry="14.7981" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="93" x="700.4903" y="602.5578">Lever une alerte</text><ellipse cx="483.4865" cy="625.8596" fill="#FFFFFF" rx="88.4865" ry="22.8596" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="429.9865" y="621.3894">Clôturer une alerte</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="420.9865" y="635.909">au retour à la normale</text><!--entity Obs--><ellipse cx="41.5" cy="358" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M41.5,366 L41.5,393 M28.5,374 L54.5,374 M41.5,393 L28.5,408 M41.5,393 L54.5,408 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="6" y="422.625">Observateur</text><!--entity Ana--><ellipse cx="162.5" cy="241" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M162.5,249 L162.5,276 M149.5,257 L175.5,257 M162.5,276 L149.5,291 M162.5,276 L175.5,291 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="138" y="305.625">Analyste</text><!--entity Adm--><ellipse cx="290" cy="86" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M290,94 L290,121 M277,102 L303,102 M290,121 L277,136 M290,121 L303,136 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="248" y="150.625">Administrateur</text><!--entity K--><ellipse cx="290" cy="552.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M290,560.5195 L290,587.5195 M277,568.5195 L303,568.5195 M290,587.5195 L277,602.5195 M290,587.5195 L303,602.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="261.5" y="617.1445">Bus Kafka</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="259" y="539.625">«système»</text><!--link Obs to Ana--><path d="M91.51,338.81 C107.52,323.07 124.58,306.3 137.84,293.26 " fill="none" id="Obs-Ana" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="none" points="96.41,343.81,77.24,352.84,86.59,333.83,96.41,343.81" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to Adm--><path d="M199.86,225.1 C218,202.69 239.74,175.84 257.21,154.26 " fill="none" id="Ana-Adm" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="none" points="205.13,229.71,187.11,240.85,194.25,220.9,205.13,229.71" style="stroke: #333333; stroke-width: 1.0;"/><!--link Obs to A1--><path d="M77.03,387 C147.68,387 310.22,387 406.68,387 " fill="none" id="Obs-A1" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="411.79,387,402.79,383,406.79,387,402.79,391,411.79,387" style="stroke: #333333; stroke-width: 1.0;"/><!--link Obs to A2--><path d="M77.03,392.89 C147.88,404.96 311.13,432.79 407.49,449.21 " fill="none" id="Obs-A2" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="412.6,450.08,404.3877,444.6433,407.6692,449.2511,403.0614,452.5325,412.6,450.08" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to A3--><path d="M187.22,268.14 C231.56,264.67 328.96,257.03 399.8,251.48 " fill="none" id="Ana-A3" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="404.86,251.08,395.5689,247.8126,399.876,251.4799,396.2087,255.7869,404.86,251.08" style="stroke: #333333; stroke-width: 1.0;"/><!--link Ana to A4--><path d="M187.22,273.64 C235.86,281.12 348.35,298.39 419.59,309.34 " fill="none" id="Ana-A4" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="424.65,310.11,416.3594,304.7934,419.7076,309.3529,415.1481,312.7012,424.65,310.11" style="stroke: #333333; stroke-width: 1.0;"/><!--link Adm to A5--><path d="M332.08,106.63 C356.91,101.58 389.12,95.02 417.36,89.27 " fill="none" id="Adm-A5" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="422.58,88.2,412.9619,86.0804,417.681,89.1998,414.5616,93.9189,422.58,88.2" style="stroke: #333333; stroke-width: 1.0;"/><!--link A6 to A5--><path d="M483.5,144.21 C483.5,130.8 483.5,113.6 483.5,99.83 " fill="none" id="A6-A5" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="483.5,94.55,479.5,103.55,483.5,99.55,487.5,103.55,483.5,94.55" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="48" x="449" y="123.6563">«extend»</text><!--link K to A7--><path d="M321.34,568.14 C348.79,562.84 389.96,554.88 423.82,548.34 " fill="none" id="K-A7" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="428.76,547.38,419.1675,545.1475,423.8496,548.3221,420.6749,553.0042,428.76,547.38" style="stroke: #333333; stroke-width: 1.0;"/><!--link K to A8--><path d="M321.12,618.14 C334.65,635.15 351.87,653.48 371,666 C386.28,676 404.61,683.3 421.95,688.56 " fill="none" id="K-A8" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="426.81,689.99,419.3126,683.6033,422.015,688.573,417.0454,691.2753,426.81,689.99" style="stroke: #333333; stroke-width: 1.0;"/><!--link A7 to A9--><path d="M533.38,548.59 C580.16,559.68 650.34,576.32 697.13,587.41 " fill="none" id="A7-A9" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="702.14,588.6,694.312,582.6232,697.2761,587.4413,692.458,590.4054,702.14,588.6" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="603" y="563.6563">«include»</text><!--link A8 to A9--><path d="M521.97,686.39 C571.77,666.96 659.24,632.84 708.87,613.48 " fill="none" id="A8-A9" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="713.55,611.66,703.7119,611.1998,708.8911,613.475,706.6159,618.6541,713.55,611.66" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="603" y="631.6563">«include»</text><!--link A10 to A7--><path d="M483.5,602.62 C483.5,589.07 483.5,572.12 483.5,558.84 " fill="none" id="A10-A7" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="483.5,553.76,479.5,562.76,483.5,558.76,487.5,562.76,483.5,553.76" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="48" x="449" y="582.4063">«extend»</text><!--
+@startuml uc_alert
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam queue {
+  BackgroundColor #F0F0F0
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+left to right direction
+actor "Observateur" as Obs
+actor "Analyste" as Ana
+actor "Administrateur" as Adm
+actor "Bus Kafka" as K <<système>>
+Ana -up-|> Obs
+Adm -up-|> Ana
+rectangle "environment-alert-service" {
+  usecase "Consulter les alertes" as A1
+  usecase "Recevoir les alertes\nen temps réel (SSE)" as A2
+  usecase "Consulter l'historique\nd'une alerte" as A3
+  usecase "Acquitter une alerte" as A4
+  usecase "Gérer les règles d'alerte" as A5
+  usecase "Activer ou désactiver\nune règle" as A6
+  usecase "Évaluer une mesure" as A7
+  usecase "Évaluer une prévision" as A8
+  usecase "Lever une alerte" as A9
+  usecase "Clôturer une alerte\nau retour à la normale" as A10
+}
+Obs - -> A1
+Obs - -> A2
+Ana - -> A3
+Ana - -> A4
+Adm - -> A5
+A6 .> A5 : <<extend>>
+K - -> A7
+K - -> A8
+A7 ..> A9 : <<include>>
+A8 ..> A9 : <<include>>
+A10 .> A7 : <<extend>>
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

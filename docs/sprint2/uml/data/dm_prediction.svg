@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1014px" preserveAspectRatio="none" style="width:496px;height:1014px;" version="1.1" viewBox="0 0 496 1014" width="496px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="186" x="158.5" y="11.625">Base prediction_db (PostgreSQL)</text><!--class sched--><rect fill="#FFFFFF" height="127.6367" id="sched" style="stroke: #333333; stroke-width: 1.5;" width="208" x="44.5" y="22.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="92" y="39.1445">prediction_schedule</text><line style="stroke: #333333; stroke-width: 1.5;" x1="45.5" x2="251.5" y1="47.0391" y2="47.0391"/><ellipse cx="55.5" cy="59.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="63.5" y="62.6641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="45.5" x2="251.5" y1="69.5586" y2="69.5586"/><ellipse cx="55.5" cy="82.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="63.5" y="85.1836">sensor_id : UUID</text><ellipse cx="55.5" cy="96.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="152" x="63.5" y="99.7031">model_type : VARCHAR(16)</text><ellipse cx="55.5" cy="111.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="183" x="63.5" y="114.2227">cron_expression : VARCHAR(64)</text><ellipse cx="55.5" cy="125.877" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="63.5" y="128.7422">active : BOOLEAN</text><ellipse cx="55.5" cy="140.3965" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="159" x="63.5" y="143.2617">created_by : VARCHAR(100)</text><!--class req--><rect fill="#FFFFFF" height="185.7148" id="req" style="stroke: #333333; stroke-width: 1.5;" width="197" x="50" y="210.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="96" y="227.1445">prediction_request</text><line style="stroke: #333333; stroke-width: 1.5;" x1="51" x2="246" y1="235.0391" y2="235.0391"/><ellipse cx="61" cy="247.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="69" y="250.6641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="51" x2="246" y1="257.5586" y2="257.5586"/><ellipse cx="61" cy="270.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="69" y="273.1836">sensor_id : UUID</text><ellipse cx="61" cy="284.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="69" y="287.7031">dataset : VARCHAR(20)</text><ellipse cx="61" cy="299.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="152" x="69" y="302.2227">model_type : VARCHAR(16)</text><ellipse cx="61" cy="313.877" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="155" x="69" y="316.7422">trigger_type : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="137" x="69" y="331.2617">schedule_id : UUID «FK»</text><ellipse cx="61" cy="342.916" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="69" y="345.7813">requested_by : VARCHAR(100)</text><ellipse cx="61" cy="357.4355" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="170" x="69" y="360.3008">requested_at : TIMESTAMPTZ</text><ellipse cx="61" cy="371.9551" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="69" y="374.8203">status : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="69" y="389.3398">error_message : TEXT</text><!--class pred--><rect fill="#FFFFFF" height="156.6758" id="pred" style="stroke: #333333; stroke-width: 1.5;" width="285" x="6" y="456.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="120" y="473.1445">prediction</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="290" y1="481.0391" y2="481.0391"/><ellipse cx="17" cy="493.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="25" y="496.6641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="7" x2="290" y1="503.5586" y2="503.5586"/><ellipse cx="17" cy="516.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="181" x="25" y="519.1836">request_id : UUID «FK, UNIQUE»</text><ellipse cx="17" cy="530.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="171" x="25" y="533.7031">model_version : VARCHAR(32)</text><ellipse cx="17" cy="545.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="25" y="548.2227">window_start : TIMESTAMPTZ</text><ellipse cx="17" cy="559.877" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="167" x="25" y="562.7422">window_end : TIMESTAMPTZ</text><ellipse cx="17" cy="574.3965" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="189" x="25" y="577.2617">latency_ms : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="260" x="25" y="591.7813">exceedance_probability : DOUBLE PRECISION</text><ellipse cx="17" cy="603.4355" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="157" x="25" y="606.3008">created_at : TIMESTAMPTZ</text><!--class pv--><rect fill="#FFFFFF" height="156.6758" id="pv" style="stroke: #333333; stroke-width: 1.5;" width="223" x="37" y="673.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="90" x="103.5" y="690.1445">predicted_value</text><line style="stroke: #333333; stroke-width: 1.5;" x1="38" x2="259" y1="698.0391" y2="698.0391"/><ellipse cx="48" cy="710.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="56" y="713.6641">id : BIGSERIAL «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="38" x2="259" y1="720.5586" y2="720.5586"/><ellipse cx="48" cy="733.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="56" y="736.1836">prediction_id : UUID «FK»</text><ellipse cx="48" cy="747.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="150" x="56" y="750.7031">horizon_hours : SMALLINT</text><ellipse cx="48" cy="762.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="161" x="56" y="765.2227">target_time : TIMESTAMPTZ</text><ellipse cx="48" cy="776.877" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="166" x="56" y="779.7422">variable_code : VARCHAR(16)</text><ellipse cx="48" cy="791.3965" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="56" y="794.2617">value : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="197" x="56" y="808.7813">lower_bound : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="198" x="56" y="823.3008">upper_bound : DOUBLE PRECISION</text><!--class ev--><rect fill="#FFFFFF" height="113.1172" id="ev" style="stroke: #333333; stroke-width: 1.5;" width="263" x="17" y="890.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="93" y="907.1445">forecast_evaluation</text><line style="stroke: #333333; stroke-width: 1.5;" x1="18" x2="279" y1="915.0391" y2="915.0391"/><ellipse cx="28" cy="927.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="36" y="930.6641">id : BIGSERIAL «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="18" x2="279" y1="937.5586" y2="937.5586"/><ellipse cx="28" cy="950.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="238" x="36" y="953.1836">predicted_value_id : BIGINT «FK, UNIQUE»</text><ellipse cx="28" cy="964.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="214" x="36" y="967.7031">observed_value : DOUBLE PRECISION</text><ellipse cx="28" cy="979.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="207" x="36" y="982.2227">absolute_error : DOUBLE PRECISION</text><ellipse cx="28" cy="993.877" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="169" x="36" y="996.7422">evaluated_at : TIMESTAMPTZ</text><!--class pe--><rect fill="#FFFFFF" height="69.5586" id="pe" style="stroke: #333333; stroke-width: 1.5;" width="197" x="288" y="51.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="338.5" y="68.1445">processed_event</text><line style="stroke: #333333; stroke-width: 1.5;" x1="289" x2="484" y1="76.0391" y2="76.0391"/><ellipse cx="299" cy="88.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="307" y="91.6641">event_id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="289" x2="484" y1="98.5586" y2="98.5586"/><ellipse cx="299" cy="111.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="307" y="114.1836">processed_at : TIMESTAMPTZ</text><!--link sched to req--><path d="M148.5,158.7495 C148.5,158.7495 148.5,202.5095 148.5,202.5095 " fill="none" id="sched-req" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="154.5" y1="202.5095" y2="210.5095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="142.5" y1="202.5095" y2="210.5095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="202.5095" y2="210.5095"/><ellipse cx="148.5" cy="196.5095" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="161.7495" y2="150.7495"/><ellipse cx="148.5" cy="161.7495" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="154.7495" y2="154.7495"/><!--link req to pred--><path d="M148.5,404.6795 C148.5,404.6795 148.5,448.1695 148.5,448.1695 " fill="none" id="req-pred" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="445.1695" y2="456.1695"/><ellipse cx="148.5" cy="445.1695" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="152.5" x2="144.5" y1="452.1695" y2="452.1695"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="400.6795" y2="400.6795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="403.6795" y2="403.6795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="404.6795" y2="396.6795"/><!--link pred to pv--><path d="M148.5,621.6695 C148.5,621.6695 148.5,665.2795 148.5,665.2795 " fill="none" id="pred-pv" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="154.5" y1="665.2795" y2="673.2795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="142.5" y1="665.2795" y2="673.2795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="665.2795" y2="673.2795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="152.5" x2="144.5" y1="663.2795" y2="663.2795"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="617.6695" y2="617.6695"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="620.6695" y2="620.6695"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="621.6695" y2="613.6695"/><!--link pv to ev--><path d="M148.5,838.7695 C148.5,838.7695 148.5,882.4495 148.5,882.4495 " fill="none" id="pv-ev" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="879.4495" y2="890.4495"/><ellipse cx="148.5" cy="879.4495" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="152.5" x2="144.5" y1="886.4495" y2="886.4495"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="834.7695" y2="834.7695"/><line style="stroke: #333333; stroke-width: 1.0;" x1="144.5" x2="152.5" y1="837.7695" y2="837.7695"/><line style="stroke: #333333; stroke-width: 1.0;" x1="148.5" x2="148.5" y1="838.7695" y2="830.7695"/><!--
+@startuml dm_prediction
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam folder {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam linetype ortho
+title Base prediction_db (PostgreSQL)
+entity "prediction_schedule" as sched {
+  * id : UUID <<PK>>
+  - -
+  * sensor_id : UUID
+  * model_type : VARCHAR(16)
+  * cron_expression : VARCHAR(64)
+  * active : BOOLEAN
+  * created_by : VARCHAR(100)
+}
+entity "prediction_request" as req {
+  * id : UUID <<PK>>
+  - -
+  * sensor_id : UUID
+  * dataset : VARCHAR(20)
+  * model_type : VARCHAR(16)
+  * trigger_type : VARCHAR(16)
+  schedule_id : UUID <<FK>>
+  * requested_by : VARCHAR(100)
+  * requested_at : TIMESTAMPTZ
+  * status : VARCHAR(16)
+  error_message : TEXT
+}
+entity "prediction" as pred {
+  * id : UUID <<PK>>
+  - -
+  * request_id : UUID <<FK, UNIQUE>>
+  * model_version : VARCHAR(32)
+  * window_start : TIMESTAMPTZ
+  * window_end : TIMESTAMPTZ
+  * latency_ms : DOUBLE PRECISION
+  exceedance_probability : DOUBLE PRECISION
+  * created_at : TIMESTAMPTZ
+}
+entity "predicted_value" as pv {
+  * id : BIGSERIAL <<PK>>
+  - -
+  * prediction_id : UUID <<FK>>
+  * horizon_hours : SMALLINT
+  * target_time : TIMESTAMPTZ
+  * variable_code : VARCHAR(16)
+  * value : DOUBLE PRECISION
+  lower_bound : DOUBLE PRECISION
+  upper_bound : DOUBLE PRECISION
+}
+entity "forecast_evaluation" as ev {
+  * id : BIGSERIAL <<PK>>
+  - -
+  * predicted_value_id : BIGINT <<FK, UNIQUE>>
+  * observed_value : DOUBLE PRECISION
+  * absolute_error : DOUBLE PRECISION
+  * evaluated_at : TIMESTAMPTZ
+}
+entity "processed_event" as pe {
+  * event_id : UUID <<PK>>
+  - -
+  * processed_at : TIMESTAMPTZ
+}
+sched |o- -o{ req
+req ||- -o| pred
+pred ||- -|{ pv
+pv ||- -o| ev
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1523
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="515px" preserveAspectRatio="none" style="width:612px;height:515px;" version="1.1" viewBox="0 0 612 515" width="612px" zoomAndPan="magnify"><defs/><g><!--entity rt--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="116" x="193" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="42" x="203" y="29.625">routers</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="248" y="29.625">(FastAPI)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="80" x="203" y="44.1445">predict_router</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="81" x="203" y="58.6641">models_router</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="203" y="73.1836">health_router</text><!--entity sch--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="134" x="103" y="146"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="113" y="167.625">schemas</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="169" y="167.625">(Pydantic)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="113" y="182.1445">PredictRequest</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="113" y="196.6641">PredictResponse</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="113" y="211.1836">ModelMetadata</text><!--entity svc--><rect fill="#FFFFFF" height="49.0391" style="stroke: #333333; stroke-width: 1.5;" width="118" x="272" y="160.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="50" x="282" y="182.125">services</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="282" y="196.6445">InferenceService</text><!--entity reg--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="102" x="199" y="284"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="46" x="209" y="305.625">registry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="209" y="320.1445">ModelRegistry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="209" y="334.6641">LoadedModel</text><!--entity core--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="152" x="6" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="26" x="16" y="29.625">core</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="46" x="16" y="44.1445">Settings</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="16" y="58.6641">ConsulRegistration</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="16" y="73.1836">MetricsInstrumentation</text><!--entity ml--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="176" x="425" y="153"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="14" x="435" y="174.625">ml</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="139" x="452" y="174.625">(généré par le notebook)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="435" y="189.1445">ecosense_preprocessing</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="435" y="203.6641">ecosense_layers</text><!--entity files--><polygon fill="#FFFFFF" points="156.5,408,202.5,408,209.5,429,343.5,429,343.5,503.5977,156.5,503.5977,156.5,408" style="stroke: #333333; stroke-width: 1.5;"/><line style="stroke: #333333; stroke-width: 1.5;" x1="156.5" x2="209.5" y1="429" y2="429"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="157" x="166.5" y="447.625">models/{dataset}/{modele}/</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="166.5" y="462.1445">model.keras</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="80" x="166.5" y="476.6641">metadata.json</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="166.5" y="491.1836">parity_sample.json</text><!--link rt to svc--><path d="M273.5,86.25 C286.47,108.3 302.51,135.57 314.35,155.69 " fill="none" id="rt-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="316.96,160.13,315.8361,150.3455,314.4212,155.8225,308.9441,154.4076,316.96,160.13" style="stroke: #333333; stroke-width: 1.0;"/><!--link rt to sch--><path d="M228.22,86.25 C218.04,103.34 206,123.56 195.52,141.16 " fill="none" id="rt-sch" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="192.89,145.57,200.9282,139.879,195.4457,141.2725,194.0522,135.79,192.89,145.57" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to reg--><path d="M316.14,209.66 C303.9,229.16 286.34,257.13 272.39,279.34 " fill="none" id="svc-reg" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="269.65,283.71,277.8253,278.2178,272.3103,279.4764,271.0516,273.9614,269.65,283.71" style="stroke: #333333; stroke-width: 1.0;"/><!--link reg to files--><path d="M250,348.31 C250,364.38 250,384.37 250,402.7 " fill="none" id="reg-files" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="250,407.82,254,398.82,250,402.82,246,398.82,250,407.82" style="stroke: #333333; stroke-width: 1.0;"/><!--link sch to reg--><path d="M196.38,228.53 C207.56,246.56 220.35,267.19 230.63,283.77 " fill="none" id="sch-reg" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="193.57,224.01,194.9332,233.7641,196.2136,228.254,201.7236,229.5343,193.57,224.01" style="stroke: #333333; stroke-width: 1.0;"/><!--link core to rt--><path d="M158.25,47 C168.02,47 177.79,47 187.56,47 " fill="none" id="core-rt" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="192.67,47,183.67,43,187.67,47,183.67,51,192.67,47" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to ml--><path d="M390.01,185 C399.83,185 409.65,185 419.46,185 " fill="none" id="svc-ml" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="424.6,185,415.6,181,419.6,185,415.6,189,424.6,185" style="stroke: #333333; stroke-width: 1.0;"/><!--
+@startuml ar_ai
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam folder {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>routers</b> (FastAPI)\npredict_router\nmodels_router\nhealth_router" as rt
+rectangle "<b>schemas</b> (Pydantic)\nPredictRequest\nPredictResponse\nModelMetadata" as sch
+rectangle "<b>services</b>\nInferenceService" as svc
+rectangle "<b>registry</b>\nModelRegistry\nLoadedModel" as reg
+rectangle "<b>core</b>\nSettings\nConsulRegistration\nMetricsInstrumentation" as core
+rectangle "<b>ml</b> (généré par le notebook)\necosense_preprocessing\necosense_layers" as ml
+folder "models/{dataset}/{modele}/\nmodel.keras\nmetadata.json\nparity_sample.json" as files
+rt -down-> svc
+rt -right-> sch
+svc -down-> reg
+reg -down-> files
+reg .up.> sch
+core -right-> rt
+svc -right-> ml
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1523
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

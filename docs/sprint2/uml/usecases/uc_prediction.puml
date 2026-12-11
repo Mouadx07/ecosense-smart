@@ -1,0 +1,37 @@
+@startuml uc_prediction
+!include ../common.iuml
+left to right direction
+actor "Observateur" as Obs
+actor "Analyste" as Ana
+actor "Administrateur" as Adm
+actor "Planificateur" as Plan <<système>>
+actor "observation-service" as OS <<système>>
+actor "ai-inference" as AI <<système>>
+Ana -up-|> Obs
+Adm -up-|> Ana
+rectangle "prediction-service" {
+  usecase "Consulter les prévisions\narchivées" as P1
+  usecase "Demander une prévision" as P2
+  usecase "Choisir le modèle (GRU,\nTransformer, multitâche)" as P3
+  usecase "Récupérer la fenêtre\nd'entrée" as P4
+  usecase "Obtenir la prévision\ndu modèle" as P5
+  usecase "Comparer les modèles" as P6
+  usecase "Calculer MAE et RMSE\npar horizon" as P7
+  usecase "Gérer les planifications" as P8
+  usecase "Déclencher une\nprévision planifiée" as P9
+  usecase "Évaluer une prévision\na posteriori" as P10
+}
+Obs --> P1
+Ana --> P2
+Ana --> P6
+Adm --> P8
+Plan --> P9
+P3 .> P2 : <<extend>>
+P2 ..> P4 : <<include>>
+P2 ..> P5 : <<include>>
+P6 ..> P7 : <<include>>
+P9 -|> P2
+P4 --> OS
+P5 --> AI
+OS --> P10
+@enduml

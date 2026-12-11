@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% Paquets
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,sc},labelsep=endash]{caption}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{rotating}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+% ------------------------------------------------------------------
+% Mise en page
+% ------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small EcoSense Smart (SAI-4)}
+\fancyhead[R]{\small Sprint 2 -- Conception détaillée}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\LTpre}{0.8em}
+\setlength{\LTpost}{0.4em}
+
+\definecolor{entete}{gray}{0.88}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{B}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\newcommand{\en}{\rowcolor{entete}}
+
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt}
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true, frame=single,
+  rulecolor=\color{black!40}, backgroundcolor=\color{black!3}, xleftmargin=2pt, xrightmargin=2pt,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {ç}{{\c{c}}}1 {É}{{\'E}}1 {ô}{{\^o}}1 {×}{{$\times$}}1}
+
+% figure en pleine page paysage
+\newcommand{\figpaysage}[3]{%
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{#1}
+\caption{#2}\label{#3}
+\end{sidewaysfigure}}
+
+% ------------------------------------------------------------------
+\begin{document}
+% ------------------------------------------------------------------
+
+% ======================= Page de garde ============================
+\begin{titlepage}
+\begin{minipage}[c]{0.5\textwidth}
+\textbf{UNIVERSITÉ EMSI}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\raggedleft\includegraphics[width=0.85\textwidth]{figures/logo_emsi.png}
+\end{minipage}
+
+\vspace{3.2cm}
+\begin{center}
+{\large\textbf{RAPPORT DE PROJET}}
+
+\vspace{1.4cm}
+\rule{\textwidth}{0.6pt}
+
+\vspace{0.4cm}
+{\LARGE EcoSense Smart (SAI-4)}
+
+\vspace{0.3cm}
+{\Large Analyse intelligente de mesures environnementales}
+
+\vspace{0.3cm}
+{\large\textbf{Sprint 2 -- Conception détaillée des microservices}}
+
+\vspace{0.2cm}
+{\small Projet Spring Boot -- Architecture et conception microservices}
+\vspace{0.2cm}
+
+\rule{\textwidth}{0.6pt}
+\end{center}
+
+\vspace{3.2cm}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Présenté par :}\\[0.3cm]
+Mohammed Amine NABIL\\
+Zakaria LAALYEJ\\
+Mouad HANDAJI
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Encadré par :}\\[0.3cm]
+Pr. Mohammed Lachgar\\
+Pr. Oumayma Oudghiri
+\end{minipage}
+
+\vfill
+\begin{center}
+\textbf{Année universitaire 2026--2027}
+\end{center}
+\end{titlepage}
+
+% ======================= Pages préliminaires ======================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\section*{Résumé}
+\thispagestyle{plain}
+\vspace{1em}
+
+\setlength{\parindent}{1.5em}
+Ce rapport présente le deuxième sprint du projet EcoSense Smart (SAI-4). À partir de l'architecture définie au premier sprint, nous avons réalisé la modélisation fonctionnelle, comportementale et structurelle du système et de chacun de ses microservices : observation-service, prediction-service, environment-alert-service et ai-inference.
+
+La modélisation fonctionnelle comprend trois processus métiers en BPMN 2.0 (ingestion et contrôle qualité d'une mesure, prévision multi-horizon, détection et traitement d'une alerte), un diagramme global de cas d'utilisation, un diagramme par microservice et la description textuelle des cas principaux. La modélisation structurelle comprend un diagramme de classes et un modèle de données par service. La modélisation comportementale comprend quatre diagrammes de séquence qui montrent les interactions synchrones (REST, OpenFeign) et asynchrones (Kafka, SSE).
+
+Nous avons aussi défini 33 endpoints REST avec leurs DTO et codes de réponse, trois événements métiers Kafka et l'architecture interne en couches de chaque service. Tous les diagrammes et contrats sont écrits sous forme de code (BPMN XML, PlantUML, OpenAPI 3, AsyncAPI) et versionnés dans le dépôt du projet. Une vérification croisée a permis d'aligner les diagrammes entre eux et avec l'architecture du Sprint 1.
+\setlength{\parindent}{0pt}
+
+\vfill
+\textbf{Mots clés :} Conception UML, BPMN 2.0, cas d'utilisation, diagramme de classes, diagramme de séquence, OpenAPI, AsyncAPI, Kafka, microservices, Spring Boot.
+
+\newpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\setlength{\parskip}{0pt}\listoffigures}
+\newpage
+{\setlength{\parskip}{0pt}\listoftables}
+\newpage
+
+\section*{Liste des abréviations}
+\thispagestyle{plain}
+\vspace{1em}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3cm}|Y|}
+\hline
+\en Abréviation & \textbf{Définition / Signification} \\ \hline
+API & Application Programming Interface \\ \hline
+BPMN & Business Process Model and Notation \\ \hline
+CRUD & Create, Read, Update, Delete \\ \hline
+CSV & Comma-Separated Values \\ \hline
+DDL & Data Definition Language (script de création des tables) \\ \hline
+DLT & Dead Letter Topic (topic des messages en échec) \\ \hline
+DTO & Data Transfer Object (objet de transfert de données) \\ \hline
+GRU & Gated Recurrent Unit \\ \hline
+JPA & Jakarta Persistence API \\ \hline
+JSON & JavaScript Object Notation \\ \hline
+JWT & JSON Web Token \\ \hline
+MAE & Mean Absolute Error (erreur absolue moyenne) \\ \hline
+REST & Representational State Transfer \\ \hline
+RMSE & Root Mean Squared Error \\ \hline
+SSE & Server-Sent Events \\ \hline
+TTL & Time To Live (durée de vie d'un document) \\ \hline
+UC & Use Case (cas d'utilisation) \\ \hline
+UML & Unified Modeling Language \\ \hline
+\end{tabularx}
+\end{table}
+}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ======================= 1. Introduction ==========================
+\section{Introduction et objectifs}
+
+Le premier sprint a fixé l'architecture d'EcoSense Smart : quatre microservices métier (observation-service, prediction-service, environment-alert-service, ai-inference), une API Gateway, Consul, Spring Cloud Config, Keycloak et Kafka. Ce deuxième sprint détaille la conception de chaque service avant le développement.
+
+Les objectifs de ce sprint sont :
+\begin{itemize}
+  \item identifier et modéliser les processus métiers principaux en BPMN 2.0, en montrant l'intervention de chaque microservice ;
+  \item modéliser les cas d'utilisation du système et de chaque microservice ;
+  \item modéliser la structure de chaque service : classes, associations, cardinalités et schéma de données ;
+  \item modéliser les scénarios principaux par des diagrammes de séquence, y compris les échanges synchrones et asynchrones ;
+  \item définir les contrats d'API REST, les événements métiers et l'architecture interne de chaque service ;
+  \item vérifier la cohérence de l'ensemble avec l'architecture du Sprint 1.
+\end{itemize}
+
+\subsection{Démarche et outils}
+
+Tous les modèles sont écrits sous forme de code et versionnés dans le dépôt Git du projet, ce qui garantit qu'ils restent cohérents avec le code des sprints suivants :
+\begin{itemize}
+  \item \textbf{BPMN 2.0} : fichiers XML standard, ouverts et modifiables dans \texttt{bpmn.io} ;
+  \item \textbf{UML} : diagrammes PlantUML (cas d'utilisation, classes, séquence, architecture interne, modèles de données) ;
+  \item \textbf{API REST} : un contrat OpenAPI 3.0 par service, validé automatiquement ;
+  \item \textbf{Événements} : un contrat AsyncAPI 2.6 pour les topics Kafka ;
+  \item \textbf{Bases de données} : scripts DDL PostgreSQL et script d'index MongoDB.
+\end{itemize}
+
+Le service optionnel assistant-service (Spring AI) défini au Sprint 1 n'est pas détaillé ici : il sera conçu s'il est retenu lors d'un sprint ultérieur.
+
+% ======================= 2. Processus métiers =====================
+\section{Processus métiers}
+
+\subsection{Identification des processus principaux}
+
+Trois processus couvrent le scénario de démonstration demandé : afficher les capteurs et leurs tendances, prévoir des valeurs et détecter un dépassement.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.4cm}|L{3.2cm}|Y|L{3.4cm}|}
+\hline
+\en Processus & \textbf{Déclencheur} & \textbf{Résultat attendu} & \textbf{Participants} \\ \hline
+P1 -- Ingestion et contrôle qualité d'une mesure & Nouvelle mesure d'un capteur (simulateur) & Mesure validée, marquée (VALID, MISSING, OUT\_OF\_RANGE), enregistrée et publiée ; alerte de seuil si nécessaire & Simulateur, observation-service, environment-alert-service \\ \hline
+P2 -- Prévision multi-horizon & Échéance planifiée ou demande d'un analyste & Prévision à +1 h, +6 h et +24 h archivée et publiée & Planificateur ou analyste, prediction-service, observation-service, ai-inference \\ \hline
+P3 -- Détection et traitement d'une alerte & Événement Kafka (mesure ou prévision) & Alerte levée, diffusée, acquittée puis résolue & environment-alert-service, analyste environnemental \\ \hline
+\end{tabularx}
+\caption{Processus métiers principaux.}\label{tab:processus}
+\end{table}
+}
+
+\subsection{Modélisation BPMN 2.0}
+
+Chaque processus est modélisé comme une collaboration : chaque microservice est un \emph{pool} distinct, et les échanges entre services sont des flux de messages (appels REST ou événements Kafka). Cette représentation montre directement l'intervention de chaque service (T2.3).
+
+\textbf{P1 -- Ingestion et contrôle qualité.} observation-service vérifie que le capteur et la variable existent, puis contrôle la valeur. Une valeur manquante ou hors plage est marquée, jamais supprimée, conformément à l'exigence ENF6. Après l'enregistrement, l'événement \texttt{observation.ingested} déclenche l'évaluation des seuils dans environment-alert-service.
+
+\figpaysage{figures/P1_ingestion_mesure.pdf}{Processus P1 -- ingestion et contrôle qualité d'une mesure (BPMN 2.0).}{fig:p1}
+
+\textbf{P2 -- Prévision multi-horizon.} prediction-service récupère la fenêtre d'entrée auprès d'observation-service, en laissant vides les valeurs manquantes. Il transmet ensuite cette fenêtre brute au service ai-inference, qui prépare les entrées exactement comme lors de l'entraînement. Deux cas d'échec sont modélisés : une fenêtre trop incomplète, avec plus de 30 \% de valeurs manquantes (réponse 422) et un service d'inférence indisponible, détecté par le circuit breaker (réponse 503).
+
+\figpaysage{figures/P2_prevision.pdf}{Processus P2 -- prévision multi-horizon (BPMN 2.0).}{fig:p2}
+
+\textbf{P3 -- Détection et traitement d'une alerte.} Le service d'alerte distingue deux sources : une mesure, comparée à la valeur prédite pour le même instant (règle de valeur atypique), et une prévision, comparée au seuil critique (règle de dépassement) ou dont la probabilité de dépassement à +6 h dépasse le seuil calibré (alerte précoce). Une quatrième règle surveille la dérive des modèles à partir des résidus accumulés. Une alerte suit ensuite le cycle \texttt{OPEN} $\rightarrow$ \texttt{ACKNOWLEDGED} $\rightarrow$ \texttt{RESOLVED}.
+
+\figpaysage{figures/P3_alerte.pdf}{Processus P3 -- détection et traitement d'une alerte (BPMN 2.0).}{fig:p3}
+
+\subsection{Intervention de chaque microservice}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.4cm}|L{1.2cm}|Y|L{3.2cm}|}
+\hline
+\en Microservice & \textbf{Proc.} & \textbf{Activités} & \textbf{Échanges} \\ \hline
+observation-service & P1 & Vérifier le capteur, contrôler la valeur, marquer la qualité, enregistrer, publier & REST entrant ; Kafka sortant \\ \hline
+ & P2 & Lire les $W + 6$ dernières heures et renvoyer la fenêtre (vide si manquante) & REST entrant (OpenFeign) \\ \hline
+prediction-service & P2 & Valider la demande, récupérer la fenêtre brute, appeler le modèle, archiver, publier & REST entrant et sortant ; Kafka sortant \\ \hline
+ai-inference & P2 & Préparer les entrées comme à l'entraînement, prédire, dénormaliser, calculer l'intervalle et la probabilité, mesurer la latence & REST entrant \\ \hline
+environment-alert-service & P1 & Évaluer les règles de seuil, créer et diffuser l'alerte & Kafka entrant et sortant ; SSE \\ \hline
+ & P3 & Calculer le résidu, comparer aux seuils, gérer le cycle de vie de l'alerte & Kafka entrant ; SSE ; REST entrant \\ \hline
+\end{tabularx}
+\caption{Intervention des microservices dans les processus BPMN.}\label{tab:interventions}
+\end{table}
+}
+
+% ======================= 3. Cas d'utilisation =====================
+\section{Cas d'utilisation}
+
+\subsection{Diagramme global}
+
+Le diagramme global regroupe les cas d'utilisation par microservice. Les acteurs humains sont liés par généralisation : l'analyste hérite des cas de l'observateur, et l'administrateur de ceux de l'analyste. Le simulateur de capteurs et le planificateur sont des acteurs système.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/uc_global.pdf}
+\caption{Diagramme global des cas d'utilisation.}\label{fig:uc-global}
+\end{figure}
+
+\subsection{Diagrammes par microservice}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/uc_observation.pdf}
+\caption{Cas d'utilisation d'observation-service.}\label{fig:uc-obs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/uc_prediction.pdf}
+\caption{Cas d'utilisation de prediction-service.}\label{fig:uc-pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/uc_alert.pdf}
+\caption{Cas d'utilisation d'environment-alert-service.}\label{fig:uc-alert}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/uc_ai.pdf}
+\caption{Cas d'utilisation d'ai-inference.}\label{fig:uc-ai}
+\end{figure}
+
+\subsection{Descriptions textuelles des cas principaux}
+
+\newcommand{\fichecu}[8]{%
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Cas d'utilisation & \textbf{#1} \\ \hline
+Acteurs & #2 \\ \hline
+Préconditions & #3 \\ \hline
+Scénario nominal & #4 \\ \hline
+Scénarios alternatifs & #5 \\ \hline
+Postconditions & #6 \\ \hline
+Exigences liées & #7 \\ \hline
+\end{tabularx}
+\caption{#8}
+\end{table}
+}}
+
+\fichecu{UC-O1 -- Transmettre une mesure}
+{Simulateur de capteurs (principal) ; environment-alert-service (secondaire, via Kafka)}
+{Le simulateur dispose d'un jeton de service valide ; le capteur est enregistré et actif.}
+{\begin{enumerate}[leftmargin=*,topsep=0pt]
+\item Le simulateur envoie un lot de valeurs horodatées pour un capteur.
+\item Le système vérifie le capteur et chaque variable.
+\item Le système contrôle chaque valeur (plage valide, code de valeur manquante) et la marque.
+\item Le système enregistre les mesures et publie \texttt{observation.ingested}.
+\item Le système renvoie le nombre de valeurs acceptées et signalées (201).
+\end{enumerate}}
+{2a. Capteur inconnu ou inactif : rejet (404), rien n'est enregistré.\newline
+3a. Valeur hors plage ou manquante : la mesure est enregistrée avec le statut correspondant.\newline
+4a. Kafka indisponible : nouvelle tentative ; l'événement n'est jamais perdu (envoi après validation de la transaction).}
+{Les mesures sont consultables ; les règles de seuil sont évaluées.}
+{BF2, BF3, ENF6}
+{Description du cas d'utilisation « Transmettre une mesure ».}
+
+\fichecu{UC-P1 -- Demander une prévision}
+{Analyste ou planificateur (principal) ; observation-service et ai-inference (secondaires)}
+{L'utilisateur est authentifié avec le rôle \texttt{ANALYST} ; le capteur dispose d'au moins $W$ mesures récentes.}
+{\begin{enumerate}[leftmargin=*,topsep=0pt]
+\item L'analyste choisit un capteur et un modèle (GRU, Transformer ou Transformer multitâche).
+\item Le système enregistre la demande (PENDING) et récupère les $W + 6$ dernières heures, valeurs manquantes comprises.
+\item Le système transmet ces valeurs brutes et leurs horodatages à ai-inference.
+\item Le système reçoit les valeurs à +1 h, +6 h et +24 h, l'intervalle de prévision, la probabilité de dépassement et la latence.
+\item Le système archive la prévision, publie \texttt{prediction.created} et affiche les courbes.
+\end{enumerate}}
+{2a. Plus de 30 \% de valeurs manquantes : la demande passe à FAILED, réponse 422.\newline
+4a. ai-inference indisponible ou circuit ouvert : repli, demande FAILED, réponse 503 sans bloquer les autres fonctions.}
+{La prévision est archivée avec le modèle, sa version et la latence.}
+{BF6, BF7, ENF1, ENF2, ENF7}
+{Description du cas d'utilisation « Demander une prévision ».}
+
+\fichecu{UC-A1 -- Évaluer une mesure et lever une alerte}
+{Bus Kafka (déclencheur) ; observateurs connectés (destinataires)}
+{Au moins une règle active existe pour le capteur et la variable.}
+{\begin{enumerate}[leftmargin=*,topsep=0pt]
+\item Le système reçoit \texttt{observation.ingested} et ignore l'événement s'il a déjà été traité.
+\item Le système applique les règles de seuil à la valeur observée.
+\item Le système recherche la prévision à +1 h archivée pour le même instant et calcule le résidu $|\text{observé} - \text{prédit}|$.
+\item Si une règle est déclenchée, le système crée l'alerte (OPEN) avec sa règle et ses valeurs.
+\item Le système diffuse l'alerte en temps réel (SSE) et publie \texttt{alert.raised}.
+\end{enumerate}}
+{3a. Aucune prévision pour cet instant : seule la règle de seuil est évaluée.\newline
+4a. Aucune règle déclenchée : fin, sans alerte.\newline
+4b. Valeur revenue dans la plage pour une alerte ouverte : l'alerte passe à RESOLVED.}
+{L'alerte est historisée et visible sur le tableau de bord.}
+{BF10, BF11, ENF7}
+{Description du cas d'utilisation « Évaluer une mesure et lever une alerte ».}
+
+\fichecu{UC-A2 -- Acquitter une alerte}
+{Analyste environnemental}
+{L'analyste est authentifié (\texttt{ANALYST}) ; l'alerte existe.}
+{\begin{enumerate}[leftmargin=*,topsep=0pt]
+\item L'analyste ouvre l'alerte et consulte la mesure, la prévision et la règle.
+\item L'analyste acquitte l'alerte, avec un commentaire facultatif.
+\item Le système vérifie que l'alerte est OPEN, la passe à ACKNOWLEDGED et ajoute l'entrée dans l'historique.
+\item Le système diffuse la mise à jour aux tableaux de bord connectés.
+\end{enumerate}}
+{3a. Alerte déjà acquittée ou résolue : refus (409 Conflict).\newline
+3b. Alerte introuvable : 404.}
+{L'historique indique qui a acquitté l'alerte et quand.}
+{BF11, ENF4}
+{Description du cas d'utilisation « Acquitter une alerte ».}
+
+% ======================= 4. Classes ===============================
+\section{Diagrammes de classes}
+
+Chaque service possède son propre modèle du domaine. Les identifiants d'autres services (par exemple \texttt{sensorId} dans prediction-service) sont de simples valeurs : aucune association ne traverse la frontière d'un service, ce qui respecte la règle « une base de données par service ».
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/cd_observation.pdf}
+\caption{Diagramme de classes d'observation-service.}\label{fig:cd-obs}
+\end{figure}
+
+Un \emph{capteur} est un appareil multi-variables : la classe d'association \texttt{SensorVariable} relie un capteur aux variables qu'il mesure et fixe leur \emph{position}, c'est-à-dire l'ordre des $F$ colonnes attendu par le modèle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/cd_prediction.pdf}
+\caption{Diagramme de classes de prediction-service.}\label{fig:cd-pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/cd_alert.pdf}
+\caption{Diagramme de classes d'environment-alert-service.}\label{fig:cd-alert}
+\end{figure}
+
+\texttt{ForecastSnapshot} conserve dans le service d'alerte une copie des valeurs prédites reçues par Kafka. Le calcul du résidu se fait donc sans appel synchrone à prediction-service.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/cd_ai.pdf}
+\caption{Diagramme de classes d'ai-inference.}\label{fig:cd-ai}
+\end{figure}
+
+\subsection{Associations et cardinalités}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{3.1cm}|L{5.4cm}|L{2cm}|Y|}
+\hline
+\en \textbf{Service} & \textbf{Association} & \textbf{Cardinalité} & \textbf{Signification} \\ \hline
+observation-service & Station -- Sensor (composition) & 1 -- 1..* & Une station regroupe au moins un capteur \\ \hline
+ & Sensor -- SensorVariable -- Variable & 1 -- 1..* -- 1 & Un capteur mesure plusieurs variables, dans un ordre fixé \\ \hline
+ & Sensor -- Measurement & 1 -- 0..* & Un capteur produit des mesures \\ \hline
+ & Measurement -- Variable & 0..* -- 1 & Une mesure porte sur une seule variable \\ \hline
+ & ImportJob -- Measurement & 0..1 -- 0..* & Une mesure peut provenir d'un import CSV \\ \hline
+prediction-service & PredictionSchedule -- PredictionRequest & 1 -- 0..* & Une planification déclenche des demandes \\ \hline
+ & PredictionRequest -- Prediction & 1 -- 0..1 & Une demande aboutit au plus à une prévision \\ \hline
+ & Prediction -- PredictedValue (composition) & 1 -- 1..* & Trois horizons $\times$ $F$ variables \\ \hline
+ & PredictedValue -- ForecastEvaluation & 1 -- 0..1 & Évaluée quand la mesure réelle arrive \\ \hline
+alert-service & AlertRule -- Alert & 1 -- 0..* & Une règle peut déclencher plusieurs alertes \\ \hline
+ & Alert -- StatusChange (composition) & 1 -- 1..* & Historique des changements d'état \\ \hline
+ai-inference & ModelRegistry -- LoadedModel (composition) & 1 -- 6 & Trois modèles (GRU, Transformer, multitâche) pour chacun des deux jeux de données \\ \hline
+ & LoadedModel -- ModelMetadata & 1 -- 1 & Métadonnées du modèle : variables, fenêtre, normalisation, seuils, intervalles \\ \hline
+\end{tabularx}
+\caption{Associations et cardinalités principales.}\label{tab:assoc}
+\end{table}
+}
+
+% ======================= 5. Modèles de données ====================
+\section{Modèles de données}
+
+Les schémas suivent la persistance polyglotte décidée au Sprint 1. Les scripts de création correspondants (\texttt{observation\_db.sql}, \texttt{prediction\_db.sql}, \texttt{alert\_db.mongo.js}) sont fournis dans le dépôt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/dm_observation.pdf}
+\caption{Modèle de données d'observation-service (PostgreSQL + TimescaleDB).}\label{fig:dm-obs}
+\end{figure}
+
+La table \texttt{measurement} est une hypertable TimescaleDB partitionnée sur le temps. Sa clé primaire composée (\texttt{time}, \texttt{sensor\_id}, \texttt{variable\_id}) interdit les doublons, et un index (\texttt{sensor\_id}, \texttt{time} décroissant) accélère la lecture de la fenêtre d'entrée.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/dm_prediction.pdf}
+\caption{Modèle de données de prediction-service (PostgreSQL).}\label{fig:dm-pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/dm_alert.pdf}
+\caption{Modèle de données d'environment-alert-service (MongoDB).}\label{fig:dm-alert}
+\end{figure}
+
+Dans MongoDB, l'historique des états est imbriqué dans le document de l'alerte : une seule lecture suffit pour afficher une alerte complète. Les collections \texttt{forecast\_snapshots} et \texttt{processed\_events} ont un index TTL qui supprime les documents devenus inutiles.
+
+\textbf{ai-inference.} Ce service n'a pas de base de données : chaque modèle est un dossier de fichiers versionnés, chargé au démarrage.
+
+\begin{lstlisting}
+models/
+  uci_air_quality/
+    gru/             model.keras  metadata.json  parity_sample.json
+    transformer/     model.keras  metadata.json  parity_sample.json
+    transformer_mt/  model.keras  metadata.json  parity_sample.json
+  jena_climate/
+    gru/  transformer/  transformer_mt/   (même contenu)
+
+metadata.json (extrait) :
+{ "dataset": "uci_air_quality", "model_type": "transformer", "version": "3.1.1",
+  "features": ["CO(GT)", "PT08.S1(CO)", ...], "target": "CO(GT)",
+  "window": 48, "input_rows_required": 54, "horizons": [1, 6, 24],
+  "mean": [...], "std": [...], "alert": { "threshold_p90": 4.1, ... },
+  "conformal": { ... }, "forecast_probability": { ... } }
+\end{lstlisting}
+
+% ======================= 6. Séquences =============================
+\section{Diagrammes de séquence}
+
+Quatre scénarios principaux sont modélisés. Chaque microservice y apparaît avec ses couches internes, et les échanges entre services distinguent les appels synchrones des événements asynchrones.
+
+\textbf{Ingestion d'une mesure} (figure~\ref{fig:sd-ing}). L'appel REST du simulateur est traité de manière synchrone jusqu'à l'enregistrement ; la publication Kafka découple ensuite l'évaluation des alertes.
+
+\figpaysage{figures/sd_ingestion.pdf}{Séquence -- ingestion d'une mesure (observation-service).}{fig:sd-ing}
+
+\textbf{Demande de prévision} (figure~\ref{fig:sd-pred}). Les deux appels OpenFeign sont protégés : une fenêtre avec plus de 30 \% de valeurs manquantes donne 422, et l'indisponibilité d'ai-inference déclenche le repli du circuit breaker (503).
+
+\figpaysage{figures/sd_prediction.pdf}{Séquence -- demande de prévision (prediction-service).}{fig:sd-pred}
+
+\textbf{Détection d'une valeur atypique et acquittement} (figure~\ref{fig:sd-alert}). Le service d'alerte conserve les valeurs prédites, puis les compare aux mesures observées à leur arrivée.
+
+\figpaysage{figures/sd_alert.pdf}{Séquence -- détection d'une valeur atypique et acquittement (environment-alert-service).}{fig:sd-alert}
+
+\textbf{Inférence} (figure~\ref{fig:sd-inf}). ai-inference valide le corps de la requête, prépare les entrées avec le code de prétraitement issu du notebook (valeurs manquantes, indicateurs d'observation, calendrier), prédit, dénormalise, ajoute l'intervalle et la probabilité de dépassement, puis mesure la latence.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sd_inference.pdf}
+\caption{Séquence -- inférence dans ai-inference.}\label{fig:sd-inf}
+\end{figure}
+
+\subsection{Interactions synchrones et asynchrones}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{3.6cm}|L{1.9cm}|L{3.2cm}|Y|}
+\hline
+\en \textbf{Interaction} & \textbf{Mode} & \textbf{Mécanisme} & \textbf{Diagrammes} \\ \hline
+Simulateur $\rightarrow$ observation-service & Synchrone & REST via Gateway, JWT & P1, séquence d'ingestion \\ \hline
+prediction-service $\rightarrow$ observation-service & Synchrone & OpenFeign, retry, circuit breaker & P2, séquence de prévision \\ \hline
+prediction-service $\rightarrow$ ai-inference & Synchrone & OpenFeign, timeout 2 s, repli & P2, séquences de prévision et d'inférence \\ \hline
+observation-service $\rightarrow$ alert, prediction & Asynchrone & Kafka \texttt{observation.ingested} & P1, P3, séquences d'ingestion et d'alerte \\ \hline
+prediction-service $\rightarrow$ alert-service & Asynchrone & Kafka \texttt{prediction.created} & P2, P3, séquence d'alerte \\ \hline
+alert-service $\rightarrow$ tableau de bord & Asynchrone (push) & SSE & P3, séquence d'alerte \\ \hline
+Analyste $\rightarrow$ alert-service & Synchrone & REST \texttt{PATCH /acknowledge} & P3, séquence d'alerte \\ \hline
+\end{tabularx}
+\caption{Interactions synchrones et asynchrones modélisées.}\label{tab:interactions}
+\end{table}
+}
+
+% ======================= 7. API ===================================
+\section{Contrats d'API REST}
+
+\subsection{Conventions communes}
+
+\begin{itemize}
+  \item Toutes les routes externes sont préfixées par \texttt{/api} et passent par la Gateway ; ai-inference n'est joignable que sur le réseau interne.
+  \item Les corps sont en JSON ; les dates sont en ISO 8601 (UTC). Les listes longues sont paginées (\texttt{page}, \texttt{size}, \texttt{sort}).
+  \item Les erreurs renvoient toujours un \texttt{ErrorResponse} (tableau~\ref{tab:dto-common}) avec l'identifiant de trace pour faciliter le diagnostic.
+  \item Rôles : \texttt{VIEWER}, \texttt{ANALYST} et \texttt{ADMIN} pour les utilisateurs ; \texttt{SENSOR} pour le compte de service du simulateur ; \texttt{SERVICE} pour les appels entre services. Un rôle inclut les droits des rôles inférieurs.
+  \item Codes utilisés : 200, 201, 202 (import asynchrone), 204, 400, 401, 403, 404, 409 (conflit d'état), 422 (données non traitables), 503 (dépendance indisponible).
+\end{itemize}
+
+Les tableaux suivants résument les 33 endpoints. Le contrat complet de chaque service (schémas, exemples, sécurité) est dans le fichier OpenAPI correspondant du dossier \texttt{api/}.
+
+\subsection{observation-service}
+\input{gen/api_obs.tex}
+
+\subsection{prediction-service}
+\input{gen/api_pred.tex}
+
+\subsection{environment-alert-service}
+\input{gen/api_alert.tex}
+
+\subsection{ai-inference}
+\input{gen/api_ai.tex}
+
+\subsection{DTO communs}
+\input{gen/dto_common.tex}
+
+% ======================= 8. Événements ============================
+\section{Événements métiers}
+
+Trois événements métiers circulent sur Kafka. Chaque topic est partitionné par \texttt{sensorId}, ce qui garantit l'ordre des événements d'un même capteur. Chaque service consommateur utilise son propre groupe de consommateurs : un même événement est ainsi traité une fois par service.
+
+\input{gen/events.tex}
+
+\textbf{Exemple de message} \texttt{prediction.created} :
+
+\begin{lstlisting}
+{ "eventId": "3f8c...", "occurredAt": "2026-12-02T10:00:02Z",
+  "predictionId": "b71e...", "sensorId": "a1b2...",
+  "modelType": "GRU", "modelVersion": "3.1.1",
+  "exceedanceProbability": 0.12, "residualSigma1h": 0.48,
+  "values": [ { "horizonHours": 6, "targetTime": "2026-12-02T16:00:00Z",
+                "variableCode": "T", "value": 20.9,
+                "lowerBound": 17.8, "upperBound": 24.0 }, ... ] }
+\end{lstlisting}
+
+\textbf{Règles de fiabilité.}
+\begin{itemize}
+  \item \textbf{Idempotence} : chaque événement porte un \texttt{eventId} ; les consommateurs l'enregistrent (\texttt{processed\_event}) et ignorent les doublons.
+  \item \textbf{Publication fiable} : l'événement est envoyé après la validation de la transaction en base, avec acquittement de tous les réplicas (\texttt{acks=all}).
+  \item \textbf{Erreurs} : après trois tentatives avec délai croissant, le message part dans le topic d'erreurs correspondant (\texttt{observation.ingested.DLT}, \texttt{prediction.created.DLT}, \texttt{alert.raised.DLT}).
+  \item \textbf{Évolution} : les champs sont seulement ajoutés, jamais renommés, pour ne pas casser les consommateurs existants.
+\end{itemize}
+
+% ======================= 9. Architecture interne ==================
+\section{Architecture interne des microservices}
+
+Les trois services Spring Boot suivent la même architecture en couches. ai-inference applique le même découpage avec les conventions FastAPI.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{2.6cm}|Y|L{4.4cm}|}
+\hline
+\en Couche & \textbf{Responsabilité} & \textbf{Règle} \\ \hline
+Controller & Expose les endpoints REST, valide les DTO (\texttt{@Valid}), applique les rôles (\texttt{@PreAuthorize}) & Aucune logique métier \\ \hline
+Service & Porte la logique métier et les transactions & Seule couche qui appelle repository, client et messaging \\ \hline
+Repository & Accès aux données (Spring Data JPA ou MongoDB) & Aucune règle métier \\ \hline
+Entity / Document & Modèle persistant du domaine & Jamais exposé par l'API \\ \hline
+DTO & Objets échangés avec l'extérieur & Immuables (records Java) \\ \hline
+Mapper & Conversion entre entités et DTO (MapStruct) & Sans effet de bord \\ \hline
+Client / Messaging & Appels OpenFeign, production et consommation Kafka & Protégés par Resilience4j et idempotents \\ \hline
+\end{tabularx}
+\caption{Couches de l'architecture interne.}\label{tab:couches}
+\end{table}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/ar_observation.pdf}
+\caption{Architecture interne d'observation-service.}\label{fig:ar-obs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/ar_prediction.pdf}
+\caption{Architecture interne de prediction-service.}\label{fig:ar-pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/ar_alert.pdf}
+\caption{Architecture interne d'environment-alert-service.}\label{fig:ar-alert}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/ar_ai.pdf}
+\caption{Architecture interne d'ai-inference.}\label{fig:ar-ai}
+\end{figure}
+
+% ======================= 10. Cohérence ============================
+\section{Vérification de la cohérence}
+
+Nous avons croisé chaque diagramme avec les autres et avec l'architecture du Sprint 1. Le tableau~\ref{tab:coherence} liste les vérifications et les ajustements qu'elles ont entraînés.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|L{3.2cm}|}
+\hline
+\en \textbf{Vérification} & \textbf{Résultat} & \textbf{Statut} \\ \hline
+\endhead
+Chaque activité BPMN correspond à une méthode d'un diagramme de séquence & Les activités de P1, P2 et P3 ont leur message dans les séquences d'ingestion, de prévision et d'alerte & Conforme \\ \hline
+Chaque appel des séquences correspond à un endpoint du catalogue & Tous les appels REST des séquences existent dans les contrats OpenAPI avec les mêmes DTO & Conforme \\ \hline
+Chaque entité des diagrammes de classes a sa table ou collection & Correspondance complète, y compris \texttt{SensorVariable} et \texttt{ForecastSnapshot} & Conforme \\ \hline
+Chaque événement publié a au moins un consommateur & Les trois topics ont un producteur et au moins un consommateur & Conforme \\ \hline
+Aucune base n'est partagée entre services & Les références externes (\texttt{sensorId}) sont des valeurs, sans clé étrangère & Conforme \\ \hline
+Entrée du modèle multivarié & Le Sprint 1 parlait de prévision « par capteur » ; or le modèle attend les $F$ variables. Un capteur est donc modélisé comme multi-variables, avec l'ordre fixé par \texttt{SensorVariable.position} & Ajusté \\ \hline
+Horizon de prévision & Le modèle produit toujours les trois horizons à la fois. L'horizon devient un filtre optionnel de la demande et de la consultation & Ajusté \\ \hline
+Calcul du résidu sans couplage synchrone & Le service d'alerte conserve les prévisions reçues (\texttt{ForecastSnapshot}) au lieu d'appeler prediction-service & Ajouté \\ \hline
+Prétraitement des entrées du modèle & ai-inference réutilise le code de prétraitement généré par le notebook ; un cas de test de parité par modèle vérifie que le service reproduit exactement les prévisions de l'entraînement & Ajouté \\ \hline
+Rôles techniques & Les rôles \texttt{SENSOR} et \texttt{SERVICE} précisent les comptes de service prévus au Sprint 1 & Précisé \\ \hline
+\caption{Vérification de la cohérence entre les modèles.}\label{tab:coherence}
+\end{xltabular}
+}
+
+% ======================= 11. Conclusion ===========================
+\section{Conclusion}
+
+Ce sprint a produit une conception complète et vérifiée d'EcoSense Smart : trois processus BPMN, cinq diagrammes de cas d'utilisation, quatre diagrammes de classes, trois modèles de données, quatre diagrammes de séquence, 33 endpoints REST, trois événements Kafka et l'architecture interne de chaque service. La vérification croisée a précisé trois points du Sprint 1, sans remettre en cause l'architecture.
+
+Tous ces modèles sont écrits sous forme de code dans le dépôt du projet. Le développement pourra donc s'appuyer directement sur les contrats OpenAPI et AsyncAPI, et les tests REST pourront vérifier que le code les respecte.
+
+% ======================= Annexes ==================================
+\newpage
+\section*{Annexe A : Traçabilité des tâches du Sprint 2}
+\addcontentsline{toc}{section}{Annexe A : Traçabilité des tâches du Sprint 2}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{1.4cm}|Y|L{3.2cm}|}
+\hline
+\en Tâche & \textbf{Intitulé} & \textbf{Section} \\ \hline
+T2.1 & Identifier les processus métiers principaux & 2.1 \\ \hline
+T2.2 & Modéliser les processus en BPMN 2.0 & 2.2 \\ \hline
+T2.3 & Identifier les interventions de chaque microservice & 2.2, 2.3 \\ \hline
+T2.4 & Diagramme global de cas d'utilisation & 3.1 \\ \hline
+T2.5 & Cas d'utilisation par microservice & 3.2 \\ \hline
+T2.6 & Descriptions textuelles des cas principaux & 3.3 \\ \hline
+T2.7 & Diagramme de classes par microservice & 4 \\ \hline
+T2.8 & Entités, attributs, associations, cardinalités & 4, 4.1 \\ \hline
+T2.9 & Diagrammes de séquence des scénarios principaux & 6 \\ \hline
+T2.10 & Interactions synchrones et asynchrones & 6.1 \\ \hline
+T2.11 & Schéma de données de chaque microservice & 5 \\ \hline
+T2.12 & Contrats d'API REST & 7 \\ \hline
+T2.13 & Événements, messages, topics et files & 8 \\ \hline
+T2.14 & Architecture interne de chaque microservice & 9 \\ \hline
+T2.15 & Vérification de la cohérence & 10 \\ \hline
+\end{tabularx}
+\caption{Correspondance entre les tâches du Sprint 2 et les sections du rapport.}\label{tab:taches}
+\end{table}
+}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.6cm}|Y|Y|Y|Y|}
+\hline
+\en Livrable & \textbf{observation} & \textbf{prediction} & \textbf{alert} & \textbf{ai-inference} \\ \hline
+Cas d'utilisation & Fig.~\ref{fig:uc-obs} & Fig.~\ref{fig:uc-pred} & Fig.~\ref{fig:uc-alert} & Fig.~\ref{fig:uc-ai} \\ \hline
+Diagramme de classes & Fig.~\ref{fig:cd-obs} & Fig.~\ref{fig:cd-pred} & Fig.~\ref{fig:cd-alert} & Fig.~\ref{fig:cd-ai} \\ \hline
+Diagramme de séquence & Fig.~\ref{fig:sd-ing} & Fig.~\ref{fig:sd-pred} & Fig.~\ref{fig:sd-alert} & Fig.~\ref{fig:sd-inf} \\ \hline
+Modèle de données & Fig.~\ref{fig:dm-obs} & Fig.~\ref{fig:dm-pred} & Fig.~\ref{fig:dm-alert} & Section 5 \\ \hline
+Catalogue des API & Tab.~\ref{tab:api-obs} & Tab.~\ref{tab:api-pred} & Tab.~\ref{tab:api-alert} & Tab.~\ref{tab:api-ai} \\ \hline
+Catalogue des événements & Tab.~\ref{tab:events} & Tab.~\ref{tab:events} & Tab.~\ref{tab:events} & -- (aucun) \\ \hline
+Architecture interne & Fig.~\ref{fig:ar-obs} & Fig.~\ref{fig:ar-pred} & Fig.~\ref{fig:ar-alert} & Fig.~\ref{fig:ar-ai} \\ \hline
+\multicolumn{5}{|l|}{\textbf{Projet} : diagrammes BPMN (fig.~\ref{fig:p1} à~\ref{fig:p3}) et cas d'utilisation global (fig.~\ref{fig:uc-global})} \\ \hline
+\end{tabularx}
+\caption{Livrables du Sprint 2 par microservice.}\label{tab:livrables}
+\end{table}
+}
+
+\section*{Annexe B : Fichiers sources}
+\addcontentsline{toc}{section}{Annexe B : Fichiers sources}
+
+\begin{lstlisting}
+docs/sprint2/bpmn/          P1_ingestion_mesure.bpmn, P2_prevision.bpmn, P3_alerte.bpmn
+docs/sprint2/uml/           usecases/, classes/, data/, sequences/, architecture/ (PlantUML)
+docs/sprint2/data/          observation_db.sql, prediction_db.sql, alert_db.mongo.js
+api/                        observation-service.openapi.yaml, prediction-service.openapi.yaml,
+                            environment-alert-service.openapi.yaml, ai-inference.openapi.yaml
+events/                     asyncapi.yaml
+\end{lstlisting}
+
+\end{document}

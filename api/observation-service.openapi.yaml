@@ -1,0 +1,625 @@
+openapi: 3.0.3
+info:
+  title: observation-service API
+  version: 1.1.0
+  description: Contrat REST de observation-service -- EcoSense Smart (Sprint 2).
+servers:
+- url: http://localhost:8081
+- url: http://localhost:8080
+  description: via api-gateway
+paths:
+  /api/observations:
+    post:
+      summary: Ingérer un lot de mesures horodatées
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : SENSOR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MeasurementBatchRequest'
+      responses:
+        '201':
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeasurementBatchResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Rechercher des mesures (sensorId, variable, from, to, page)
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MeasurementResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/data/import:
+    post:
+      summary: Importer un fichier CSV (multipart, traitement asynchrone)
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                sensorCode:
+                  type: string
+      responses:
+        '202':
+          description: Accepté
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportJobResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Accès refusé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/data/import/{jobId}:
+    get:
+      summary: Suivre l'état d'un import
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportJobResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/observations/{id}:
+    get:
+      summary: Consulter une mesure
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeasurementResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/observations/trends:
+    get:
+      summary: Tendances agrégées par intervalle
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrendResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/observations/window:
+    get:
+      summary: Fenêtre W × F pour l'inférence (interne)
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : SERVICE'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WindowResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/sensors:
+    get:
+      summary: Lister les capteurs
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SensorDto'
+    post:
+      summary: Créer un capteur
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensorDto'
+      responses:
+        '201':
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SensorDto'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/sensors/{id}:
+    put:
+      summary: Modifier un capteur
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensorDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SensorDto'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/variables:
+    get:
+      summary: Lister les variables et plages valides
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VariableDto'
+  /api/variables/{id}:
+    put:
+      summary: Modifier une variable (plage valide)
+      tags:
+      - observation-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VariableDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VariableDto'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        traceId:
+          type: string
+      required:
+      - timestamp
+      - status
+      - error
+      - message
+      - path
+    ImportJobResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fileName:
+          type: string
+        status:
+          type: string
+          enum:
+          - PENDING
+          - RUNNING
+          - DONE
+          - FAILED
+        totalRows:
+          type: integer
+        acceptedRows:
+          type: integer
+        flaggedRows:
+          type: integer
+        startedAt:
+          type: string
+          format: date-time
+        finishedAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - fileName
+      - status
+      - totalRows
+      - acceptedRows
+      - flaggedRows
+    MeasurementBatchRequest:
+      type: object
+      properties:
+        sensorCode:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeasurementValue'
+      required:
+      - sensorCode
+      - timestamp
+      - values
+    MeasurementBatchResponse:
+      type: object
+      properties:
+        sensorId:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        accepted:
+          type: integer
+        flagged:
+          type: integer
+        measurements:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeasurementResponse'
+      required:
+      - sensorId
+      - timestamp
+      - accepted
+      - flagged
+      - measurements
+    MeasurementResponse:
+      type: object
+      properties:
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        time:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
+        quality:
+          type: string
+          enum:
+          - VALID
+          - OUT_OF_RANGE
+          - MISSING
+        source:
+          type: string
+          enum:
+          - STREAM
+          - CSV_IMPORT
+      required:
+      - sensorId
+      - variableCode
+      - time
+      - quality
+      - source
+    MeasurementValue:
+      type: object
+      properties:
+        variableCode:
+          type: string
+          description: Code de la variable (ex. T, CO)
+        value:
+          type: number
+          format: double
+          description: Valeur brute ; null si manquante
+      required:
+      - variableCode
+    SensorDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        stationId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - INACTIVE
+          - MAINTENANCE
+        variableCodes:
+          type: array
+          items:
+            type: string
+      required:
+      - stationId
+      - code
+      - name
+      - status
+      - variableCodes
+    TrendPoint:
+      type: object
+      properties:
+        time:
+          type: string
+          format: date-time
+        avg:
+          type: number
+          format: double
+        min:
+          type: number
+          format: double
+        max:
+          type: number
+          format: double
+        validRatio:
+          type: number
+          format: double
+      required:
+      - time
+      - avg
+      - min
+      - max
+      - validRatio
+    TrendResponse:
+      type: object
+      properties:
+        sensorId:
+          type: string
+          format: uuid
+        variableCode:
+          type: string
+        bucket:
+          type: string
+          description: Intervalle (ex. 1h, 1d)
+        points:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendPoint'
+      required:
+      - sensorId
+      - variableCode
+      - bucket
+      - points
+    VariableDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        label:
+          type: string
+        unit:
+          type: string
+        minValid:
+          type: number
+          format: double
+        maxValid:
+          type: number
+          format: double
+        missingCode:
+          type: number
+          format: double
+      required:
+      - code
+      - label
+      - unit
+    WindowResponse:
+      type: object
+      properties:
+        sensorId:
+          type: string
+          format: uuid
+        variables:
+          type: array
+          items:
+            type: string
+          description: Ordre des colonnes F
+        timestamps:
+          type: array
+          items:
+            type: string
+            format: date-time
+        values:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+              nullable: true
+          description: Matrice size × F en unités réelles ; null si l'heure ou la valeur manque ou n'est pas VALID
+        complete:
+          type: boolean
+          description: true si aucune valeur null
+        missingRatio:
+          type: number
+          format: double
+          description: Part des cellules null
+      required:
+      - sensorId
+      - variables
+      - timestamps
+      - values
+      - complete
+      - missingRatio
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

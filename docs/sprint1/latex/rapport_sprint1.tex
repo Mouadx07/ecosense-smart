@@ -1,0 +1,838 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% Paquets
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,sc},labelsep=endash]{caption}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[hidelinks]{hyperref}
+
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+% ------------------------------------------------------------------
+% Mise en page
+% ------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small EcoSense Smart (SAI-4)}
+\fancyhead[R]{\small Sprint 1 -- Architecture microservices}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\LTpre}{0.8em}
+\setlength{\LTpost}{0.4em}
+
+\definecolor{entete}{gray}{0.88}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{B}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\newcommand{\en}{\rowcolor{entete}}
+\newcommand{\api}[1]{\texttt{\small #1}}
+
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt}
+
+% ------------------------------------------------------------------
+\begin{document}
+% ------------------------------------------------------------------
+
+% ======================= Page de garde ============================
+\begin{titlepage}
+\begin{minipage}[c]{0.5\textwidth}
+\textbf{UNIVERSITÉ EMSI}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\raggedleft\includegraphics[width=0.85\textwidth]{figures/logo_emsi.png}
+\end{minipage}
+
+\vspace{3.2cm}
+\begin{center}
+{\large\textbf{RAPPORT DE PROJET}}
+
+\vspace{1.4cm}
+\rule{\textwidth}{0.6pt}
+
+\vspace{0.4cm}
+{\LARGE EcoSense Smart (SAI-4)}
+
+\vspace{0.3cm}
+{\Large Analyse intelligente de mesures environnementales}
+
+\vspace{0.3cm}
+{\large\textbf{Sprint 1 -- Définition de l'architecture microservices}}
+
+\vspace{0.2cm}
+{\small Projet Spring Boot -- Architecture et conception microservices}
+\vspace{0.2cm}
+
+\rule{\textwidth}{0.6pt}
+\end{center}
+
+\vspace{3.2cm}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Présenté par :}\\[0.3cm]
+Mohammed Amine NABIL\\
+Zakaria LAALYEJ\\
+Mouad HANDAJI
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Encadré par :}\\[0.3cm]
+Pr. Mohammed Lachgar\\
+Pr. Oumayma Oudghiri
+\end{minipage}
+
+\vfill
+\begin{center}
+\textbf{Année universitaire 2026--2027}
+\end{center}
+\end{titlepage}
+
+% ======================= Pages préliminaires ======================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\section*{Résumé}
+\thispagestyle{plain}
+\vspace{1em}
+
+\setlength{\parindent}{1.5em}
+Dans le cadre du module « Projet Spring Boot -- Architecture et conception microservices », ce rapport présente le premier sprint du projet EcoSense Smart (SAI-4). Ce sprint a pour objectif de définir une architecture microservices complète et justifiée, avant toute phase de développement, pour un système qui prédit l'évolution de mesures environnementales multivariées et signale les valeurs atypiques.
+
+Nous avons d'abord identifié les besoins fonctionnels et non fonctionnels, les acteurs et les domaines métiers du système. Ce travail nous a conduits à quatre microservices métier, conformes au sujet : \emph{observation-service} pour l'ingestion et le contrôle qualité des mesures, \emph{prediction-service} pour l'orchestration et l'archivage des prévisions, \emph{environment-alert-service} pour la détection des alertes, et \emph{ai-inference}, un service Python/FastAPI qui sert les modèles GRU et Transformer entraînés lors de l'étude Deep Learning. Un service d'assistance optionnel, basé sur Spring AI, complète l'ensemble.
+
+L'architecture s'appuie sur Spring Cloud Gateway, Consul pour la découverte de services, Spring Cloud Config, Keycloak pour la sécurité OAuth2/JWT et Apache Kafka pour les échanges asynchrones. Chaque service possède sa propre base de données (PostgreSQL avec TimescaleDB, PostgreSQL, MongoDB). La résilience repose sur Resilience4j et l'observabilité sur Prometheus, Grafana et Zipkin. Chaque choix est comparé à au moins une alternative et rattaché à une exigence ; le choix de servir plusieurs modèles s'appuie directement sur nos résultats expérimentaux.
+\setlength{\parindent}{0pt}
+
+\vfill
+\textbf{Mots clés :} Architecture microservices, Spring Boot, Spring Cloud, Kafka, Consul, Keycloak, FastAPI, Deep Learning, séries temporelles, détection d'alertes.
+
+\newpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\setlength{\parskip}{0pt}\listoffigures
+\vspace{1cm}
+\listoftables}
+\newpage
+
+\section*{Liste des abréviations}
+\thispagestyle{plain}
+\vspace{1em}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3cm}|Y|}
+\hline
+\en Abréviation & \textbf{Définition / Signification} \\ \hline
+API & Application Programming Interface (Interface de programmation) \\ \hline
+BF / ENF & Besoin fonctionnel / Exigence non fonctionnelle \\ \hline
+CORS & Cross-Origin Resource Sharing \\ \hline
+CPU & Central Processing Unit \\ \hline
+CRUD & Create, Read, Update, Delete (opérations de base) \\ \hline
+CSV & Comma-Separated Values (format de fichier tabulaire) \\ \hline
+DDD & Domain-Driven Design (Conception pilotée par le domaine) \\ \hline
+DLT & Dead Letter Topic (topic des messages en échec) \\ \hline
+DTO & Data Transfer Object (Objet de transfert de données) \\ \hline
+EMSI & École Marocaine des Sciences de l'Ingénieur \\ \hline
+GRU & Gated Recurrent Unit (Unité récurrente à portes) \\ \hline
+HTTP(S) & HyperText Transfer Protocol (Secure) \\ \hline
+JPA & Jakarta Persistence API \\ \hline
+JSON & JavaScript Object Notation \\ \hline
+JWKS & JSON Web Key Set (clés publiques de vérification) \\ \hline
+JWT & JSON Web Token (jeton d'accès signé) \\ \hline
+KRaft & Kafka Raft (mode de Kafka sans ZooKeeper) \\ \hline
+LLM & Large Language Model (Grand modèle de langage) \\ \hline
+MAE & Mean Absolute Error (Erreur absolue moyenne) \\ \hline
+OIDC & OpenID Connect \\ \hline
+OAuth2 & Open Authorization 2.0 (protocole d'autorisation) \\ \hline
+PKCE & Proof Key for Code Exchange \\ \hline
+REST & Representational State Transfer \\ \hline
+RMSE & Root Mean Squared Error (Racine de l'erreur quadratique moyenne) \\ \hline
+SSE & Server-Sent Events (diffusion serveur vers navigateur) \\ \hline
+UCI & University of California, Irvine (dépôt de données) \\ \hline
+\end{tabularx}
+\end{table}
+}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ======================= 1. Introduction ==========================
+\section{Introduction et objectifs}
+
+Le sujet EcoSense Smart consiste à prédire l'évolution de mesures environnementales et à signaler des valeurs atypiques à partir de séries multivariées. Le premier sprint du projet vise à proposer une architecture microservices complète, cohérente et adaptée à ce besoin, avant de commencer le développement.
+
+Les objectifs de ce sprint sont :
+\begin{itemize}
+  \item identifier les besoins, les acteurs et les domaines métiers du système ;
+  \item décomposer le système en microservices indépendants et définir leurs responsabilités ;
+  \item choisir les technologies et la base de données de chaque microservice ;
+  \item définir les communications synchrones et asynchrones entre services ;
+  \item définir les services d'infrastructure, la sécurité, la résilience et l'observabilité ;
+  \item justifier chaque choix architectural et technologique.
+\end{itemize}
+
+\subsection{Périmètre et hypothèses}
+
+\textbf{Jeux de données.} Le système reprend les deux jeux de données de notre étude Deep Learning : \emph{Jena Climate} (6 variables météorologiques : $p$, $T$, $rh$, $wv$, $sh$, $\rho$ ; pas de 10 min agrégé à 1 h) et \emph{UCI Air Quality} (8 variables, dont CO, NOx, NO$_2$ et benzène ; pas de 1 h).
+
+\textbf{Remarque importante.} Jena Climate ne contient aucun polluant. La prévision de pollution porte donc uniquement sur UCI Air Quality ; Jena Climate sert aux mesures météorologiques (§1.6.8 du sujet).
+
+\textbf{Modèles.} Les modèles GRU et Transformer temporel compact sont entraînés hors ligne dans le notebook comparatif. Le système sert les six modèles déjà entraînés et validés : un GRU, un Transformer et un Transformer multitâche pour chaque jeu de données.
+
+\textbf{Capteurs.} Les capteurs sont simulés par rejeu des séries de test ; aucun matériel IoT n'est utilisé. Chaque jeu de données est exposé comme une station de capteurs, ce qui garde un modèle de données générique (station, capteur, variable, mesure).
+
+\textbf{Hors périmètre.} Réentraînement en ligne des modèles, déploiement dans le cloud et application mobile.
+
+% ======================= 2. Besoins ===============================
+\section{Analyse des besoins}
+
+\subsection{Besoins fonctionnels}
+
+Quatorze besoins fonctionnels couvrent le scénario de démonstration demandé : afficher les capteurs et leurs tendances, prévoir des valeurs et détecter un dépassement.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{1.1cm}|Y|L{4.2cm}|}
+\hline
+\en ID & \textbf{Besoin} & \textbf{Service responsable} \\ \hline
+BF1 & Importer un jeu de mesures au format CSV & observation-service \\ \hline
+BF2 & Ingérer en continu les mesures des capteurs simulés & observation-service \\ \hline
+BF3 & Contrôler les plages valides et les valeurs manquantes, et marquer la qualité de chaque mesure & observation-service \\ \hline
+BF4 & Consulter les observations et leurs tendances par capteur, variable et période & observation-service \\ \hline
+BF5 & Gérer le référentiel des capteurs et des variables (unité, plage valide) & observation-service \\ \hline
+BF6 & Demander une prévision (capteur, modèle GRU, Transformer ou Transformer multitâche, horizon +1 h, +6 h ou +24 h) & prediction-service \\ \hline
+BF7 & Archiver et consulter les prévisions par variable et par horizon & prediction-service \\ \hline
+BF8 & Comparer GRU et Transformer : MAE, RMSE, erreur par variable et par horizon, latence & prediction-service, ai-inference \\ \hline
+BF9 & Définir des règles d'alerte : dépassement de seuil, valeur atypique, alerte précoce et dérive d'un modèle & environment-alert-service \\ \hline
+BF10 & Évaluer les règles sur les mesures et les prévisions, et lever des alertes & environment-alert-service \\ \hline
+BF11 & Consulter, acquitter et historiser les alertes & environment-alert-service \\ \hline
+BF12 & S'authentifier et contrôler l'accès selon le rôle & Keycloak, API Gateway \\ \hline
+BF13 & Afficher un tableau de bord : capteurs, tendances, prévisions, alertes & Frontend \\ \hline
+BF14 & (Optionnel) Expliquer une alerte en langage naturel & assistant-service \\ \hline
+\end{tabularx}
+\caption{Besoins fonctionnels du système.}\label{tab:bf}
+\end{table}
+}
+
+\subsection{Exigences non fonctionnelles}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{1.2cm}|L{3.2cm}|Y|}
+\hline
+\en ID & \textbf{Exigence} & \textbf{Critère de validation} \\ \hline
+ENF1 & Performance de l'inférence & Latence mesurée par requête (lot de 1, comme en production) et archivée avec chaque prévision ; cible p95 < 300 ms sur CPU, appel réseau compris \\ \hline
+ENF2 & Résilience & Une panne d'ai-inference n'empêche ni la consultation des mesures ni celle des alertes \\ \hline
+ENF3 & Scalabilité & Services sans état, réplicables derrière la Gateway \\ \hline
+ENF4 & Sécurité & Tout appel externe porte un JWT valide ; contrôle d'accès par rôle ; aucun secret dans le code \\ \hline
+ENF5 & Observabilité & Métriques, traces distribuées et journaux corrélés par identifiant de trace \\ \hline
+ENF6 & Qualité des données & Toute mesure est validée avant persistance ; les anomalies sont marquées, jamais supprimées \\ \hline
+ENF7 & Traçabilité ML & Chaque prévision conserve le modèle, sa version, la fenêtre d'entrée et l'horizon \\ \hline
+ENF8 & Reproductibilité & Paramètres de normalisation et code de prétraitement sauvegardés avec chaque modèle ; test de parité entre entraînement et production \\ \hline
+ENF9 & Portabilité & Le système complet démarre avec la commande \texttt{docker compose up} \\ \hline
+ENF10 & Maintenabilité & Architecture en couches, contrats OpenAPI, tests REST automatisés \\ \hline
+\end{tabularx}
+\caption{Exigences non fonctionnelles et critères de validation.}\label{tab:enf}
+\end{table}
+}
+
+% ======================= 3. Acteurs ===============================
+\section{Acteurs du système}
+
+Trois acteurs humains, distingués par leur rôle Keycloak, et quatre acteurs système interagissent avec EcoSense Smart.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.3cm}|L{2.4cm}|L{2.4cm}|Y|}
+\hline
+\en Acteur & \textbf{Type} & \textbf{Rôle Keycloak} & \textbf{Interactions principales} \\ \hline
+Administrateur & Humain, principal & \texttt{ADMIN} & Gère les capteurs, les variables, les plages valides, les règles d'alerte et les utilisateurs \\ \hline
+Analyste environnemental & Humain, principal & \texttt{ANALYST} & Importe des données, lance des prévisions, compare les modèles, acquitte les alertes \\ \hline
+Observateur & Humain, principal & \texttt{VIEWER} & Consulte le tableau de bord \\ \hline
+Simulateur de capteurs & Système, secondaire & Compte de service & Envoie les mesures en continu \\ \hline
+Planificateur & Système, secondaire & Interne & Déclenche les prévisions périodiques \\ \hline
+Module d'inférence IA & Système, secondaire & Interne & Charge les modèles et renvoie la prévision avec sa latence \\ \hline
+Keycloak & Système, secondaire & -- & Authentifie les utilisateurs, émet et signe les JWT \\ \hline
+\end{tabularx}
+\caption{Acteurs du système et rôles associés.}\label{tab:acteurs}
+\end{table}
+}
+
+% ======================= 4. Domaines ==============================
+\section{Domaines métiers et décomposition}
+
+Le système est découpé par capacité métier, selon les \emph{bounded contexts} du DDD : un domaine correspond à un microservice et à une base de données. Le domaine d'inférence IA est isolé car il change de langage (Python) et de cycle de vie (versions des modèles).
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{2.4cm}|L{1.6cm}|L{3cm}|Y|L{3.2cm}|}
+\hline
+\en Domaine & \textbf{Type} & \textbf{Microservice} & \textbf{Responsabilités} & \textbf{Données possédées} \\ \hline
+Observation & Cœur & observation-service & Ingestion, validation des plages, détection des valeurs manquantes, tendances, référentiel des capteurs & Capteurs, variables, mesures, indicateurs de qualité \\ \hline
+Prévision & Cœur & prediction-service & Fenêtre d'entrée, appel à ai-inference, archivage par variable et horizon, erreur a posteriori & Demandes et résultats de prévision, métriques \\ \hline
+Inférence IA & Cœur (technique) & ai-inference & Chargement des modèles, prédiction multivariée, mesure de la latence & Modèles versionnés et leur fiche technique \\ \hline
+Alerte & Cœur & environment-alert-service & Règles, évaluation sur mesures et prévisions, historisation, acquittement & Règles, alertes, historique \\ \hline
+Identité et accès & Générique & Keycloak & Authentification, rôles, émission des JWT & Utilisateurs, rôles, clients \\ \hline
+Assistance & Support & assistant-service (optionnel) & Explication des alertes en langage naturel & Aucune \\ \hline
+\end{tabularx}
+\caption{Domaines métiers, microservices et responsabilités.}\label{tab:domaines}
+\end{table}
+}
+
+Quatre principes guident cette décomposition :
+\begin{itemize}
+  \item \textbf{une base de données par service} : aucun service ne lit la base d'un autre ; l'accès passe par une API ou par un événement ;
+  \item \textbf{couplage faible} : le service d'alerte réagit à des événements Kafka et ne dépend pas de la disponibilité des autres services ;
+  \item \textbf{cohésion forte} : chaque service porte une seule capacité métier et peut être redéployé seul ;
+  \item \textbf{contrôle qualité à l'entrée} : une mesure invalide est marquée une seule fois, par observation-service.
+\end{itemize}
+
+% ======================= 5. Architecture ==========================
+\section{Architecture microservices globale}
+
+La figure~\ref{fig:archi} présente l'architecture retenue. Le frontend ne communique qu'avec la Gateway, et seul prediction-service appelle ai-inference. Le service d'alerte ne reçoit que des événements Kafka : il continue donc de fonctionner si la prévision est indisponible.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!65, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3pt},
+  svc/.style={box, minimum width=2.8cm, minimum height=1.75cm},
+  opt/.style={dashed},
+  ml/.style={fill=blue!8, draw=blue!55!black, thick},
+  db/.style={cylinder, shape border rotate=90, aspect=0.22, draw=black!65, minimum width=2.1cm, minimum height=1.05cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=1.8mm]}, draw=black!70},
+  async/.style={arr, dashed},
+  asyncb/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, draw=black!70, dashed},
+  lbl/.style={font=\scriptsize, text=black!75}
+]
+% Clients et sécurité
+\node[box, minimum width=6.4cm, minimum height=1cm] (fe) at (8,0) {\textbf{Frontend React}\\ \scriptsize capteurs $\cdot$ tendances $\cdot$ prévisions $\cdot$ alertes};
+\node[box, minimum width=3.4cm, minimum height=1cm] (kc) at (14.3,0) {\textbf{Keycloak}\\ \scriptsize OAuth2 $\cdot$ OIDC $\cdot$ JWT};
+\node[box, minimum width=16cm, minimum height=1cm] (gw) at (8,-1.75) {\textbf{API Gateway -- Spring Cloud Gateway}\\ \scriptsize routage $\cdot$ validation JWT $\cdot$ limitation de débit $\cdot$ CORS};
+% Services
+\node[svc] (obs) at (1.4,-3.85) {\textbf{observation-}\\\textbf{service}\\[3pt] \scriptsize Spring Boot};
+\node[svc] (pred) at (4.7,-3.85) {\textbf{prediction-}\\\textbf{service}\\[3pt] \scriptsize Spring Boot};
+\node[svc,ml] (ai) at (8,-3.85) {\textbf{ai-inference}\\\textbf{(Python)}\\[3pt] \scriptsize FastAPI $\cdot$ Keras};
+\node[svc] (alert) at (11.3,-3.85) {\textbf{environment-}\\\textbf{alert-service}\\[3pt] \scriptsize Spring Boot};
+\node[svc,opt] (asst) at (14.6,-3.85) {\textbf{assistant-}\\\textbf{service}\\[3pt] \scriptsize Spring AI\\ \scriptsize (optionnel)};
+% Données
+\node[db] (dbobs) at (1.05,-6) {\textbf{PostgreSQL}\\TimescaleDB};
+\node[db] (dbpred) at (4.35,-6) {\textbf{PostgreSQL}\\prévisions};
+\node[db] (dbai) at (7.65,-6) {\textbf{Volume}\\modèles .keras};
+\node[db] (dbal) at (10.95,-6) {\textbf{MongoDB}\\alertes};
+\node[box,opt, minimum width=2.8cm, minimum height=1cm] (llm) at (14.6,-6) {\textbf{LLM}\\ \scriptsize Ollama ou API};
+% Kafka
+\node[box, fill=black!6, minimum width=16cm, minimum height=1cm] (kafka) at (8,-7.9) {\textbf{Apache Kafka (mode KRaft)}\\ \scriptsize \texttt{observation.ingested} $\cdot$ \texttt{prediction.created} $\cdot$ \texttt{alert.raised}};
+% Infrastructure
+\node[box, minimum width=16cm, minimum height=2.1cm, anchor=north] (infra) at (8,-8.9) {};
+\node[anchor=north west, font=\footnotesize\bfseries] at (0.2,-9.0) {Infrastructure transverse -- déployée avec Docker Compose};
+\node[box, minimum width=2.9cm, minimum height=0.9cm] at (1.7,-10.3) {\textbf{Consul}\\ \scriptsize découverte};
+\node[box, minimum width=2.9cm, minimum height=0.9cm] at (4.85,-10.3) {\textbf{Config Server}\\ \scriptsize configuration Git};
+\node[box, minimum width=2.9cm, minimum height=0.9cm] at (8.0,-10.3) {\textbf{Prometheus}\\ \scriptsize métriques};
+\node[box, minimum width=2.9cm, minimum height=0.9cm] at (11.15,-10.3) {\textbf{Grafana}\\ \scriptsize tableaux de bord};
+\node[box, minimum width=2.9cm, minimum height=0.9cm] at (14.3,-10.3) {\textbf{Zipkin}\\ \scriptsize traces};
+% Flux synchrones
+\draw[arr] (fe.south) -- (fe.south |- gw.north);
+\draw[arr] (fe.east) -- (kc.west) node[midway, above, lbl] {OIDC};
+\draw[arr] (14.3,-1.25) -- (kc.south) node[midway, right, lbl] {JWKS};
+\foreach \x in {1.4,4.7,11.3,14.6} { \draw[arr] (\x,-2.25) -- (\x,-2.975); }
+\draw[arr] (pred.west) -- (obs.east);
+\draw[arr] (pred.east) -- (ai.west);
+\draw[arr] (asst.west) -- (alert.east);
+\draw[arr] (asst.south) -- (llm.north);
+% Liens vers les données
+\draw[black!65] (1.05,-4.725) -- (dbobs.north);
+\draw[black!65] (4.35,-4.725) -- (dbpred.north);
+\draw[black!65] (7.65,-4.725) -- (dbai.north);
+\draw[black!65] (10.95,-4.725) -- (dbal.north);
+% Flux asynchrones
+\draw[async] (2.45,-4.725) -- (2.45,-7.4);
+\draw[asyncb] (5.75,-4.725) -- (5.75,-7.4);
+\draw[asyncb] (12.35,-4.725) -- (12.35,-7.4);
+% Légende
+\draw[arr] (0,-11.6) -- (0.8,-11.6);
+\node[lbl, anchor=west] at (0.9,-11.6) {synchrone : REST / OpenFeign};
+\draw[async] (5.8,-11.6) -- (6.6,-11.6);
+\node[lbl, anchor=west] at (6.7,-11.6) {asynchrone : événements Kafka};
+\node[draw=blue!55!black, fill=blue!8, thick, minimum size=0.3cm, inner sep=0pt] at (11.6,-11.6) {};
+\node[lbl, anchor=west] at (11.85,-11.6) {deep learning};
+\node[draw=black!65, dashed, minimum size=0.3cm, inner sep=0pt] at (14.45,-11.6) {};
+\node[lbl, anchor=west] at (14.7,-11.6) {service optionnel};
+\end{tikzpicture}%
+}
+\caption{Architecture microservices globale d'EcoSense Smart.}\label{fig:archi}
+\end{figure}
+
+L'architecture s'organise en quatre niveaux :
+\begin{itemize}
+  \item \textbf{accès} : le frontend s'authentifie auprès de Keycloak, puis toutes ses requêtes passent par la Gateway, qui vérifie le jeton avant de les router ;
+  \item \textbf{métier} : quatre microservices imposés par le sujet, plus un service d'assistance optionnel ;
+  \item \textbf{données} : une base propre à chaque service, choisie selon la forme de ses données ;
+  \item \textbf{transverse} : Kafka pour les événements, et l'infrastructure de découverte, de configuration et de supervision.
+\end{itemize}
+
+% ======================= 6. Fiches ================================
+\section{Fiches descriptives des microservices}
+
+Chaque fiche présente le rôle, les responsabilités, les technologies, la base de données, les API et les événements d'un service. Les ports indiqués sont ceux de l'environnement Docker Compose.
+
+% ---- 6.1
+\subsection{observation-service}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Rubrique & \textbf{Description} \\ \hline
+Rôle & Point d'entrée des données : ingestion et consultation des mesures multi-capteurs \\ \hline
+Responsabilités & Import CSV et ingestion continue ; contrôle des plages valides et des valeurs manquantes, avec marquage \texttt{VALID}, \texttt{OUT\_OF\_RANGE} ou \texttt{MISSING} (codes $wv<0$ pour Jena, $-200$ pour Air Quality) ; calcul des tendances (moyenne glissante, minimum, maximum) ; référentiel des stations, capteurs et variables \\ \hline
+Technologies & Java 21, Spring Boot 4, Spring Web, Spring Data JPA, Spring Kafka, Spring Security (resource server), springdoc-openapi \\ \hline
+Base de données & PostgreSQL avec l'extension TimescaleDB (hypertable \texttt{measurement}) \\ \hline
+Port & 8081 \\ \hline
+API principales & \api{POST /api/data/import}\newline
+\api{POST /api/observations}\newline
+\api{GET /api/observations/\{id\}}\newline
+\api{GET /api/observations?sensorId\&variable\&from\&to}\newline
+\api{GET /api/observations/trends}\newline
+\api{GET /api/observations/window} (usage interne)\newline
+\api{/api/sensors}, \api{/api/variables} (CRUD) \\ \hline
+Événements & Publie \texttt{observation.ingested} \\ \hline
+Dépendances & Aucune dépendance synchrone sortante \\ \hline
+\end{tabularx}
+\caption{Fiche descriptive d'observation-service.}\label{tab:fiche-obs}
+\end{table}
+}
+
+% ---- 6.2
+\subsection{prediction-service}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Rubrique & \textbf{Description} \\ \hline
+Rôle & Orchestration des prévisions et archivage \\ \hline
+Responsabilités & Récupère la fenêtre d'entrée (valeurs brutes, manquantes comprises), appelle ai-inference et archive la prévision par variable et par horizon (+1 h, +6 h, +24 h), avec son intervalle et la probabilité de dépassement ; calcule l'erreur réelle à l'arrivée de la mesure ; planifie des prévisions périodiques \\ \hline
+Technologies & Java 21, Spring Boot 4, Spring Data JPA, OpenFeign, Resilience4j, Spring Kafka, Spring Security, springdoc-openapi \\ \hline
+Base de données & PostgreSQL \\ \hline
+Port & 8082 \\ \hline
+API principales & \api{POST /api/predictions}\newline
+\api{GET /api/predictions/\{id\}}\newline
+\api{GET /api/predictions?sensorId\&horizon\&model}\newline
+\api{GET /api/predictions/evaluation?model\&horizon}\newline
+\api{GET /api/models} \\ \hline
+Événements & Publie \texttt{prediction.created} ; consomme \texttt{observation.ingested} (erreur a posteriori) \\ \hline
+Dépendances & observation-service (fenêtre d'entrée), ai-inference (prévision) \\ \hline
+\end{tabularx}
+\caption{Fiche descriptive de prediction-service.}\label{tab:fiche-pred}
+\end{table}
+}
+
+% ---- 6.3
+\subsection{ai-inference}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Rubrique & \textbf{Description} \\ \hline
+Rôle & Service de deep learning : sert les six modèles entraînés (GRU, Transformer et Transformer multitâche, pour Jena Climate et UCI Air Quality) \\ \hline
+Responsabilités & Charge les modèles et leur fiche technique au démarrage ; expose leurs métadonnées (variables, taille de fenêtre $W$, horizons, normalisation, seuils) ; reçoit les dernières mesures brutes et leurs horodatages, les prépare avec le même code qu'à l'entraînement, puis renvoie un tenseur $(3, F)$ en unités réelles pour +1 h, +6 h et +24 h, avec un intervalle de prévision, la probabilité de dépassement et la latence mesurée \\ \hline
+Modèles servis & Jena : $F = 6$ ($p$, $T$, $rh$, $wv$, $sh$, $\rho$)\newline
+Air Quality : $F = 8$ (CO, PT08.S1, C$_6$H$_6$, NOx, NO$_2$, $T$, $RH$, $AH$)\newline
+Fenêtre $W$ de 24 ou 48 h selon le modèle, fixée par le réglage \\ \hline
+Technologies & Python, FastAPI, Uvicorn, TensorFlow / Keras, NumPy, pandas, Pydantic \\ \hline
+Stockage & Volume de fichiers : \texttt{models/\{dataset\}/\{modele\}/} contenant \texttt{model.keras}, \texttt{metadata.json} et un cas de test de parité \\ \hline
+Port & 8000 \\ \hline
+API principales & \api{POST /predict} -- entrée : jeu de données, modèle, mesures brutes et horodatages ; sortie : valeurs prédites, intervalle, probabilité, latence, version du modèle\newline
+\api{GET /models}, \api{GET /models/\{dataset\}/\{modele\}}, \api{GET /health} \\ \hline
+Événements & Aucun \\ \hline
+Dépendances & Aucune ; enregistrement dans Consul par son API HTTP \\ \hline
+Origine des modèles & Notebook \texttt{EcoSense\_GRU\_vs\_Transformer\_V3\_1.ipynb} (étude Deep Learning) \\ \hline
+\end{tabularx}
+\caption{Fiche descriptive d'ai-inference.}\label{tab:fiche-ai}
+\end{table}
+}
+
+% ---- 6.4
+\subsection{environment-alert-service}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Rubrique & \textbf{Description} \\ \hline
+Rôle & Détection et historisation des alertes \\ \hline
+Responsabilités & Gestion de quatre types de règles : dépassement de seuil (par défaut le quantile 90\,\% des mesures observées de l'entraînement, par exemple $T > 20{,}24$~°C ou CO $> 4{,}10$~mg/m$^3$ à +6 h), valeur atypique ($|\text{observé} - \text{prédit}| > 3\sigma$ des résidus de validation), alerte précoce (probabilité de dépassement à +6 h au-dessus du seuil calibré) et dérive d'un modèle (erreur récente nettement supérieure à celle de la validation) ; évaluation en croisant mesures et prévisions ; cycle de vie \texttt{OPEN} $\rightarrow$ \texttt{ACKNOWLEDGED} $\rightarrow$ \texttt{RESOLVED} ; diffusion en temps réel vers le tableau de bord (SSE) \\ \hline
+Technologies & Java 21, Spring Boot 4, Spring Data MongoDB, Spring Kafka, Spring Security, springdoc-openapi \\ \hline
+Base de données & MongoDB \\ \hline
+Port & 8083 \\ \hline
+API principales & \api{/api/alert-rules} (CRUD)\newline
+\api{GET /api/alerts?status\&sensorId}\newline
+\api{GET /api/alerts/\{id\}}\newline
+\api{PATCH /api/alerts/\{id\}/acknowledge}\newline
+\api{GET /api/alerts/stream} (SSE) \\ \hline
+Événements & Consomme \texttt{observation.ingested} et \texttt{prediction.created} ; publie \texttt{alert.raised} \\ \hline
+Dépendances & Aucune dépendance synchrone sortante \\ \hline
+\end{tabularx}
+\caption{Fiche descriptive d'environment-alert-service.}\label{tab:fiche-alert}
+\end{table}
+}
+
+% ---- 6.5
+\subsection{assistant-service (optionnel)}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|}
+\hline
+\en Rubrique & \textbf{Description} \\ \hline
+Rôle & Explication des alertes et réponses aux questions en langage naturel \\ \hline
+Responsabilités & Résume une alerte avec son contexte (mesures récentes, prévision) ; répond aux questions par appels d'outils (\emph{function calling}) vers les autres services \\ \hline
+Technologies & Java 21, Spring Boot 4, Spring AI, OpenFeign \\ \hline
+Base de données & Aucune (service sans état) \\ \hline
+Port & 8084 \\ \hline
+API principales & \api{POST /api/assistant/explain/\{alertId\}}\newline
+\api{POST /api/assistant/chat} \\ \hline
+Événements & Consomme \texttt{alert.raised} (explication précalculée, optionnelle) \\ \hline
+Dépendances & LLM (Ollama en local ou API) ; services métier en lecture \\ \hline
+\end{tabularx}
+\caption{Fiche descriptive d'assistant-service.}\label{tab:fiche-asst}
+\end{table}
+}
+
+% ---- 6.6
+\subsection{Services d'infrastructure}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.6cm}|Y|L{2.6cm}|}
+\hline
+\en Service & \textbf{Rôle} & \textbf{Port} \\ \hline
+api-gateway & Point d'entrée unique : routage, validation JWT, limitation de débit, CORS & 8080 \\ \hline
+Consul & Découverte de services et contrôles de santé & 8500 \\ \hline
+config-server & Configuration centralisée, adossée à un dépôt Git & 8888 \\ \hline
+Keycloak & Fournisseur d'identité OAuth2 / OIDC & 8180 \\ \hline
+Kafka (KRaft) & Courtier de messages & 9092 \\ \hline
+Prometheus, Grafana, Zipkin & Métriques, tableaux de bord, traces distribuées & 9090, 3000, 9411 \\ \hline
+\end{tabularx}
+\caption{Services d'infrastructure.}\label{tab:infra}
+\end{table}
+}
+
+% ======================= 7. Communications ========================
+\section{Communications interservices}
+
+Les appels synchrones sont réservés aux cas où l'appelant a besoin de la réponse pour continuer : récupérer une fenêtre de mesures ou obtenir une prévision. Tout ce qui réagit à un fait passé (nouvelle mesure, nouvelle prévision, nouvelle alerte) passe par Kafka. La figure~\ref{fig:flux} montre ces deux modes sur le scénario de démonstration.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!65, rounded corners=3pt, align=center, font=\footnotesize, inner sep=3pt, minimum height=1.1cm},
+  topic/.style={box, fill=black!6},
+  ml/.style={fill=blue!8, draw=blue!55!black, thick},
+  arr/.style={-{Stealth[length=1.8mm]}, draw=black!70},
+  async/.style={arr, dashed},
+  num/.style={circle, draw=black!70, fill=white, inner sep=1pt, font=\scriptsize\bfseries, minimum size=0.42cm}
+]
+\node[box, minimum width=2.3cm] (sim) at (1.15,0) {Simulateur\\de capteurs};
+\node[box, minimum width=2.7cm] (obs) at (4.75,0) {observation-\\service};
+\node[topic, minimum width=2.7cm] (ta) at (8.45,0) {\texttt{observation.}\\\texttt{ingested}};
+\node[box, minimum width=2.7cm] (alert) at (12.15,0) {environment-\\alert-service};
+\node[box, minimum width=1.9cm] (fe) at (15.05,0) {Tableau\\de bord};
+\node[box, minimum width=2.3cm] (plan) at (1.15,-2.4) {Planificateur};
+\node[box, minimum width=2.7cm] (pred) at (4.75,-2.4) {prediction-\\service};
+\node[topic, minimum width=2.7cm] (tb) at (8.45,-2.4) {\texttt{prediction.}\\\texttt{created}};
+\node[box, ml, minimum width=2.7cm] (ai) at (4.75,-4.8) {ai-inference\\(GRU, Transformer)};
+
+\draw[arr] (sim) -- node[num] {1} (obs);
+\draw[async] (obs) -- node[num] {2} (ta);
+\draw[async] (ta) -- node[num] {3} (alert);
+\draw[arr] (plan) -- node[num] {4} (pred);
+\draw[arr] (pred) -- node[num] {5} (obs);
+\draw[arr] (pred) -- node[num] {6} (ai);
+\draw[async] (pred) -- node[num] {7} (tb);
+\draw[async] (tb.east) -| node[num, pos=0.25] {8} (alert.south);
+\draw[arr] (alert) -- node[num] {9} (fe);
+\end{tikzpicture}%
+}
+\caption{Flux du scénario de démonstration (trait plein : synchrone ; tirets : Kafka).}\label{fig:flux}
+\end{figure}
+
+\begin{enumerate}
+  \item Le simulateur envoie une mesure à observation-service, qui la valide et la stocke.
+  \item observation-service publie l'événement \texttt{observation.ingested}.
+  \item environment-alert-service consomme la mesure et applique les règles de seuil.
+  \item Le planificateur déclenche une prévision pour un capteur, un modèle et un horizon.
+  \item prediction-service récupère la fenêtre d'entrée auprès d'observation-service.
+  \item prediction-service envoie les mesures brutes à ai-inference, qui les prépare comme à l'entraînement, et reçoit la prévision.
+  \item prediction-service archive la prévision et publie \texttt{prediction.created}.
+  \item environment-alert-service compare prévision et mesure observée pour détecter les valeurs atypiques.
+  \item L'alerte est historisée et diffusée au tableau de bord.
+\end{enumerate}
+
+\subsection{Communications synchrones}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{0.6cm}|L{2.6cm}|L{2.6cm}|L{2.3cm}|Y|L{2.8cm}|}
+\hline
+\en \# & \textbf{Émetteur} & \textbf{Récepteur} & \textbf{Technologie} & \textbf{Objet} & \textbf{Protection} \\ \hline
+S1 & Frontend & api-gateway & REST, HTTPS, JWT & Toutes les requêtes utilisateur & Limitation de débit, CORS \\ \hline
+S2 & api-gateway & Services métier & REST, résolution par Consul & Routage des requêtes \texttt{/api/**} & Timeout, circuit breaker \\ \hline
+S3 & prediction-service & observation-service & OpenFeign & Récupérer la fenêtre d'entrée d'un capteur & Retry, circuit breaker \\ \hline
+S4 & prediction-service & ai-inference & OpenFeign, REST, JSON & Envoyer les mesures brutes ; recevoir la prévision, l'intervalle, la probabilité et la latence & Timeout 2 s, retry, circuit breaker, repli \\ \hline
+S5 & prediction-service & ai-inference & OpenFeign & Lire les métadonnées d'un modèle (fenêtre, variables, seuils) & Cache local \\ \hline
+S6 & Services, Gateway & Keycloak & HTTP (JWKS) & Récupérer les clés de vérification des JWT & Cache des clés \\ \hline
+S7 & assistant-service & Services métier, LLM & OpenFeign, Spring AI & Contexte de l'alerte et génération du texte & Circuit breaker \\ \hline
+\end{tabularx}
+\caption{Matrice des communications synchrones.}\label{tab:sync}
+\end{table}
+}
+
+Nous n'avons pas retenu gRPC : les volumes échangés sont faibles, et REST/JSON reste lisible entre Java et Python, testable avec Postman et documenté par OpenAPI.
+
+\subsection{Communications asynchrones}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{3.9cm}|L{2.7cm}|L{3.2cm}|Y|}
+\hline
+\en \textbf{Topic} & \textbf{Producteur} & \textbf{Consommateurs} & \textbf{Contenu de l'événement} \\ \hline
+\texttt{observation.ingested} & observation-service & environment-alert-service, prediction-service & Capteur, variable, horodatage, valeur, statut de qualité \\ \hline
+\texttt{prediction.created} & prediction-service & environment-alert-service & Identifiant, capteur, modèle et version, horizon, valeurs prédites \\ \hline
+\texttt{alert.raised} & environment-alert-service & assistant-service (optionnel) & Identifiant, type (seuil, atypique, alerte précoce ou dérive), sévérité, source, valeur, règle \\ \hline
+\end{tabularx}
+\caption{Matrice des communications asynchrones (Kafka).}\label{tab:async}
+\end{table}
+}
+
+Tous les topics sont partitionnés par identifiant de capteur, ce qui garantit l'ordre des événements d'un même capteur. Chaque événement porte un identifiant unique pour une consommation idempotente, et chaque topic dispose d'un topic d'erreurs (\texttt{*.DLT}) alimenté après trois tentatives. environment-alert-service consomme les deux topics car la règle d'atypicité compare, pour un même capteur et un même instant, la valeur observée à la valeur prédite.
+
+% ======================= 8. Technologies ==========================
+\section{Technologies et bases de données}
+
+Le projet applique la persistance polyglotte : chaque base de données est choisie selon la forme des données de son service.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{2.9cm}|L{2.6cm}|L{2.8cm}|Y|}
+\hline
+\en Service & \textbf{Langage et framework} & \textbf{Base de données} & \textbf{Raison du choix de la base} \\ \hline
+observation-service & Java 21, Spring Boot 4 & PostgreSQL + TimescaleDB & Séries temporelles volumineuses (Jena : environ 420\,000 mesures brutes au pas de 10 min, 70\,091 après agrégation horaire) ; hypertables et agrégats par intervalle pour les tendances ; SQL standard via JPA \\ \hline
+prediction-service & Java 21, Spring Boot 4 & PostgreSQL & Données relationnelles (demande, prévisions par horizon, évaluation) ; agrégations pour MAE et RMSE \\ \hline
+environment-alert-service & Java 21, Spring Boot 4 & MongoDB & Règles aux paramètres variables et alertes avec contexte embarqué ; schéma souple \\ \hline
+ai-inference & Python, FastAPI & Fichiers versionnés & Les modèles sont des artefacts binaires chargés en mémoire ; une base n'apporterait rien \\ \hline
+assistant-service & Java 21, Spring AI & Aucune & Service sans état \\ \hline
+api-gateway & Spring Cloud Gateway & Aucune & -- \\ \hline
+config-server & Spring Cloud Config & Dépôt Git & Configuration versionnée et auditable \\ \hline
+Frontend & React, TypeScript & Aucune & -- \\ \hline
+\end{tabularx}
+\caption{Technologies et bases de données par microservice.}\label{tab:techno}
+\end{table}
+}
+
+\textbf{Outillage transverse.} Docker et Docker Compose pour le déploiement, Maven pour la construction des services Java, JUnit 5, Testcontainers et RestAssured pour les tests REST, pytest pour ai-inference, une collection Postman, GitHub Actions pour l'intégration continue et Jupyter pour le notebook comparatif.
+
+% ======================= 9. Infrastructure ========================
+\section{Infrastructure, sécurité, résilience et observabilité}
+
+\subsection{Services d'infrastructure}
+
+\textbf{API Gateway (Spring Cloud Gateway).} C'est le point d'entrée unique du système. ai-inference n'y est pas exposé : il n'est joignable que par prediction-service. Les routes sont les suivantes :
+\begin{itemize}
+  \item \texttt{/api/observations/**}, \texttt{/api/data/**}, \texttt{/api/sensors/**} $\rightarrow$ observation-service ;
+  \item \texttt{/api/predictions/**}, \texttt{/api/models/**} $\rightarrow$ prediction-service ;
+  \item \texttt{/api/alerts/**}, \texttt{/api/alert-rules/**} $\rightarrow$ environment-alert-service ;
+  \item \texttt{/api/assistant/**} $\rightarrow$ assistant-service (optionnel).
+\end{itemize}
+
+\textbf{Découverte de services (Consul).} Chaque service s'enregistre au démarrage avec un contrôle de santé (\texttt{/actuator/health}, ou \texttt{/health} pour FastAPI). La Gateway et OpenFeign résolvent ensuite les noms logiques des services.
+
+\textbf{Configuration (Spring Cloud Config).} Un fichier par service et par profil (\texttt{dev}, \texttt{docker}) est versionné dans un dépôt Git. Les secrets sont injectés par variables d'environnement.
+
+\subsection{Sécurité}
+
+La sécurité repose sur OAuth2 et OpenID Connect avec Keycloak :
+\begin{itemize}
+  \item le frontend s'authentifie par le flux \emph{Authorization Code} avec PKCE et reçoit un JWT signé (RS256) ;
+  \item la Gateway rejette tout jeton invalide, et chaque service vérifie aussi le jeton en tant que \emph{resource server} (défense en profondeur) ;
+  \item les rôles \texttt{ADMIN}, \texttt{ANALYST} et \texttt{VIEWER} sont appliqués au niveau des méthodes ;
+  \item le simulateur de capteurs utilise le flux \emph{client credentials}, et ai-inference n'est joignable que sur le réseau Docker interne.
+\end{itemize}
+
+\subsection{Résilience}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3.2cm}|L{4.6cm}|Y|}
+\hline
+\en Mécanisme & \textbf{Emplacement} & \textbf{Effet} \\ \hline
+Circuit breaker & prediction-service vers ai-inference et observation-service & Coupe les appels vers un service défaillant ; repli : « prévision indisponible » au lieu d'une erreur 500 \\ \hline
+Retry avec backoff & Appels OpenFeign, consommateurs Kafka & Absorbe les erreurs transitoires \\ \hline
+Timeout & Gateway et OpenFeign & Évite les threads bloqués \\ \hline
+Dead Letter Topic & Consommateurs Kafka & Isole les messages en échec après trois tentatives \\ \hline
+Contrôles de santé & Consul, Docker Compose & Retire les instances défaillantes ; ordonne le démarrage \\ \hline
+Découplage asynchrone & Kafka & Les alertes continuent même si prediction-service est arrêté \\ \hline
+\end{tabularx}
+\caption{Mécanismes de résilience.}\label{tab:resilience}
+\end{table}
+}
+
+\subsection{Monitoring et traçabilité}
+
+\begin{itemize}
+  \item \textbf{Métriques} : Spring Boot Actuator et Micrometer exposent les métriques au format Prometheus ; ai-inference est instrumenté de la même façon. Les tableaux Grafana suivent le débit d'ingestion, la latence d'inférence par modèle, les alertes par type et l'état des circuit breakers.
+  \item \textbf{Traces distribuées} : Micrometer Tracing et Zipkin suivent une requête de prévision de la Gateway jusqu'à ai-inference.
+  \item \textbf{Journaux} : format JSON avec identifiants de trace et de span pour corréler journaux et traces.
+  \item \textbf{Traçabilité métier} : chaque prévision conserve le modèle, sa version, la fenêtre et la latence ; chaque alerte conserve la règle et la valeur qui l'ont déclenchée.
+\end{itemize}
+
+% ======================= 10. Justification ========================
+\section{Justification des choix architecturaux}
+
+Chaque choix répond à une exigence de la section~2. Nous indiquons l'alternative écartée pour montrer que la décision a été comparée.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{|B{2.9cm}|L{2.6cm}|Y|L{1.7cm}|}
+\hline
+\en Décision & \textbf{Alternative écartée} & \textbf{Justification} & \textbf{Exigences} \\ \hline
+\endhead
+Microservices découpés par domaine & Monolithe modulaire & Les domaines ont des cycles de vie différents (modèles IA, règles d'alerte) et l'inférence utilise un autre langage ; chaque service se déploie et se teste seul & ENF3, ENF10 \\ \hline
+ai-inference en Python / FastAPI & Inférence en Java (DJL, ONNX Runtime) & Imposé par le sujet ; les modèles \texttt{.keras} et le code de prétraitement Python du notebook sont réutilisés tels quels, sans conversion ; FastAPI génère la documentation OpenAPI et valide les entrées & ENF1, ENF7 \\ \hline
+Consul pour la découverte & Eureka & Consul est indépendant du langage : ai-inference s'enregistre par une simple API HTTP, alors qu'Eureka repose sur des clients Java ou des bibliothèques tierces ; contrôles de santé actifs et interface web intégrés & ENF2, ENF3 \\ \hline
+Spring Cloud Config et Git & Consul KV, variables d'environnement seules & Configuration versionnée et rejouable ; profils par environnement & ENF9, ENF10 \\ \hline
+Kafka pour l'asynchrone & RabbitMQ & Les mesures forment un flux continu : Kafka les conserve, permet de les rejouer, garantit l'ordre par capteur et accepte plusieurs consommateurs indépendants d'un même topic & ENF2, ENF3, ENF6 \\ \hline
+OpenFeign pour le synchrone & WebClient, gRPC & Client déclaratif lisible, intégré à Consul et à Resilience4j ; gRPC compliquerait l'échange Java/Python sans gain à ce volume & ENF2, ENF10 \\ \hline
+Keycloak (OAuth2, OIDC, JWT) & JWT développé avec Spring Security seul & Standard reconnu ; gestion des rôles et des jetons sans code d'authentification à maintenir ; jetons sans état adaptés aux microservices & ENF4 \\ \hline
+TimescaleDB pour les mesures & InfluxDB, PostgreSQL seul & Séries temporelles natives tout en restant compatible SQL et JPA & ENF1, ENF6 \\ \hline
+MongoDB pour les alertes & PostgreSQL & Règles aux paramètres variables et alertes avec contexte embarqué & ENF10 \\ \hline
+Resilience4j & Spring Retry seul & Circuit breaker, retry et timeout dans une seule bibliothèque, avec métriques Prometheus & ENF2, ENF5 \\ \hline
+Prometheus, Grafana, Zipkin & Pile ELK complète & Pile légère, intégrée nativement par Micrometer & ENF5 \\ \hline
+Docker Compose & Kubernetes & Démarrage complet en une commande pour la démonstration ; Kubernetes reste une évolution possible & ENF9 \\ \hline
+\caption{Décisions architecturales et justifications.}\label{tab:justif}
+\end{xltabular}
+}
+
+\subsection{Une décision appuyée par nos résultats expérimentaux}
+
+Notre étude Deep Learning montre qu'aucun modèle ne domine sur tous les critères. Sur le CO, le GRU est le plus précis à +1 h (MAE de 0,476~mg/m$^3$), tandis que le Transformer multitâche obtient la plus faible erreur à +6 h (0,726 contre 0,777 pour la référence journalière). Sur Jena, le Transformer est significativement le meilleur à +1 h et +6 h. Pour l'alerte, les trois réseaux anticipent 18 à 19 dépassements de CO sur 43, environ cinq heures à l'avance, contre 15 pour la meilleure référence simple.
+
+ai-inference sert donc les trois modèles, et le modèle est un paramètre de chaque prévision. prediction-service archive le modèle utilisé et l'erreur réelle a posteriori, ce qui prolonge la comparaison du notebook sur les données rejouées. La latence mesurée hors ligne pour un exemple seul (1,2 à 1,7~ms) laisse une large marge sous la cible de 300~ms par requête.
+
+\subsection{Risques identifiés}
+
+\begin{itemize}
+  \item \textbf{Latence d'inférence sur CPU} : modèles compacts chargés au démarrage, latence mesurée et exposée.
+  \item \textbf{Complexité opérationnelle} : une quinzaine de conteneurs, gérés par un seul fichier Docker Compose avec contrôles de santé et ordre de démarrage explicites.
+  \item \textbf{Cohérence entre services} : cohérence à terme via Kafka et traitement idempotent des événements.
+\end{itemize}
+
+% ======================= 11. Conclusion ===========================
+\section{Conclusion}
+
+Ce premier sprint a défini une architecture microservices complète pour EcoSense Smart. Les quatre services imposés par le sujet sont découplés par Kafka, sécurisés par Keycloak et supervisés de bout en bout. Le service d'inférence sert directement les modèles GRU et Transformer issus de notre étude, et le choix de conserver les trois modèles s'appuie sur nos propres mesures.
+
+Le sprint suivant détaillera cette architecture : processus métiers en BPMN, diagrammes de cas d'utilisation, de classes et de séquence, contrats d'API REST et catalogue des événements de chaque microservice.
+
+% ======================= Annexe ===================================
+\newpage
+\section*{Annexe A : Traçabilité des tâches du Sprint 1}
+\addcontentsline{toc}{section}{Annexe A : Traçabilité des tâches du Sprint 1}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{1.4cm}|Y|L{3cm}|}
+\hline
+\en Tâche & \textbf{Intitulé} & \textbf{Section} \\ \hline
+T1.1 & Identifier les besoins fonctionnels et non fonctionnels & 2 \\ \hline
+T1.2 & Identifier les acteurs du système & 3 \\ \hline
+T1.3 & Identifier les domaines métiers et les responsabilités & 4 \\ \hline
+T1.4 & Décomposer le système en microservices indépendants & 4, 5 \\ \hline
+T1.5 & Définir les responsabilités de chaque microservice & 4, 6 \\ \hline
+T1.6 & Identifier les technologies de chaque microservice & 6, 8 \\ \hline
+T1.7 & Choisir la base de données de chaque microservice & 8 \\ \hline
+T1.8 & Définir les communications synchrones & 7.1 \\ \hline
+T1.9 & Définir les communications asynchrones & 7.2 \\ \hline
+T1.10 & Définir l'API Gateway, la découverte et la configuration & 9.1 \\ \hline
+T1.11 & Définir la stratégie de sécurité & 9.2 \\ \hline
+T1.12 & Définir la résilience, le monitoring et la traçabilité & 9.3, 9.4 \\ \hline
+T1.13 & Réaliser le diagramme d'architecture détaillé & 5 (figure~\ref{fig:archi}) \\ \hline
+T1.14 & Justifier les choix architecturaux et technologiques & 10 \\ \hline
+\end{tabularx}
+\caption{Correspondance entre les tâches du Sprint 1 et les sections du rapport.}\label{tab:taches}
+\end{table}
+}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|Y|L{5cm}|}
+\hline
+\en \textbf{Livrable du Sprint 1} & \textbf{Emplacement} \\ \hline
+Diagramme d'architecture microservices globale & Figure~\ref{fig:archi} \\ \hline
+Fiche descriptive de chaque microservice & Section 6 \\ \hline
+Matrice des communications interservices & Tableaux~\ref{tab:sync} et~\ref{tab:async} \\ \hline
+Tableau des technologies et des bases de données & Tableau~\ref{tab:techno} \\ \hline
+Rapport de justification des choix architecturaux & Section 10 \\ \hline
+\end{tabularx}
+\caption{Livrables du Sprint 1.}\label{tab:livrables}
+\end{table}
+}
+
+\end{document}

@@ -1,0 +1,910 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% Paquets
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,sc},labelsep=endash]{caption}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+% ------------------------------------------------------------------
+% Mise en page
+% ------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small EcoSense Smart (SAI-4)}
+\fancyhead[R]{\small Anticipation du CO -- GRU vs Transformer temporel compact}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\definecolor{entete}{gray}{0.88}
+\definecolor{retenu}{gray}{0.94}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{B}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\newcommand{\en}{\rowcolor{entete}}
+\makeatletter
+\newcommand{\gen}[1]{\@@input gen/#1 }
+\makeatother
+
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt}
+
+% ------------------------------------------------------------------
+\begin{document}
+% ------------------------------------------------------------------
+
+% ======================= Page de garde ============================
+\begin{titlepage}
+\begin{minipage}[c]{0.5\textwidth}
+\textbf{UNIVERSITÉ EMSI}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\raggedleft\includegraphics[width=0.85\textwidth]{figures/logo_emsi.png}
+\end{minipage}
+
+\vspace{3.2cm}
+\begin{center}
+{\large\textbf{RAPPORT DE PROJET}}
+
+\vspace{1.4cm}
+\rule{\textwidth}{0.6pt}
+
+\vspace{0.4cm}
+{\LARGE EcoSense Smart (SAI-4)}
+
+\vspace{0.3cm}
+{\Large Anticipation des dépassements de monoxyde de carbone}
+
+\vspace{0.3cm}
+{\large\textbf{Comparaison GRU vs Transformer temporel compact}}
+
+\vspace{0.2cm}
+{\small Pollution : UCI Air Quality \quad·\quad Benchmark météorologique : Jena Climate}
+\vspace{0.2cm}
+
+\rule{\textwidth}{0.6pt}
+\end{center}
+
+\vspace{3.2cm}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Présenté par :}\\[0.3cm]
+Mohammed Amine NABIL\\
+Zakaria LAALYEJ\\
+Mouad HANDAJI
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Encadré par :}\\[0.3cm]
+Pr. Mohammed Lachgar\\
+Pr. Oumayma Oudghiri
+\end{minipage}
+
+\vfill
+\begin{center}
+\textbf{Année universitaire 2026--2027}
+\end{center}
+\end{titlepage}
+
+% ======================= Pages préliminaires ======================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\section*{Résumé}
+\thispagestyle{plain}
+\vspace{1em}
+
+\setlength{\parindent}{1.5em}
+Ce rapport présente la version révisée de notre étude Deep Learning du projet EcoSense Smart (SAI-4). Suite à la fiche de remarques reçue sur la première version, l'étude est recentrée sur une question précise : \emph{peut-on anticiper de six heures les dépassements de monoxyde de carbone (CO) mesurés sur le jeu UCI Air Quality, et à quel niveau de fausses alertes ?} Deux réseaux sont comparés de manière équitable, un GRU et un Transformer temporel compact, ainsi qu'une variante multitâche du Transformer. Le jeu Jena Climate sert de benchmark météorologique, et la détection de valeurs atypiques est évaluée a posteriori sur des perturbations simulées.
+
+Le protocole a été entièrement repris : les valeurs manquantes ne sont plus imputées dans les cibles, qui sont masquées dans la perte et dans les métriques ; aucune propagation vers l'arrière n'est utilisée ; le seuil de dépassement (4,10 mg/m$^3$) est recalculé sur les seules mesures observées de l'entraînement ; les deux familles disposent du même budget de réglage ; chaque expérience est répétée avec trois graines ; les seuils de décision sont calibrés sur la validation sous un plafond commun de 5 \% de fausses alertes, y compris pour la persistance et la référence journalière. L'analyse de la première version révisée a montré que les réseaux s'appuyaient sur le calendrier plus que sur le CO récent. Nous avons donc introduit une prévision \emph{ancrée} : le réseau part d'un mélange appris de la persistance et de la référence journalière, puis n'apprend que la correction.
+
+Avec cette architecture, le Transformer multitâche obtient la plus faible erreur à +6 h (MAE de 0,726 contre 0,777 mg/m$^3$ pour la référence journalière) et égale la référence à +24 h. Pour l'alerte, la prévision des réseaux classe mieux les situations à risque que la référence journalière (précision moyenne de 0,47 à 0,49 contre 0,41) et anticipe 18 à 19 épisodes de dépassement sur 43, environ cinq heures à l'avance, contre 15 pour la référence, avec moins de fausses alertes. En revanche, la tête binaire du modèle multitâche n'apporte rien une fois la prévision ancrée ; la probabilité de dépassement est donc estimée à partir de la prévision, calibrée sur la validation. Sur Jena, les réseaux dépassent nettement les références et le Transformer est significativement le meilleur à +1 h et +6 h. Les modèles retenus sont exportés avec leur fiche technique et un test de parité qui garantit que le service d'inférence reproduit exactement les prévisions du notebook.
+\setlength{\parindent}{0pt}
+
+\vfill
+\textbf{Mots clés :} Séries temporelles multivariées, GRU, Transformer temporel compact, anticipation des dépassements, monoxyde de carbone, données manquantes, calibration de seuil, prévision ancrée, intervalles conformes.
+
+\newpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\setlength{\parskip}{0pt}\listoffigures
+\vspace{1cm}
+\listoftables}
+\newpage
+
+\section*{Liste des abréviations}
+\thispagestyle{plain}
+\vspace{1em}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|B{3cm}|Y|}
+\hline
+\en Abréviation & \textbf{Définition / Signification} \\ \hline
+AH & Absolute Humidity (humidité absolue, g/m$^3$) \\ \hline
+AP & Average Precision (aire sous la courbe précision--rappel) \\ \hline
+AUC & Area Under the Curve (aire sous la courbe ROC) \\ \hline
+BSS & Brier Skill Score (gain du score de Brier par rapport à la fréquence de base) \\ \hline
+CO & Monoxyde de carbone (mg/m$^3$) \\ \hline
+DM & Test de Diebold--Mariano (comparaison de deux séries d'erreurs de prévision) \\ \hline
+FN / FP / VP & Faux négatif / faux positif / vrai positif \\ \hline
+FPR & False Positive Rate (taux de fausses alertes parmi les situations normales) \\ \hline
+GRU & Gated Recurrent Unit (unité récurrente à portes) \\ \hline
+MAE & Mean Absolute Error (erreur absolue moyenne) \\ \hline
+MSE & Mean Squared Error (erreur quadratique moyenne) \\ \hline
+NO$_2$ / NO$_x$ & Dioxyde d'azote (µg/m$^3$) / oxydes d'azote (ppb) \\ \hline
+P90 & Quantile 90 \% des mesures observées de l'entraînement \\ \hline
+PR & Courbe précision--rappel \\ \hline
+RH / rh & Relative Humidity (humidité relative, \%) \\ \hline
+RMSE & Root Mean Squared Error (racine de l'erreur quadratique moyenne) \\ \hline
+ROC & Receiver Operating Characteristic \\ \hline
+T & Température (°C) \\ \hline
+UCI & University of California, Irvine (dépôt de données) \\ \hline
+$W$ & Longueur de la fenêtre d'entrée (en heures) \\ \hline
+\end{tabularx}
+\end{table}
+}
+\newpage
+
+% ======================= Corps du rapport =========================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Introduction et objectifs}
+
+Le sujet EcoSense Smart consiste à prévoir l'évolution de mesures environnementales et à signaler les situations anormales. La première version de notre étude comparait un GRU et un Transformer temporel compact sur deux jeux de données, sans hiérarchiser les objectifs. La fiche de remarques a relevé plusieurs points à corriger : imputation des cibles manquantes, seuil d'alerte non calibré, réglage inégal des deux modèles, absence de références simples et d'analyse statistique, conclusions tirées d'une seule exécution.
+
+Cette version révisée part d'une question opérationnelle unique :
+
+\begin{center}
+\emph{Peut-on anticiper de six heures un dépassement du seuil de CO, avec un taux de fausses alertes fixé à l'avance ?}
+\end{center}
+
+Le travail est organisé en trois volets distincts :
+\begin{itemize}
+  \item \textbf{Pollution (volet principal)} : prévision du CO sur UCI Air Quality aux horizons +1 h, +6 h et +24 h, et décision d'alerte à +6 h ;
+  \item \textbf{Météorologie (benchmark)} : même protocole sur Jena Climate, qui ne contient aucun polluant, pour vérifier que les conclusions sur les architectures ne dépendent pas d'un seul jeu ;
+  \item \textbf{Détection a posteriori} : repérage de valeurs atypiques \emph{simulées}, par comparaison entre la mesure et la prévision à +1 h.
+\end{itemize}
+
+Les objectifs sont :
+\begin{itemize}
+  \item construire un protocole sans fuite d'information qui respecte les données manquantes ;
+  \item comparer GRU et Transformer avec le même budget de réglage, les mêmes entrées et les mêmes origines, face à deux références simples ;
+  \item calibrer la décision d'alerte sur la validation, sous un plafond de fausses alertes identique pour tous les détecteurs ;
+  \item mesurer l'apport de chaque choix de conception par une étude d'ablation, et l'apport d'une tête binaire de probabilité ;
+  \item fournir des modèles directement exploitables par le service d'inférence de la plateforme.
+\end{itemize}
+
+L'annexe A met en correspondance chaque remarque de la fiche avec la section qui y répond.
+
+\section{Jeux de données}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|B{3.2cm}|Y|Y|}
+\hline
+\en Caractéristique & \textbf{UCI Air Quality (volet principal)} & \textbf{Jena Climate (benchmark)} \\ \hline
+Source & UCI ML Repository, capteurs au niveau d'une route (Italie) & Station météorologique de Jena (MPI-BGC), Keras \\ \hline
+Période & 10 mars 2004 -- 4 avril 2005 & 2009--2016 \\ \hline
+Pas de temps & 1 h & 10 min, ramené à 1 h \\ \hline
+Lignes horaires & 9 357 & 70 127 \\ \hline
+Variables ($F$) & 8 : CO(GT), PT08.S1(CO), C6H6(GT), NOx(GT), NO2(GT), T, RH, AH & 6 : p (mbar), T (°C), rh (\%), wv (m/s), sh (g/kg), $\rho$ (g/m$^3$) \\ \hline
+Cible & CO(GT), mg/m$^3$ & T, °C \\ \hline
+Valeurs manquantes & CO 18,0 \%, NOx 17,5 \%, NO2 17,6 \%, autres 3,9 \% & 0,13 \% pour chaque variable \\ \hline
+Seuil de dépassement & 4,10 mg/m$^3$ (P90 observé, entraînement) & 20,24 °C (P90 observé, entraînement) \\ \hline
+\end{tabularx}
+\caption{Présentation des deux jeux de données.}
+\label{tab:data}
+\end{table}
+
+\textbf{Codage des manquants.} Dans Air Quality, la valeur $-200$ code une mesure absente ; elle est remplacée par une valeur manquante. Dans Jena, les vitesses de vent négatives (codes d'erreur) sont également mises à manquant. Les deux séries sont replacées sur une grille horaire exacte : une heure absente devient une ligne entièrement manquante, et aucune valeur n'est inventée à ce stade.
+
+\textbf{Passage à l'heure pour Jena.} La valeur horaire retenue est la mesure enregistrée exactement à l'heure pleine (HH:00), et non une moyenne de six mesures. C'est la même règle que celle du service d'ingestion de la plateforme, ce qui évite un écart entre entraînement et production.
+
+\section{Protocole expérimental}
+
+\subsection{Découpage chronologique, normalisation et masques}
+
+Chaque série est découpée dans l'ordre chronologique : 70 \% pour l'entraînement, 15 \% pour la validation et 15 \% pour le test. La moyenne et l'écart-type de normalisation, ainsi que le seuil P90, sont calculés \emph{uniquement sur les mesures réellement observées} de l'entraînement.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|L{4.3cm}|Y|Y|Y|}
+\hline
+\en & \textbf{Entraînement} & \textbf{Validation} & \textbf{Test} \\ \hline
+Air Quality -- période & 10/03/2004 → 08/12/2004 & 08/12/2004 → 05/02/2005 & 05/02/2005 → 04/04/2005 \\ \hline
+Origines de prévision & 6 478 & 1 333 & 1 333 \\ \hline
+Cibles CO observées (+1 h / +6 h / +24 h) & 4 998 / 4 998 / 4 999 & 1 164 / 1 164 / 1 164 & 1 305 / 1 305 / 1 304 \\ \hline
+Origines communes aux 3 horizons & 4 320 & 1 056 & 1 254 \\ \hline
+Dépassements à +6 h (test) & -- & -- & 102 sur 1 305 (7,8 \%) \\ \hline
+Jena -- période & 01/2009 → 08/08/2014 & 08/08/2014 → 20/10/2015 & 20/10/2015 → 31/12/2016 \\ \hline
+Cibles T observées à +6 h (test) & -- & -- & 10 375, dont 1 068 dépassements \\ \hline
+\end{tabularx}
+\caption{Découpage chronologique et effectifs par horizon.}
+\label{tab:split}
+\end{table}
+
+Le traitement des valeurs manquantes distingue les entrées et les cibles :
+\begin{itemize}
+  \item \textbf{Entrées.} Une valeur manquante est remplacée par la dernière valeur observée, sur au plus 6 heures (propagation vers l'avant uniquement, jamais vers l'arrière) ; au-delà, elle est mise à 0 dans l'espace normalisé, c'est-à-dire à la moyenne d'entraînement. Pour chaque variable, un \emph{indicateur d'observation} (1 si la valeur a réellement été mesurée, 0 sinon) est ajouté en entrée : le modèle sait quelles valeurs sont réelles.
+  \item \textbf{Cibles.} Les cibles manquantes sont conservées comme manquantes. Elles sont exclues de la perte (perte masquée, variable par variable), des métriques et des étiquettes d'alerte. Aucune valeur imputée n'est jamais évaluée.
+\end{itemize}
+
+\textbf{Contrôles d'alignement.} Pour une origine $t$, la fenêtre d'entrée couvre $[t-W+1,\, t]$ et les cibles sont $t+1$, $t+6$ et $t+24$. Les fenêtres sont construites séparément dans chaque partition, si bien qu'aucune cible ne traverse une frontière. Pour que les modèles à fenêtres différentes ($W=24$ et $W=48$) soient évalués sur les mêmes instants, toutes les origines commencent au même indice.
+
+\subsection{Références simples}
+
+Deux références sont évaluées sur les mêmes origines et les mêmes cibles observées que les réseaux :
+\begin{itemize}
+  \item \textbf{Persistance} : la prévision vaut la dernière mesure disponible au moment $t$ ;
+  \item \textbf{Référence journalière} : la prévision pour l'heure $t+h$ vaut la dernière mesure disponible à la même heure la veille, c'est-à-dire à $t+h-24$. À +24 h, elle coïncide donc avec la persistance.
+\end{itemize}
+
+\subsection{Modèles comparés}
+
+\textbf{Entrées communes.} Chaque pas de temps de la fenêtre contient les $F$ valeurs normalisées, les $F$ indicateurs d'observation et quatre variables calendaires (heure et jour de la semaine, codés en sinus et cosinus), soit $2F+4$ entrées : 20 pour Air Quality, 16 pour Jena.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|B{2.6cm}|Y|}
+\hline
+\en Modèle & \textbf{Architecture} \\ \hline
+GRU (référence) & Entrée $(W, 2F+4)$ → une ou deux couches GRU → Dropout → couche dense ($3F$ sorties) → ancrage → $(3, F)$. \\ \hline
+Transformer compact & Entrée $(W, 2F+4)$ → projection dense en dimension $d_{model}$ → embedding de position appris → 1 ou 2 blocs (attention multi-têtes, connexion résiduelle, normalisation de couche, réseau feed-forward) → moyenne temporelle globale → couche dense ($3F$ sorties) → ancrage → $(3, F)$. \\ \hline
+Transformer multitâche & Même tronc que le Transformer, avec une seconde tête sigmoïde qui estime la probabilité que le CO dépasse le seuil à +6 h. Perte totale = perte de prévision + 0,5 × entropie croisée binaire masquée. \\ \hline
+\end{tabularx}
+\caption{Architectures comparées.}
+\label{tab:archi}
+\end{table}
+
+\textbf{Prévision ancrée.} La couche de sortie ne prédit pas directement les valeurs futures. Pour chaque horizon $h$ et chaque variable $f$, la prévision s'écrit :
+\[
+\hat{y}_{t+h,f} \;=\; g_{h,f}\, y^{\text{jour}}_{t+h,f} \;+\; (1-g_{h,f})\, y^{\text{pers}}_{t,f} \;+\; c_{h,f},
+\qquad g_{h,f} = \sigma(w_{h,f}),
+\]
+où $y^{\text{pers}}_{t,f}$ est la dernière valeur de la fenêtre, $y^{\text{jour}}_{t+h,f}$ la valeur lue à l'instant $t+h-24$ (toujours dans la fenêtre, puisque $W \ge 24$), $w_{h,f}$ un poids appris initialisé à 0, et $c_{h,f}$ la correction produite par le réseau. La couche dense qui produit $c$ est initialisée à zéro : au début de l'entraînement, chaque modèle prédit exactement le mélange à parts égales des deux références, puis apprend à le corriger. Ce choix est motivé par un constat de la première version révisée, détaillé en section~\ref{sec:discussion}.
+
+\textbf{Perte pondérée.} La perte est une MSE masquée calculée dans l'espace normalisé. Avec un poids uniforme, la cible ne pèse que $1/F$ de la perte, soit 12,5 \% sur Air Quality. Nous lui donnons la moitié de la perte : son poids vaut $0{,}5\,(F-1)/(1-0{,}5) = 7$ sur Air Quality, contre 1 pour les autres variables, qui restent prédites.
+
+\subsection{Réglage équitable et entraînement}
+\label{sec:tuning}
+
+Le réglage suit les mêmes règles pour les deux familles :
+\begin{itemize}
+  \item \textbf{même budget} : 12 configurations par famille et par jeu, explorant la longueur de fenêtre ($W \in \{24, 48\}$), la taille, la profondeur, le dropout et le taux d'apprentissage (détail en annexe B) ;
+  \item \textbf{même critère} : MAE de la cible sur la validation, en unités réelles ;
+  \item \textbf{même procédure} : Adam, lots de 256, arrêt anticipé avec restauration des meilleurs poids, 40 époques au plus par essai sur Air Quality et 60 sur Jena, qui converge plus lentement ;
+  \item \textbf{contrôle de convergence} : on relève pour chaque essai s'il s'est arrêté avant la limite d'époques.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|l|l|c|c|c|Y|c|}
+\hline
+\en Jeu & Famille & Essais & Ép. max. & Conv. & Configuration retenue & MAE val. \\ \hline
+\gen{tuning_summary.tex}
+\hline
+\end{tabularx}
+\caption{Synthèse du réglage (détail des 48 essais en annexe B).}
+\label{tab:tuning}
+\end{table}
+
+Les configurations retenues sont ensuite entraînées jusqu'à 80 époques (patience de 10) avec trois graines (42, 123 et 456). Le modèle multitâche reprend la configuration du Transformer. Nous rapportons la moyenne et l'écart-type sur les trois graines, ainsi que l'\emph{ensemble} des trois graines, dont la prévision est la moyenne des trois prévisions. Le test n'est jamais utilisé pour choisir quoi que ce soit.
+
+\subsection{Décision d'alerte}
+\label{sec:alerte}
+
+\textbf{Événement.} Un dépassement est défini une fois pour toutes sur la mesure observée : le CO à $t+6$ dépasse 4,10 mg/m$^3$ (Jena : T dépasse 20,24 °C). Les origines dont la cible à +6 h est manquante sont exclues.
+
+\textbf{Seuil de décision.} Chaque détecteur produit un score : la prévision du CO à +6 h, ou la probabilité de la tête binaire. Une alerte est émise lorsque le score dépasse un seuil $\tau$. Ce seuil n'est pas forcément égal à 4,10 : il est choisi \emph{sur la validation} pour maximiser le rappel tout en gardant au plus 5 \% de fausses alertes parmi les situations normales. Il est ensuite figé avant le test, pour tous les détecteurs, y compris la persistance et la référence journalière. La règle brute (score > 4,10) est aussi rapportée pour mesurer l'effet de la calibration.
+
+\textbf{Probabilité de dépassement.} Pour la plateforme, une probabilité est plus parlante qu'un score. Nous comparons deux estimations : la tête binaire du modèle multitâche (calibrée par la méthode de Platt sur la validation) et une probabilité déduite de la prévision, $p = \sigma(a\,\hat{y}_{t+6} + b)$, dont les coefficients $a$ et $b$ sont ajustés par régression logistique sur la validation.
+
+\subsection{Valeurs atypiques simulées}
+
+Faute d'anomalies étiquetées, des perturbations sont \emph{simulées} sur la seule observation évaluée à +1 h ; l'historique donné en entrée aux modèles n'est jamais modifié. Environ 2 \% des observations du test sont décalées, vers le haut ou vers le bas, de 3, 5 ou 8 fois $\sigma_{res}$, l'écart-type des résidus de persistance à +1 h sur la validation, pendant 1 ou 3 heures consécutives. Une observation est déclarée atypique lorsque $|y - \hat{y}_{+1h}| > 3\sigma$, où $\sigma$ est l'écart-type des résidus du détecteur sur la validation. La persistance sert de détecteur de contrôle.
+
+\subsection{Métriques et tests}
+
+\begin{itemize}
+  \item \textbf{Prévision} : MAE et RMSE en unités réelles sur les cibles observées, biais moyen, erreurs restreintes aux dépassements (pics), et comparaison sur les origines communes aux trois horizons.
+  \item \textbf{Significativité} : test de Diebold--Mariano sur les erreurs absolues, avec correction de l'autocorrélation pour l'horizon $h$. Un écart n'est déclaré significatif que si $p < 0{,}05$.
+  \item \textbf{Alerte} : précision, rappel, F1, AP, AUC, taux de fausses alertes sur le test et fausses alertes par heure. L'exactitude est rapportée à titre indicatif seulement, car la règle « jamais d'alerte » atteint déjà 92 \% d'exactitude.
+  \item \textbf{Épisodes} : un épisode est une suite continue d'heures en dépassement. Il est \emph{anticipé} si une alerte est émise dans les 6 heures qui le précèdent ; l'avance moyenne est mesurée en heures. Les séries de fausses alertes sont comptées par jour.
+  \item \textbf{Probabilité} : score de Brier, BSS et diagramme de fiabilité.
+  \item \textbf{Incertitude} : intervalles conformes à 90 \% construits sur les résidus de validation, dont on mesure la couverture réelle sur le test.
+  \item \textbf{Coût} : paramètres, époques, temps d'entraînement, latence pour un exemple seul (cas de la production) et par exemple dans un lot de 512.
+\end{itemize}
+
+% ================================================================
+\section{Résultats -- Anticipation du CO (UCI Air Quality)}
+
+\subsection{Courbes d'apprentissage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/air_quality_learning_curves_v31.png}
+\caption[Courbes d'apprentissage -- Air Quality.]{Courbes d'apprentissage (perte masquée et MAE normalisées, graine 42) -- Air Quality.}
+\label{fig:aq_lc}
+\end{figure}
+
+Tous les entraînements finaux d'Air Quality s'arrêtent avant la limite d'époques : la meilleure époque est atteinte entre la 3\textsuperscript{e} et la 15\textsuperscript{e}. L'écart entre entraînement et validation reste marqué. Il s'explique en partie par le changement de saison : la validation couvre l'hiver, période de CO élevé, alors que l'entraînement couvre surtout le printemps, l'été et l'automne.
+
+\subsection{Erreur de prévision du CO}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+\hline
+\en & \multicolumn{3}{c|}{\textbf{+1 h}} & \multicolumn{3}{c|}{\textbf{+6 h}} & \multicolumn{3}{c|}{\textbf{+24 h}} \\ \hline
+\en \textbf{Modèle} & MAE & RMSE & Biais & MAE & RMSE & Biais & MAE & RMSE & Biais \\ \hline
+\gen{aq_forecast.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Erreur sur le CO (test).]{Erreur sur le CO en mg/m$^3$ (test, 1 305 cibles observées par horizon). Lignes « 3 graines » : moyenne (et écart-type de la MAE) sur les 3 graines ; lignes « ensemble » : moyenne des prévisions des 3 graines. En gras : meilleure valeur parmi les références et les ensembles.}
+\label{tab:aq_forecast}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/air_quality_error_by_horizon_v31.png}
+\caption[Erreur du CO selon l'horizon.]{MAE et RMSE du CO selon l'horizon (moyenne et écart-type sur 3 graines) -- Air Quality.}
+\label{fig:aq_horizon}
+\end{figure}
+
+Les résultats se lisent horizon par horizon :
+\begin{itemize}
+  \item \textbf{+1 h} : tous les réseaux battent la référence journalière, et le GRU bat la persistance (0,476 contre 0,515). La persistance reste très difficile à battre à une heure.
+  \item \textbf{+6 h} : c'est l'horizon de l'alerte. Le Transformer multitâche obtient la plus faible erreur (0,726 contre 0,777 pour la référence journalière), suivi du GRU (0,762). Le Transformer seul reste au-dessus de la référence (0,875) et varie beaucoup d'une graine à l'autre (écart-type de 0,108).
+  \item \textbf{+24 h} : la référence journalière, qui vaut ici la persistance, est égalée par le Transformer multitâche (0,781 contre 0,786) ; le GRU est moins bon (0,916).
+\end{itemize}
+Les réseaux gardent un biais positif de 0,1 à 0,5 mg/m$^3$ selon l'horizon : sur la période de test (fin d'hiver et printemps 2005), ils surestiment légèrement le niveau moyen, alors que les références n'ont pas de biais.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|}
+\hline
+\en \textbf{Détecteur} & \textbf{+1 h} & \textbf{+6 h} & \textbf{+24 h} & \textbf{Erreur croissante ?} \\ \hline
+\gen{aq_common.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption{MAE du CO sur les 1 254 origines communes aux trois horizons (test).}
+\label{tab:aq_common}
+\end{table}
+
+\textbf{Vérification demandée : +24 h moins difficile que +6 h ?} Dans la première version, la MAE à +24 h était plus faible qu'à +6 h pour les deux réseaux. Sur des origines strictement communes, ce phénomène s'explique pour les références : à +24 h, la persistance prévoit la même heure de la journée, alors qu'à +6 h elle doit franchir un changement de régime du trafic. Le CO suit un cycle journalier marqué, si bien qu'une prévision à 24 h est structurellement plus facile qu'une prévision à 6 h pour une méthode naïve. Avec la prévision ancrée, l'erreur du GRU et du Transformer multitâche croît désormais avec l'horizon. Seul le Transformer, dont la prévision à +6 h est instable selon la graine, conserve l'inversion.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|c|l|l|c|c|c|c|l|}
+\hline
+\en \textbf{Horizon} & \textbf{A} & \textbf{B} & \textbf{MAE A} & \textbf{MAE B} & \textbf{DM} & \textbf{$p$} & \textbf{Verdict} \\ \hline
+\gen{aq_dm.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption{Tests de Diebold--Mariano sur les erreurs absolues du CO (ensembles, test).}
+\label{tab:aq_dm}
+\end{table}
+
+Les tests (tableau~\ref{tab:aq_dm}) nuancent la lecture des MAE. À +1 h, le GRU est significativement meilleur que la persistance ($p = 0{,}008$) et que le Transformer. À +6 h, l'avantage du GRU sur la référence journalière n'est pas significatif ($p = 0{,}69$). Le Transformer est significativement moins bon que le GRU, mais pas significativement différent de la référence ($p = 0{,}051$). À +24 h, la référence journalière est significativement meilleure que le GRU, tandis que le Transformer ne s'en distingue pas. Ces tests portent sur les ensembles GRU et Transformer ; l'écart du Transformer multitâche à +6 h (0,716 contre 0,756 sur les origines communes) n'a pas été testé.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/air_quality_pred_vs_real_v31.png}
+\caption[CO observé et prévu -- Air Quality.]{CO observé et prévu à +1 h et +24 h (200 premiers pas du test, graine 42) -- Air Quality.}
+\label{fig:aq_pvr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/air_quality_error_by_variable_v31.png}
+\caption{MAE normalisée par variable (moyenne sur les horizons) -- Air Quality.}
+\label{fig:aq_var}
+\end{figure}
+
+Les huit variables sont prévues simultanément. NO$_2$ et NO$_x$ restent les plus difficiles. La perte pondérée vers le CO ne dégrade pas les autres variables, qui restent meilleures que la persistance, à l'exception de l'humidité absolue AH.
+
+\subsection{Erreurs sur les pics}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|}
+\hline
+\en \textbf{Détecteur} & \textbf{Pics} & \textbf{MAE globale} & \textbf{MAE sur les pics} & \textbf{Biais sur les pics} \\ \hline
+\gen{aq_peaks.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption{Erreur du CO à +6 h, globale et restreinte aux 102 dépassements du test (mg/m$^3$).}
+\label{tab:aq_peaks}
+\end{table}
+
+Sur les dépassements, tous les détecteurs sous-estiment fortement le CO : les réseaux le font de 1,3 à 1,6 mg/m$^3$ en moyenne, la persistance de 3,0. Le GRU et le Transformer réduisent l'erreur sur les pics par rapport à la référence journalière (1,48 et 1,51 contre 1,75). L'ensemble multitâche est moins bon sur les pics (1,77) à cause de la graine 123, dont la prévision est nettement plus lisse. Cette sous-estimation explique pourquoi un seuil de décision calibré, différent de 4,10, est indispensable.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/air_quality_peak_cases_v31.png}
+\caption[Pic détecté, pic manqué et fausse alerte.]{Trois situations réelles du test à +6 h (ensemble Transformer, seuil calibré) : pic détecté, pic manqué et fausse alerte -- Air Quality.}
+\label{fig:aq_cases}
+\end{figure}
+
+La figure~\ref{fig:aq_cases} illustre les trois cas demandés. Dans le \emph{pic détecté}, la prévision franchit le seuil calibré au moment du pic, mais avec un retard d'environ une heure sur la montée. Dans le \emph{pic manqué}, le CO dépasse à peine 4,10 et la prévision reste vers 3,5 : le modèle ne disposait d'aucun signe avant-coureur. La \emph{fausse alerte} survient lors d'une hausse réelle du CO (de 1,5 à 3 mg/m$^3$), que le modèle amplifie au-delà du seuil calibré.
+
+\subsection{Alerte de dépassement à +6 h}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\en \textbf{Détecteur, règle} & \textbf{VP} & \textbf{FP} & \textbf{Préc.} & \textbf{Rappel} & \textbf{F1} & \textbf{AP} & \textbf{AUC} & \textbf{FPR (\%)} & \textbf{FA / h} & \textbf{Exact.} \\ \hline
+\gen{aq_alerts.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Alerte de dépassement du CO à +6 h (test).]{Alerte de dépassement du CO à +6 h (test, 102 dépassements sur 1 305). « Seuil calibré » : seuil choisi sur la validation avec au plus 5 \% de fausses alertes. FA / h : fausses alertes par heure.}
+\label{tab:aq_alerts}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/air_quality_pr_roc_curves_v31.png}
+\caption{Courbes précision--rappel et ROC de l'alerte à +6 h (ensembles) -- Air Quality.}
+\label{fig:aq_pr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/air_quality_confusion_matrices_v31.png}
+\caption{Matrices de confusion des alertes calibrées à +6 h -- Air Quality.}
+\label{fig:aq_cm}
+\end{figure}
+
+\textbf{Classement des situations.} L'AP ne dépend pas du seuil. Les prévisions des trois réseaux classent mieux les situations à risque que la référence journalière : AP de 0,468 (GRU), 0,489 (Transformer) et 0,486 (prévision du multitâche), contre 0,414. La persistance est presque aléatoire (0,093, pour une fréquence de base de 0,078).
+
+\textbf{Effet de la calibration.} La règle brute (score > 4,10) donne à la persistance 7,7 \% de fausses alertes, au-delà du plafond visé. Les seuils calibrés respectent tous ce plafond sur le test (0,7 à 3,4 \% de fausses alertes), mais ils se montrent conservateurs : un seuil choisi sur la validation hivernale, où le CO est plus élevé, devient trop strict au printemps. Pour le GRU et le Transformer, le rappel diminue en conséquence (0,31 et 0,34 contre 0,44 et 0,46 avec la règle brute) alors que la précision augmente (0,58 et 0,66). À fausses alertes comparables, les réseaux font mieux que la référence journalière : rappel de 0,343 et précision de 0,66 pour l'ensemble Transformer, contre 0,245 et 0,51.
+
+\textbf{Apport de la tête binaire.} Une fois la prévision ancrée, la tête binaire est nettement moins bonne que la prévision du même modèle (AP de 0,271 contre 0,486). Avec le seuil naturel $p > 0{,}5$, elle n'émet aucune alerte. C'est la réponse à la question posée par la fiche : comparée à une prévision suivie d'un seuil bien calibré, la tête binaire n'apporte rien sur Air Quality.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\en \textbf{Détecteur (seuil calibré)} & \textbf{AP} & \textbf{Rappel} & \textbf{Précision} & \textbf{FPR (\%)} & \textbf{Rappel à 2 \% FPR (diag.)} \\ \hline
+\gen{aq_alerts_seeds.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Alerte à +6 h : variabilité entre graines.]{Alerte à +6 h : moyenne et écart-type sur les 3 graines. La dernière colonne est un diagnostic, calculé sur le test et jamais utilisé pour choisir un modèle.}
+\label{tab:aq_alerts_seeds}
+\end{table}
+
+La variabilité entre graines reste modérée pour le GRU et le Transformer. Elle est forte pour le modèle multitâche, dont une graine (123) produit une prévision très lisse.
+
+\subsection{Anticipation des épisodes}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\en \textbf{Détecteur (seuil calibré)} & \textbf{Épisodes anticipés} & \textbf{Taux} & \textbf{Avance (h)} & \textbf{Séries de FA} & \textbf{FA / jour} \\ \hline
+\gen{aq_events.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Anticipation des épisodes de dépassement du CO.]{Anticipation des 43 épisodes de dépassement du CO du test (alerte dans les 6 h qui précèdent l'épisode).}
+\label{tab:aq_events}
+\end{table}
+
+C'est le résultat le plus parlant pour un exploitant. Avec le GRU ou le Transformer, 18 à 19 épisodes sur 43 sont annoncés, avec une avance moyenne de plus de cinq heures, contre 15 épisodes pour la référence journalière. Les fausses alertes sont aussi moins fréquentes : 0,14 série par jour contre 0,22.
+
+\subsection{Probabilité de dépassement}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|l|c|c|c|c|c|c|c|c|}
+\hline
+\en \textbf{Jeu} & \textbf{Modèle} & \textbf{Source} & \textbf{AP} & \textbf{Brier} & \textbf{BSS} & \textbf{Préc.} & \textbf{Rappel} & \textbf{FPR (\%)} & \textbf{Épisodes} & \textbf{FA / jour} \\ \hline
+\gen{proba.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Probabilité de dépassement à +6 h des modèles exportés.]{Probabilité de dépassement à +6 h des modèles exportés (graine retenue sur la validation) : probabilité déduite de la prévision ou tête binaire.}
+\label{tab:proba}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/probability_reliability_v31.png}
+\caption{Diagrammes de fiabilité de la probabilité de dépassement à +6 h (test).}
+\label{fig:proba}
+\end{figure}
+
+La probabilité déduite de la prévision conserve le classement de la prévision, avec une AP de 0,46 à 0,49. Elle est nettement mieux calibrée que la tête binaire : BSS de 0,21 à 0,24 contre 0,08. Lorsqu'elle annonce 40 \%, le dépassement se produit environ quatre fois sur dix. C'est cette probabilité qu'utilise la plateforme pour l'alerte précoce. Sur Jena, les deux estimations sont équivalentes et très bien calibrées (BSS d'environ 0,75).
+
+\subsection{Intervalles de prévision}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|c|c|c|c|}
+\hline
+\en \textbf{Jeu} & \textbf{Modèle} & \textbf{Horizon} & \textbf{Demi-largeur} & \textbf{Largeur} & \textbf{Couverture test} \\ \hline
+\gen{conformal.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Intervalles conformes à 90 \%.]{Intervalles conformes à 90 \% de la variable cible (construits sur la validation, mesurés sur le test).}
+\label{tab:conformal}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/air_quality_conformal_band_v31.png}
+\caption[Prévision du CO à +6 h et intervalle conforme.]{Prévision du CO à +6 h avec son intervalle conforme à 90 \% (ensemble Transformer, borne basse limitée à 0) -- Air Quality.}
+\label{fig:aq_band}
+\end{figure}
+
+Sur Jena, la couverture mesurée sur le test (91 à 92 \%) est proche des 90 \% visés. Sur Air Quality, elle est supérieure (94 à 96 \%) : les intervalles construits sur la validation hivernale, plus variable, sont un peu trop larges pour le printemps. Ils restent informatifs : à +6 h, l'intervalle mesure environ $\pm 2$ mg/m$^3$ autour de la prévision.
+
+\subsection{Robustesse : tests chronologiques successifs}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|c|c|c|c|c|}
+\hline
+\en \textbf{Pli (période de test)} & \textbf{Détecteur} & \textbf{MAE +6 h} & \textbf{AP} & \textbf{Rappel} & \textbf{Précision} & \textbf{FPR (\%)} \\ \hline
+\gen{walkforward.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Tests chronologiques successifs.]{Trois tests chronologiques successifs, chacun avec sa propre validation antérieure (moyenne et écart-type sur 3 graines ; seuils calibrés sur la validation de chaque pli). Pour le multitâche, le score d'alerte est la tête binaire.}
+\label{tab:wf}
+\end{table}
+
+Dans les trois plis, le GRU est le plus précis des réseaux à +6 h. Il est nettement meilleur que la référence journalière en automne et en hiver (1,14 contre 1,44 ; 0,95 contre 1,14) et à égalité au printemps (0,779 contre 0,777). Pour l'alerte, l'AP du GRU et du Transformer dépasse celle de la référence journalière dans chaque pli.
+
+Le pli 1 révèle une limite de la calibration : son seuil, choisi sur une validation de fin d'été où le CO est faible, produit 17 à 19 \% de fausses alertes en automne pour le GRU et le Transformer, et 32 \% pour la tête binaire. Un seuil fixe ne se transfère pas d'une saison à l'autre. En exploitation, il doit être recalculé régulièrement ; c'est l'objet de la surveillance de dérive prévue dans la plateforme.
+
+\subsection{Étude d'ablation}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|B{4.4cm}|Y|}
+\hline
+\en Configuration & \textbf{Rôle dans l'étude} \\ \hline
+Persistance / référence journalière & Références simples, avec le même seuil calibré que les réseaux. \\ \hline
+GRU / Transformer & Prévision, avec réglage séparé et comparaison équitable. \\ \hline
+Seuil P90 brut / seuil calibré & Isoler l'effet de la calibration de la décision (tableau~\ref{tab:aq_alerts}). \\ \hline
+Transformer multitâche & Mesurer l'apport de la tête binaire (tableaux~\ref{tab:aq_alerts} et~\ref{tab:proba}). \\ \hline
+Masque, calendrier, perte pondérée, ancrage & Mesurer l'apport de chaque choix de conception (tableau~\ref{tab:ablation}). \\ \hline
+\end{tabularx}
+\caption{Configurations comparées et rôle de chacune.}
+\label{tab:roles}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|c|c|c|c|c|}
+\hline
+\en \textbf{Variante (ajouts cumulés)} & \textbf{Modèle} & \textbf{Entrées} & \textbf{MAE +1 h} & \textbf{MAE +6 h} & \textbf{MAE +24 h} & \textbf{AP +6 h} \\ \hline
+\gen{ablation.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Ablation des choix de conception.]{Ablation des choix de conception sur Air Quality (configurations retenues, 2 graines, moyenne $\pm$ écart-type).}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/air_quality_feature_ablation_v31.png}
+\caption{Ablation : MAE du CO à +6 h selon les choix de conception -- Air Quality.}
+\label{fig:ablation}
+\end{figure}
+
+L'ablation fait ressortir les points suivants :
+\begin{itemize}
+  \item \textbf{Ancrage} : c'est l'apport décisif. Pour le GRU, la MAE à +6 h passe de 1,03 à 0,78 et l'AP de 0,25 à 0,46 ; pour le Transformer, l'AP passe de 0,35 à 0,47, et la MAE à +1 h de 0,67 à 0,56 et à +24 h de 1,02 à 0,87.
+  \item \textbf{Perte pondérée} : elle profite surtout au GRU, dont la MAE à +1 h passe de 0,64 à 0,53 et à +6 h de 1,19 à 1,03 ; elle ne change presque rien pour le Transformer.
+  \item \textbf{Masque d'entrée} : il améliore l'alerte du GRU (AP de 0,16 à 0,22) ; il dégrade légèrement le Transformer à +1 h (0,68 à 0,70).
+  \item \textbf{Calendrier} : ajouté seul, il dégrade la prévision à +6 h et la rend instable (écart-type de 0,14 pour le GRU). Il ne devient utile qu'avec l'ancrage, qui empêche le modèle de s'en servir pour fixer le niveau moyen.
+\end{itemize}
+
+\subsection{Importance des variables}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|}
+\hline
+\en \textbf{Groupe permuté} & \textbf{Hausse de la MAE à +6 h} & \textbf{Écart-type} \\ \hline
+\gen{importance.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Importance par permutation des variables.]{Importance par permutation (Transformer, graine retenue sur la validation, test, 3 répétitions). Une valeur négative signifie que la permutation améliore la prévision.}
+\label{tab:importance}
+\end{table}
+
+Le CO passé est désormais l'entrée la plus utile, suivi du capteur PT08.S1(CO) et du calendrier. Dans la première version révisée, sans ancrage, le calendrier venait en tête (+0,40) et le CO passé ne comptait presque pas (+0,015). Les valeurs négatives pour C6H6, T et RH indiquent que le modèle utilise des relations entre ces variables et le CO apprises sur l'entraînement, et qui ne tiennent plus au printemps : une piste d'amélioration consiste à les retirer ou à régulariser leur poids.
+
+% ================================================================
+\section{Résultats -- Benchmark météorologique (Jena Climate)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+\hline
+\en & \multicolumn{3}{c|}{\textbf{+1 h}} & \multicolumn{3}{c|}{\textbf{+6 h}} & \multicolumn{3}{c|}{\textbf{+24 h}} \\ \hline
+\en \textbf{Modèle} & MAE & RMSE & Biais & MAE & RMSE & Biais & MAE & RMSE & Biais \\ \hline
+\gen{jena_forecast.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Erreur sur la température (test).]{Erreur sur la température en °C (test, 10 375 cibles observées par horizon).}
+\label{tab:jena_forecast}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/jena_climate_error_by_horizon_v31.png}
+\caption{MAE et RMSE de la température selon l'horizon -- Jena Climate.}
+\label{fig:jena_horizon}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|c|l|l|c|c|c|c|l|}
+\hline
+\en \textbf{Horizon} & \textbf{A} & \textbf{B} & \textbf{MAE A} & \textbf{MAE B} & \textbf{DM} & \textbf{$p$} & \textbf{Verdict} \\ \hline
+\gen{jena_dm.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption{Tests de Diebold--Mariano sur la température (ensembles, test).}
+\label{tab:jena_dm}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/jena_climate_pred_vs_real_v31.png}
+\caption[Température observée et prévue -- Jena Climate.]{Température observée et prévue à +1 h et +24 h (200 premiers pas du test) -- Jena Climate.}
+\label{fig:jena_pvr}
+\end{figure}
+
+Sur Jena, les réseaux dépassent largement les deux références à tous les horizons : à +6 h, par exemple, l'ensemble Transformer obtient 1,39 °C contre 2,51 °C pour la référence journalière. Le Transformer est significativement meilleur que le GRU à +1 h et à +6 h, et les deux sont à égalité à +24 h. Le jeu étant sept fois plus grand qu'Air Quality, le Transformer y exploite mieux sa capacité.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\en \textbf{Détecteur, règle} & \textbf{VP} & \textbf{FP} & \textbf{Préc.} & \textbf{Rappel} & \textbf{F1} & \textbf{AP} & \textbf{AUC} & \textbf{FPR (\%)} & \textbf{FA / h} & \textbf{Exact.} \\ \hline
+\gen{jena_alerts.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Alerte de dépassement de la température à +6 h.]{Alerte de dépassement de la température à +6 h (test, 1 068 dépassements sur 10 375).}
+\label{tab:jena_alerts}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\en \textbf{Détecteur (seuil calibré)} & \textbf{Épisodes anticipés} & \textbf{Taux} & \textbf{Avance (h)} & \textbf{Séries de FA} & \textbf{FA / jour} \\ \hline
+\gen{jena_events.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption{Anticipation des 119 épisodes de dépassement de la température du test.}
+\label{tab:jena_events}
+\end{table}
+
+Sur Jena, l'alerte est facile (AP d'environ 0,92) et la tête binaire égale la prévision : son apport dépend donc du jeu de données. Sur ce jeu, contrairement à Air Quality, la calibration sur la validation n'est pas trop stricte, et les réseaux anticipent 95 \% des épisodes, contre 84 \% pour la référence journalière.
+
+% ================================================================
+\section{Détection a posteriori des valeurs atypiques simulées}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\en & & & & \multicolumn{3}{c|}{\textbf{Persistance (contrôle)}} & \multicolumn{3}{c|}{\textbf{GRU}} & \multicolumn{3}{c|}{\textbf{Transformer}} \\ \hline
+\en \textbf{Jeu} & \textbf{Amplitude} & \textbf{Durée} & \textbf{$n$} & F1 & Rappel & FA & F1 & Rappel & FA & F1 & Rappel & FA \\ \hline
+\gen{anomalies.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Détection des perturbations simulées.]{Détection des perturbations simulées sur l'observation à +1 h (règle $|y-\hat{y}| > 3\sigma$ ; moyenne sur 3 graines pour les réseaux). FA : fausses alertes sur le test.}
+\label{tab:anomalies}
+\end{table}
+
+Les perturbations simulées ne modifient que l'observation évaluée ; l'historique d'entrée n'est jamais altéré. Les réseaux détectent mieux que le contrôle par persistance, car leur prévision à +1 h est plus précise, ce qui resserre la bande $3\sigma$ :
+\begin{itemize}
+  \item sur Air Quality, à 5$\sigma$ et une heure de durée, le F1 est de 0,91 pour le GRU contre 0,77 pour la persistance, avec 4 fausses alertes contre 14 ;
+  \item à 3$\sigma$, la perturbation reste dans le bruit naturel et aucune méthode ne dépasse un F1 de 0,6 ;
+  \item sur Jena, le F1 plafonne vers 0,8 même à 8$\sigma$. Le rappel est alors complet ; la limite vient des fausses alertes causées par les grands résidus naturels du test.
+\end{itemize}
+
+% ================================================================
+\section{Coût et latence}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|c|c|c|c|c|c|c|}
+\hline
+\en \textbf{Jeu} & \textbf{Modèle} & \textbf{$W$} & \textbf{Param.} & \textbf{\shortstack{Époques\\(meilleure)}} & \textbf{Conv.} & \textbf{\shortstack{Entraîn.\\(s)}} & \textbf{\shortstack{Latence\\unitaire (ms)}} & \textbf{\shortstack{µs / ex.\\(lot 512)}} \\ \hline
+\gen{cost.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Coût des modèles.]{Coût des modèles (GPU T4, moyenne sur 3 graines). Latence unitaire : un seul exemple, comme en production ; dernière colonne : temps par exemple dans un lot de 512.}
+\label{tab:cost}
+\end{table}
+
+Après réglage, le GRU retenu est très compact, avec 5 400 à 6 000 paramètres. Le Transformer d'Air Quality en compte 39 500 ($d_{model} = 64$), celui de Jena 11 200. La conclusion de la première version, selon laquelle le Transformer était plus léger, ne tient donc plus : elle dépendait de configurations non réglées. La latence pour un exemple seul est de 1,2 à 1,7 ms pour tous les modèles, largement compatible avec un service temps réel. Elle est dominée par le coût d'appel du framework, et non par le calcul : en lot de 512, le coût par exemple tombe à 14--80 µs. Sur Jena, deux des trois GRU finaux ont atteint la limite de 80 époques en progressant encore légèrement ; leurs résultats sont donc plutôt une borne basse.
+
+% ================================================================
+\section{Discussion et limites}
+\label{sec:discussion}
+
+\textbf{Démarche et rôle de l'ancrage.} La première version révisée (sans ancrage) appliquait déjà toutes les corrections de protocole. Elle aboutissait pourtant à un constat net : à +6 h et +24 h, aucun réseau ne battait la référence journalière, et tous surestimaient le CO de 0,5 mg/m$^3$ sur le test. L'importance par permutation montrait que le calendrier (+0,40) et la température (+0,15) pesaient bien plus que le CO récent (+0,015). Les réseaux avaient appris le niveau moyen de l'automne et de l'hiver, et le test couvre le printemps. L'ancrage corrige ce défaut par construction : le niveau de départ est toujours celui des mesures récentes. Sans changer le protocole, il fait passer l'erreur à +6 h du Transformer multitâche de 0,850 à 0,726 et l'AP du GRU de 0,31 à 0,47. Le même mécanisme rend la tête binaire inutile, car la prévision porte désormais l'information d'alerte.
+
+\textbf{Synthèse de la comparaison.}
+\begin{itemize}
+  \item \textbf{Air Quality} : le GRU est le plus précis et le plus stable à +1 h, et le plus précis des réseaux à +6 h dans les trois tests chronologiques. Le Transformer multitâche a la plus faible erreur à +6 h et +24 h sur le test. Pour l'alerte, les trois réseaux sont équivalents entre eux et supérieurs à la référence journalière, aussi bien en classement (AP) qu'en épisodes anticipés.
+  \item \textbf{Jena} : le Transformer est significativement le meilleur à court et moyen terme.
+  \item Aucune architecture ne domine partout. Le choix de la plateforme est donc de servir les trois modèles, avec leurs fiches techniques et leur probabilité calibrée.
+\end{itemize}
+
+\textbf{Limites.}
+\begin{itemize}
+  \item \textbf{Une seule période de test} (février à avril 2005) pour les conclusions principales sur Air Quality. Les tests chronologiques montrent que les écarts dépendent de la saison.
+  \item \textbf{Transfert des seuils entre saisons} : un seuil calibré sur une saison peut produire trop de fausses alertes (pli 1) ou trop peu d'alertes (test principal) sur une autre. Une recalibration périodique est nécessaire.
+  \item \textbf{Significativité limitée à +6 h} : l'avantage du GRU sur la référence journalière n'est pas significatif ($p = 0{,}69$), et l'écart du multitâche n'a pas été testé.
+  \item \textbf{Instabilité du Transformer à +6 h} sur Air Quality : l'écart-type entre graines atteint 0,108. L'ensemble des graines atténue ce problème sans le supprimer.
+  \item \textbf{Sous-estimation des pics} : tous les réseaux sous-estiment les dépassements de 1,3 à 1,6 mg/m$^3$ en moyenne ; la calibration du seuil compense en partie ce biais.
+  \item \textbf{Anomalies simulées} : elles ne remplacent pas des défaillances réelles de capteurs, qui peuvent être plus lentes (dérive) ou plus brutales (blocage).
+  \item \textbf{Petit jeu de données} : 6 478 fenêtres d'entraînement seulement, ce qui limite l'intérêt d'architectures plus lourdes sur Air Quality.
+\end{itemize}
+
+\section{Conclusion}
+
+L'étude répond à la question posée avec un protocole contrôlé : données manquantes masquées, références simples, réglage à budget égal, trois graines, seuils calibrés et figés avant le test, tests statistiques et tests chronologiques successifs. Sur Air Quality, les réseaux anticipent 18 à 19 dépassements de CO sur 43, plus de cinq heures à l'avance, contre 15 pour la meilleure référence simple, avec moins de fausses alertes. Le Transformer multitâche obtient la plus faible erreur à +6 h. Ce résultat tient avant tout à la prévision ancrée, qui ramène le réseau au niveau des mesures récentes et ne lui laisse apprendre que la correction. La tête binaire n'apporte rien une fois la prévision ancrée ; la probabilité de dépassement est donc déduite de la prévision, avec une calibration nettement meilleure.
+
+Les six modèles retenus sont exportés pour le service d'inférence avec leur fiche technique (variables, fenêtre, normalisation, seuils, intervalles conformes, métriques). Un test de parité garantit que le service reproduit les prévisions du notebook. Les suites prévues sont une recalibration saisonnière des seuils, une évaluation sur une année complète et, côté plateforme, la surveillance de la dérive des modèles.
+
+% ================================================================
+\newpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+
+\section*{Annexe A : Réponse à la fiche de remarques}
+\addcontentsline{toc}{section}{Annexe A : Réponse à la fiche de remarques}
+\setcounter{section}{1}
+\setcounter{table}{0}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|L{5.2cm}|Y|L{1.6cm}|}
+\hline
+\en \textbf{Remarque} & \textbf{Réponse apportée} & \textbf{Section} \\ \hline
+Données manquantes : masque, perte masquée, cibles imputées exclues & Cibles manquantes conservées et exclues de la perte, des métriques et des étiquettes ; indicateurs d'observation en entrée & 3.1 \\ \hline
+Pas de propagation vers l'arrière ; normaliseur ajusté sur le train ; alignement des horizons & Propagation vers l'avant limitée à 6 h, normalisation sur les mesures observées du train, fenêtres construites par partition & 3.1 \\ \hline
+MAE +24 h < +6 h : origines communes, référence journalière, effectifs & Tableau sur 1 254 origines communes ; explication par le cycle journalier ; effectifs par horizon & 4.2, 3.1 \\ \hline
+P90 recalculé sur les mesures observées ; exactitude trompeuse & Seuil 4,10 recalculé et figé ; règle « jamais d'alerte » rapportée ; précision, rappel et fausses alertes privilégiés & 3.5, 4.4 \\ \hline
+Réglage équitable du GRU et du Transformer, critère commun & 12 essais par famille, mêmes plages de fenêtre, critère MAE validation & 3.4, ann. B \\ \hline
+Convergence et stabilité ; budget comparable ; graines & Part d'essais convergés rapportée ; 3 graines et ensemble ; test jamais utilisé pour choisir & 3.4, 7 \\ \hline
+Seuils calibrés sur la validation, plafond de fausses alertes identique & Plafond de 5 \% pour tous les détecteurs, y compris les références ; seuil figé avant le test & 3.5, 4.4 \\ \hline
+Persistance et référence journalière sur mêmes origines & Évaluées partout avec les mêmes cibles observées & 3.2, 4 \\ \hline
+MAE sur les pics, biais pendant les pics, illustrations & Tableau des pics ; figure pic détecté / manqué / fausse alerte & 4.3 \\ \hline
+Anomalies simulées : plusieurs amplitudes et durées, contrôle par persistance & 3, 5 et 8 $\sigma$ ; 1 et 3 h ; historique jamais modifié & 3.6, 6 \\ \hline
+Tête binaire et comparaison à la prévision calibrée & Tête binaire évaluée ; probabilité déduite de la prévision retenue & 4.4, 4.6 \\ \hline
+Ablation & Tableau des rôles et ablation cumulée (masque, calendrier, perte, ancrage) & 4.9 \\ \hline
+MAE et RMSE en unités réelles ; précision, rappel, F1, AP, matrice, PR, fausses alertes par heure & Tous rapportés pour +6 h & 4.2, 4.4 \\ \hline
+Trois graines ; tests chronologiques successifs & 3 graines partout ; 3 plis chronologiques avec validation antérieure & 4.8 \\ \hline
+Recentrer sur l'anticipation du CO ; latence à lot unitaire & Plan recentré ; latence unitaire et en lot de 512 & 1, 7 \\ \hline
+\end{tabularx}
+\caption{Correspondance entre les remarques et les réponses apportées.}
+\end{table}
+
+\newpage
+\section*{Annexe B : Détail du réglage des hyperparamètres}
+\addcontentsline{toc}{section}{Annexe B : Détail du réglage des hyperparamètres}
+\setcounter{section}{2}
+\setcounter{table}{0}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{|l|l|c|c|l|c|c|c|c|c|c|}
+\hline
+\en \textbf{Jeu} & \textbf{Famille} & \textbf{N°} & \textbf{$W$} & \textbf{Configuration} & \textbf{Dropout} & \textbf{lr} & \textbf{Param.} & \textbf{Ép. (meil.)} & \textbf{Conv.} & \textbf{MAE val.} \\ \hline
+\gen{tuning.tex}
+\hline
+\end{tabular}\end{adjustbox}
+\caption[Essais de réglage.]{Essais de réglage : MAE de la cible sur la validation (unités réelles). Ligne grisée : configuration retenue.}
+\end{table}
+
+\newpage
+\section*{Annexe C : Reproductibilité et fichiers livrés}
+\addcontentsline{toc}{section}{Annexe C : Reproductibilité et fichiers livrés}
+
+\begin{itemize}
+  \item \textbf{Environnement} : Google Colab, GPU T4, TensorFlow 2.21.0 et Keras 3. Graines 42, 123 et 456.
+  \item \textbf{Notebook} : \texttt{EcoSense\_GRU\_vs\_Transformer\_V3\_1.ipynb}, à exécuter de haut en bas ; il télécharge les deux jeux de données. Un mode de test rapide sur données synthétiques permet de vérifier le code en quelques minutes.
+  \item \textbf{results/} : 30 fichiers, dont les essais de réglage, les métriques par graine et par variable, les origines communes, les tests de Diebold--Mariano, les intervalles conformes, les épisodes, les tests chronologiques, l'ablation, l'importance des variables, les prédictions du test et une fiche modèle par jeu de données.
+  \item \textbf{figures/} : 21 figures.
+  \item \textbf{serving/} : pour chacun des six modèles, le fichier \texttt{model.keras}, le fichier \texttt{metadata.json} (variables, fenêtre, normalisation, seuils, probabilité, intervalles, métriques) et un cas de test de parité ; s'y ajoutent le code de prétraitement et la couche d'ancrage partagés avec le service d'inférence.
+  \item \textbf{Parité entraînement / production} : pour chaque modèle, le code du service reproduit les entrées du notebook à $5 \times 10^{-7}$ près et les prévisions à $3 \times 10^{-5}$ près.
+\end{itemize}
+
+\end{document}

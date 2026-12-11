@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="765px" preserveAspectRatio="none" style="width:700px;height:765px;" version="1.1" viewBox="0 0 700 765" width="700px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="282.5" y="11.625">Base alert_db (MongoDB)</text><!--class rules--><rect fill="#FFFFFF" height="328.4902" id="rules" style="stroke: #333333; stroke-width: 1.5;" width="267" x="395.5" y="22.5195"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="57" x="500.5" y="37.207">«collection»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="59" x="499.5" y="51.2441">alert_rules</text><line style="stroke: #333333; stroke-width: 1.5;" x1="396.5" x2="661.5" y1="59.1387" y2="59.1387"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="401.5" y="74.7637">_id : ObjectId</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="401.5" y="89.2832">name : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="193" x="401.5" y="103.8027">type : "THRESHOLD" | "OUTLIER"</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="225" x="401.5" y="118.3223">| "EARLY_WARNING" | "MODEL_DRIFT"</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="401.5" y="132.8418">sensorId : UUID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="401.5" y="147.3613">variableCode : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="240" x="401.5" y="161.8809">source : "OBSERVATION" | "PREDICTION"</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="401.5" y="176.4004">horizonHours : int (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="255" x="401.5" y="190.9199">operator : "GREATER_THAN" | "LESS_THAN"</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="401.5" y="205.4395">threshold : double (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="181" x="401.5" y="219.959">sigmaFactor : double (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="191" x="401.5" y="234.4785">probabilityMin : double (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="162" x="401.5" y="248.998">driftRatio : double (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="189" x="401.5" y="263.5176">driftWindowHours : int (optionnel)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="401.5" y="278.0371">severity : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="78" x="401.5" y="292.5566">enabled : bool</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="401.5" y="307.0762">createdBy : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="90" x="401.5" y="321.5957">createdAt : date</text><line style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 1.0,2.0;" x1="396.5" x2="661.5" y1="328.4902" y2="328.4902"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="237" x="401.5" y="344.1152">index : { sensorId, variableCode, enabled }</text><!--class alerts--><rect fill="#FFFFFF" height="328.4902" id="alerts" style="stroke: #333333; stroke-width: 1.5;" width="321" x="368.5" y="425.5195"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="57" x="500.5" y="440.207">«collection»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="32" x="513" y="454.2441">alerts</text><line style="stroke: #333333; stroke-width: 1.5;" x1="369.5" x2="688.5" y1="462.1387" y2="462.1387"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="374.5" y="477.7637">_id : ObjectId</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="374.5" y="492.2832">ruleId : ObjectId</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="374.5" y="506.8027">sensorId : UUID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="374.5" y="521.3223">variableCode : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="374.5" y="535.8418">type : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="374.5" y="550.3613">severity : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="80" x="374.5" y="564.8809">source : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="95" x="374.5" y="579.4004">eventTime : date</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="374.5" y="593.9199">observedValue : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="374.5" y="608.4395">predictedValue : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="374.5" y="622.959">thresholdValue : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="374.5" y="637.4785">residual : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="374.5" y="651.998">probability : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="99" x="374.5" y="666.5176">driftRatio : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="298" x="374.5" y="681.0371">status : "OPEN" | "ACKNOWLEDGED" | "RESOLVED"</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="81" x="374.5" y="695.5566">raisedAt : date</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="309" x="374.5" y="710.0762">history : [ { status, changedBy, changedAt, comment } ]</text><line style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 1.0,2.0;" x1="369.5" x2="688.5" y1="716.9707" y2="716.9707"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="160" x="374.5" y="732.5957">index : { status, raisedAt: -1 }</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="188" x="374.5" y="747.1152">index : { sensorId, eventTime: -1 }</text><!--class fs--><rect fill="#FFFFFF" height="270.4121" id="fs" style="stroke: #333333; stroke-width: 1.5;" width="200" x="6" y="51.5195"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="57" x="77.5" y="66.207">«collection»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="109" x="51.5" y="80.2441">forecast_snapshots</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="205" y1="88.1387" y2="88.1387"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="12" y="103.7637">_id : ObjectId</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="12" y="118.2832">predictionId : UUID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="12" y="132.8027">sensorId : UUID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="12" y="147.3223">variableCode : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="97" x="12" y="161.8418">targetTime : date</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="12" y="176.3613">horizonHours : int</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="12" y="190.8809">predictedValue : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="12" y="205.4004">lowerBound : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="12" y="219.9199">upperBound : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="178" x="12" y="234.4395">exceedanceProbability : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="12" y="248.959">residualSigma1h : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="12" y="263.4785">modelType : string</text><line style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 1.0,2.0;" x1="7" x2="205" y1="270.373" y2="270.373"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="188" x="12" y="285.998">unique : { sensorId, variableCode,</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="12" y="300.5176">targetTime, horizonHours }</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="12" y="315.0371">TTL : targetTime + 2 jours</text><!--class pe--><rect fill="#FFFFFF" height="96.1777" id="pe" style="stroke: #333333; stroke-width: 1.5;" width="119" x="241.5" y="138.5195"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="57" x="272.5" y="153.207">«collection»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="250" y="167.2441">processed_events</text><line style="stroke: #333333; stroke-width: 1.5;" x1="242.5" x2="359.5" y1="175.1387" y2="175.1387"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="247.5" y="190.7637">_id : UUID (eventId)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="247.5" y="205.2832">processedAt : date</text><line style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 1.0,2.0;" x1="242.5" x2="359.5" y1="212.1777" y2="212.1777"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="247.5" y="227.8027">TTL : 7 jours</text><!--class rp--><rect fill="#FFFFFF" height="197.8145" id="rp" style="stroke: #333333; stroke-width: 1.5;" width="193" x="9.5" y="490.5195"/><text fill="#000000" font-family="sans-serif" font-size="10" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="57" x="77.5" y="505.207">«collection»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="64" y="519.2441">residual_points</text><line style="stroke: #333333; stroke-width: 1.5;" x1="10.5" x2="201.5" y1="527.1387" y2="527.1387"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="15.5" y="542.7637">_id : ObjectId</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="15.5" y="557.2832">sensorId : UUID</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="15.5" y="571.8027">variableCode : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="15.5" y="586.3223">modelType : string</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="59" x="15.5" y="600.8418">time : date</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="15.5" y="615.3613">residual : double</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="81" x="15.5" y="629.8809">sigma : double</text><line style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 1.0,2.0;" x1="10.5" x2="201.5" y1="636.7754" y2="636.7754"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="181" x="15.5" y="652.4004">index : { sensorId, variableCode,</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="103" x="15.5" y="666.9199">modelType, time }</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="78" x="15.5" y="681.4395">TTL : 30 jours</text><!--link rules to alerts--><path d="M529,350.6195 C529,375.2295 529,400.6195 529,425.2395 " fill="none" id="rules-alerts" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="30" x="530" y="392.1758">ruleId</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="4" x="524.9031" y="369.5348">1</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="19" x="509.5398" y="414.6192">0..*</text><!--link fs to pe--><!--link fs to rp--><!--
+@startuml dm_alert
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam folder {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title Base alert_db (MongoDB)
+class "alert_rules" as rules <<collection>> {
+  _id : ObjectId
+  name : string
+  type : "THRESHOLD" | "OUTLIER"
+       | "EARLY_WARNING" | "MODEL_DRIFT"
+  sensorId : UUID
+  variableCode : string
+  source : "OBSERVATION" | "PREDICTION"
+  horizonHours : int (optionnel)
+  operator : "GREATER_THAN" | "LESS_THAN"
+  threshold : double (optionnel)
+  sigmaFactor : double (optionnel)
+  probabilityMin : double (optionnel)
+  driftRatio : double (optionnel)
+  driftWindowHours : int (optionnel)
+  severity : string
+  enabled : bool
+  createdBy : string
+  createdAt : date
+  ..
+  index : { sensorId, variableCode, enabled }
+}
+class "alerts" as alerts <<collection>> {
+  _id : ObjectId
+  ruleId : ObjectId
+  sensorId : UUID
+  variableCode : string
+  type : string
+  severity : string
+  source : string
+  eventTime : date
+  observedValue : double
+  predictedValue : double
+  thresholdValue : double
+  residual : double
+  probability : double
+  driftRatio : double
+  status : "OPEN" | "ACKNOWLEDGED" | "RESOLVED"
+  raisedAt : date
+  history : [ { status, changedBy, changedAt, comment } ]
+  ..
+  index : { status, raisedAt: -1 }
+  index : { sensorId, eventTime: -1 }
+}
+class "forecast_snapshots" as fs <<collection>> {
+  _id : ObjectId
+  predictionId : UUID
+  sensorId : UUID
+  variableCode : string
+  targetTime : date
+  horizonHours : int
+  predictedValue : double
+  lowerBound : double
+  upperBound : double
+  exceedanceProbability : double
+  residualSigma1h : double
+  modelType : string
+  ..
+  unique : { sensorId, variableCode,
+             targetTime, horizonHours }
+  TTL : targetTime + 2 jours
+}
+class "processed_events" as pe <<collection>> {
+  _id : UUID (eventId)
+  processedAt : date
+  ..
+  TTL : 7 jours
+}
+class "residual_points" as rp <<collection>> {
+  _id : ObjectId
+  sensorId : UUID
+  variableCode : string
+  modelType : string
+  time : date
+  residual : double
+  sigma : double
+  ..
+  index : { sensorId, variableCode,
+            modelType, time }
+  TTL : 30 jours
+}
+rules "1" - - "0..*" alerts : ruleId
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1523
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

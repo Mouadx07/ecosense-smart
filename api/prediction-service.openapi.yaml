@@ -1,0 +1,413 @@
+openapi: 3.0.3
+info:
+  title: prediction-service API
+  version: 1.1.0
+  description: Contrat REST de prediction-service -- EcoSense Smart (Sprint 2).
+servers:
+- url: http://localhost:8082
+- url: http://localhost:8080
+  description: via api-gateway
+paths:
+  /api/predictions:
+    post:
+      summary: Demander une prévision
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictionCreateRequest'
+      responses:
+        '201':
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PredictionResponse'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Données non traitables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service indisponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Rechercher (sensorId, model, horizon, from, to, page)
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PredictionResponse'
+  /api/predictions/{id}:
+    get:
+      summary: Consulter une prévision
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PredictionResponse'
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/predictions/evaluation:
+    get:
+      summary: MAE et RMSE réels par modèle et horizon
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ANALYST'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvaluationResponse'
+  /api/models:
+    get:
+      summary: Lister les modèles disponibles
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : VIEWER'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ModelInfo'
+        '503':
+          description: Service indisponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/schedules:
+    get:
+      summary: Lister les planifications
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScheduleDto'
+    post:
+      summary: Créer une planification
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleDto'
+      responses:
+        '201':
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleDto'
+        '400':
+          description: Requête invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/schedules/{id}:
+    delete:
+      summary: Supprimer une planification
+      tags:
+      - prediction-service
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Sans contenu
+        '404':
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        traceId:
+          type: string
+      required:
+      - timestamp
+      - status
+      - error
+      - message
+      - path
+    EvaluationResponse:
+      type: object
+      properties:
+        modelType:
+          type: string
+        horizonHours:
+          type: integer
+        variableCode:
+          type: string
+        count:
+          type: integer
+        mae:
+          type: number
+          format: double
+        rmse:
+          type: number
+          format: double
+        intervalCoverage:
+          type: number
+          format: double
+          nullable: true
+          description: Part des observations dans [lowerBound, upperBound] (variable cible), visée 0.90
+      required:
+      - modelType
+      - horizonHours
+      - variableCode
+      - count
+      - mae
+      - rmse
+    ModelInfo:
+      type: object
+      properties:
+        dataset:
+          type: string
+        modelType:
+          type: string
+        version:
+          type: string
+        variables:
+          type: array
+          items:
+            type: string
+        windowSize:
+          type: integer
+        horizons:
+          type: array
+          items:
+            type: integer
+        target:
+          type: string
+        card:
+          type: object
+          additionalProperties: true
+          description: 'Fiche modèle : seuils, sigma des résidus, intervalles conformes, métriques de test (copie
+            de metadata.json)'
+      required:
+      - dataset
+      - modelType
+      - version
+      - variables
+      - windowSize
+      - horizons
+    PredictedValueDto:
+      type: object
+      properties:
+        horizonHours:
+          type: integer
+        targetTime:
+          type: string
+          format: date-time
+        variableCode:
+          type: string
+        value:
+          type: number
+          format: double
+        lowerBound:
+          type: number
+          format: double
+          nullable: true
+          description: Borne basse de l'intervalle conforme 90 % (variable cible uniquement)
+        upperBound:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - horizonHours
+      - targetTime
+      - variableCode
+      - value
+    PredictionCreateRequest:
+      type: object
+      properties:
+        sensorId:
+          type: string
+          format: uuid
+        modelType:
+          type: string
+          enum:
+          - GRU
+          - TRANSFORMER
+          - TRANSFORMER_MT
+        horizons:
+          type: array
+          items:
+            type: integer
+          description: Sous-ensemble de [1, 6, 24] ; tous par défaut
+      required:
+      - sensorId
+      - modelType
+    PredictionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        requestId:
+          type: string
+          format: uuid
+        sensorId:
+          type: string
+          format: uuid
+        modelType:
+          type: string
+        modelVersion:
+          type: string
+        windowStart:
+          type: string
+          format: date-time
+        windowEnd:
+          type: string
+          format: date-time
+        latencyMs:
+          type: number
+          format: double
+        exceedanceProbability:
+          type: number
+          format: double
+          nullable: true
+          description: P(dépassement du seuil à +6 h), calculée à partir de la prévision, tous les modèles
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/PredictedValueDto'
+        createdAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - requestId
+      - sensorId
+      - modelType
+      - modelVersion
+      - windowStart
+      - windowEnd
+      - latencyMs
+      - values
+      - createdAt
+    ScheduleDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        sensorId:
+          type: string
+          format: uuid
+        modelType:
+          type: string
+          enum:
+          - GRU
+          - TRANSFORMER
+        cronExpression:
+          type: string
+        active:
+          type: boolean
+      required:
+      - sensorId
+      - modelType
+      - cronExpression
+      - active
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

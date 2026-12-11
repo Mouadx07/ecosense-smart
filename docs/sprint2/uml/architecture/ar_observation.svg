@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="537px" preserveAspectRatio="none" style="width:701px;height:537px;" version="1.1" viewBox="0 0 701 537" width="701px" zoomAndPan="magnify"><defs/><g><!--entity ctrl--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="146" x="244" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="55" x="254" y="29.625">controller</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="126" x="254" y="44.1445">ObservationController</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="254" y="58.6641">DataImportController</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="97" x="254" y="73.1836">SensorController</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="254" y="87.7031">VariableController</text><!--entity dto--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="219" x="425.5" y="8"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="435.5" y="29.625">dto</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="158" x="435.5" y="44.1445">MeasurementBatchRequest</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="134" x="435.5" y="58.6641">MeasurementResponse</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="199" x="435.5" y="73.1836">TrendResponse · WindowResponse</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="182" x="435.5" y="87.7031">ImportJobResponse · SensorDto</text><!--entity svc--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="191" x="221.5" y="161"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="43" x="231.5" y="182.625">service</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="231.5" y="197.1445">ObservationService</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="108" x="231.5" y="211.6641">DataImportService</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="231.5" y="226.1836">QualityChecker</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="171" x="231.5" y="240.7031">TrendService · SensorService</text><!--entity map--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="143" x="463.5" y="175.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="46" x="473.5" y="197.125">mapper</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="68" x="522.5" y="197.125">(MapStruct)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="473.5" y="211.6445">MeasurementMapper</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="473.5" y="226.1641">SensorMapper</text><!--entity msg--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="174" x="11" y="175.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="65" x="21" y="197.125">messaging</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="21" y="211.6445">ObservationEventPublisher</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="149" x="21" y="226.1641">ObservationIngestedEvent</text><!--entity repo--><rect fill="#FFFFFF" height="92.5977" style="stroke: #333333; stroke-width: 1.5;" width="231" x="201.5" y="314"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="60" x="211.5" y="335.625">repository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="274.5" y="335.625">(Spring Data JPA)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="211.5" y="350.1445">MeasurementRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="211" x="211.5" y="364.6641">SensorRepository · StationRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="108" x="211.5" y="379.1836">VariableRepository</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="211.5" y="393.7031">ImportJobRepository</text><!--entity ent--><rect fill="#FFFFFF" height="63.5586" style="stroke: #333333; stroke-width: 1.5;" width="222" x="468" y="328.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="32" x="478" y="350.125">entity</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="185" x="478" y="364.6445">Station · Sensor · SensorVariable</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="202" x="478" y="379.1641">Variable · Measurement · ImportJob</text><!--entity cfg--><rect fill="#FFFFFF" height="78.0781" style="stroke: #333333; stroke-width: 1.5;" width="184" x="6" y="15.5"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="105" x="16" y="37.125">config / exception</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="164" x="16" y="51.6445">SecurityConfig · KafkaConfig</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="16" y="66.1641">OpenApiConfig</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="137" x="16" y="80.6836">GlobalExceptionHandler</text><!--entity db--><path d="M263.5,477 C263.5,467 317,467 317,467 C317,467 370.5,467 370.5,477 L370.5,515.0391 C370.5,525.0391 317,525.0391 317,525.0391 C317,525.0391 263.5,525.0391 263.5,515.0391 L263.5,477 " fill="#FFFFFF" style="stroke: #333333; stroke-width: 1.5;"/><path d="M263.5,477 C263.5,487 317,487 317,487 C317,487 370.5,487 370.5,477 " fill="none" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="68" x="273.5" y="502.625">PostgreSQL</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="87" x="273.5" y="517.1445">+ TimescaleDB</text><!--entity k--><path d="M33,341 L161,341 C166,341 166,360.5195 166,360.5195 C166,360.5195 166,380.0391 161,380.0391 L33,380.0391 C28,380.0391 28,360.5195 28,360.5195 C28,360.5195 28,341 33,341 " fill="#F0F0F0" style="stroke: #333333; stroke-width: 1.5;"/><path d="M161,341 C156,341 156,360.5195 156,360.5195 C156,380.0391 161,380.0391 161,380.0391 " fill="none" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="33" y="357.625">Kafka</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="118" x="33" y="372.1445">observation.ingested</text><!--link ctrl to svc--><path d="M317,101.21 C317,118.36 317,137.95 317,155.55 " fill="none" id="ctrl-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="317,160.94,321,151.94,317,155.94,313,151.94,317,160.94" style="stroke: #333333; stroke-width: 1.0;"/><!--link ctrl to dto--><path d="M390.23,54.5 C400.19,54.5 410.14,54.5 420.09,54.5 " fill="none" id="ctrl-dto" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="425.29,54.5,416.29,50.5,420.29,54.5,416.29,58.5,425.29,54.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to map--><path d="M412.8,207.5 C427.95,207.5 443.11,207.5 458.26,207.5 " fill="none" id="svc-map" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="463.4,207.5,454.4,203.5,458.4,207.5,454.4,211.5,463.4,207.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link dto to map--><path d="M535,106.33 C535,129.18 535,155.4 535,175.28 " fill="none" id="dto-map" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="535,101.21,531,110.21,535,106.21,539,110.21,535,101.21" style="stroke: #333333; stroke-width: 1.0;"/><!--link svc to repo--><path d="M317,254.21 C317,271.36 317,290.95 317,308.55 " fill="none" id="svc-repo" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="317,313.94,321,304.94,317,308.94,313,304.94,317,313.94" style="stroke: #333333; stroke-width: 1.0;"/><!--link repo to ent--><path d="M432.65,360.5 C442.63,360.5 452.61,360.5 462.59,360.5 " fill="none" id="repo-ent" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="467.81,360.5,458.81,356.5,462.81,360.5,458.81,364.5,467.81,360.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link map to ent--><path d="M544.12,239.79 C551.2,264.08 561.02,297.81 568.44,323.28 " fill="none" id="map-ent" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="569.89,328.25,571.21,318.49,568.49,323.45,563.53,320.73,569.89,328.25" style="stroke: #333333; stroke-width: 1.0;"/><!--link repo to db--><path d="M317,407.07 C317,425 317,445.22 317,461.73 " fill="none" id="repo-db" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="317,466.74,321,457.74,317,461.74,313,457.74,317,466.74" style="stroke: #333333; stroke-width: 1.0;"/><!--link msg to svc--><path d="M190.32,207.5 C200.64,207.5 210.96,207.5 221.28,207.5 " fill="none" id="msg-svc" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="185.26,207.5,194.26,211.5,190.26,207.5,194.26,203.5,185.26,207.5" style="stroke: #333333; stroke-width: 1.0;"/><!--link msg to k--><path d="M97.79,239.79 C97.6,268.18 97.33,309.44 97.16,335.36 " fill="none" id="msg-k" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="97.12,340.64,101.1714,331.663,97.1486,335.6401,93.1715,331.6173,97.12,340.64" style="stroke: #333333; stroke-width: 1.0;"/><!--link cfg to msg--><!--
+@startuml ar_observation
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>controller</b>\nObservationController\nDataImportController\nSensorController\nVariableController" as ctrl
+rectangle "<b>dto</b>\nMeasurementBatchRequest\nMeasurementResponse\nTrendResponse · WindowResponse\nImportJobResponse · SensorDto" as dto
+rectangle "<b>service</b>\nObservationService\nDataImportService\nQualityChecker\nTrendService · SensorService" as svc
+rectangle "<b>mapper</b> (MapStruct)\nMeasurementMapper\nSensorMapper" as map
+rectangle "<b>messaging</b>\nObservationEventPublisher\nObservationIngestedEvent" as msg
+rectangle "<b>repository</b> (Spring Data JPA)\nMeasurementRepository\nSensorRepository · StationRepository\nVariableRepository\nImportJobRepository" as repo
+rectangle "<b>entity</b>\nStation · Sensor · SensorVariable\nVariable · Measurement · ImportJob" as ent
+rectangle "<b>config / exception</b>\nSecurityConfig · KafkaConfig\nOpenApiConfig\nGlobalExceptionHandler" as cfg
+database "PostgreSQL\n+ TimescaleDB" as db
+queue "Kafka\nobservation.ingested" as k
+ctrl -down-> svc
+ctrl -right-> dto
+svc -right-> map
+map .up.> dto
+svc -down-> repo
+repo -right-> ent
+map .down.> ent
+repo -down-> db
+svc -left-> msg
+msg -down-> k
+cfg -[hidden]down- msg
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

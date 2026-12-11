@@ -1,0 +1,29 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|L{1.0cm}|L{3.7cm}|Y|L{2.3cm}|L{2.4cm}|L{1.3cm}|L{1.2cm}|}
+\hline
+\en \textbf{Méth.} & \textbf{Endpoint} & \textbf{Description} & \textbf{DTO requête} & \textbf{DTO réponse} & \textbf{Codes} & \textbf{Rôle} \\ \hline
+\endhead
+\texttt{POST} & \texttt{/\allowbreak{}predict} & Prévision multivariée à +1 h, +6 h et +24 h & Predict\allowbreak{}Request & Predict\allowbreak{}Response & 200, 404, 422 & \texttt{interne} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}models} & Lister les modèles chargés & -- & List\textless{}Model\allowbreak{}Metadata\textgreater{} & 200 & \texttt{interne} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}models/\allowbreak{}\{dataset\}/\allowbreak{}\{model\_type\}} & Métadonnées d'un modèle & -- & Model\allowbreak{}Metadata & 200, 404 & \texttt{interne} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}health} & État de santé (Consul) & -- & Health\allowbreak{}Response & 200, 503 & \texttt{interne} \\ \hline
+\texttt{GET} & \texttt{/\allowbreak{}metrics} & Métriques Prometheus & -- & text/\allowbreak{}plain & 200 & \texttt{interne} \\ \hline
+\caption{Catalogue des API REST de ai-inference.}\label{tab:api-ai}
+\end{xltabular}
+}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\en \textbf{DTO} & \textbf{Champs (? = optionnel)} \\ \hline
+\endhead
+\texttt{Predict\allowbreak{}Request} & \texttt{dataset}~: enum, \texttt{model\_type}~: enum, \texttt{rows}~: float[][], \texttt{timestamps}~: Instant[] \\ \hline
+\texttt{Predict\allowbreak{}Response} & \texttt{dataset}~: String, \texttt{model\_type}~: String, \texttt{model\_version}~: String, \texttt{horizons}~: int[], \texttt{variables}~: String[], \texttt{values}~: float[][], \texttt{intervals}~: IntervalDto[], \texttt{exceedance\_probability}?~: double, \texttt{latency\_ms}~: double \\ \hline
+\texttt{Interval\allowbreak{}Dto} & \texttt{horizon}~: int, \texttt{variable}~: String, \texttt{lower}~: double, \texttt{upper}~: double, \texttt{coverage}~: double \\ \hline
+\texttt{Model\allowbreak{}Metadata} & \texttt{dataset}~: String, \texttt{model\_type}~: String, \texttt{version}~: String, \texttt{variables}~: String[], \texttt{target}~: String, \texttt{window\_size}~: int, \texttt{input\_rows\_required}~: int, \texttt{horizons}~: int[], \texttt{threshold\_p90}~: double, \texttt{tau\_regression}~: double, \texttt{tau\_probability}?~: double, \texttt{residual\_sigma\_1h}~: double, \texttt{conformal\_q}~: object, \texttt{test\_metrics}~: object, \texttt{trained\_at}~: Instant \\ \hline
+\texttt{Health\allowbreak{}Response} & \texttt{status}~: enum, \texttt{models\_loaded}~: int \\ \hline
+\caption{DTO de ai-inference.}\label{tab:dto-ai}
+\end{xltabular}
+}

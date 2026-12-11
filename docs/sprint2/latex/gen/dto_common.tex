@@ -1,0 +1,11 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\en \textbf{DTO} & \textbf{Champs (? = optionnel)} \\ \hline
+\endhead
+\texttt{Error\allowbreak{}Response} & \texttt{timestamp}~: Instant, \texttt{status}~: int, \texttt{error}~: String, \texttt{message}~: String, \texttt{path}~: String, \texttt{traceId}?~: String \\ \hline
+\texttt{Measurement\allowbreak{}Value\allowbreak{}Event} & \texttt{variableCode}~: String, \texttt{value}?~: double, \texttt{quality}~: enum \\ \hline
+\caption{DTO d'erreur commun et sous-structure d'événement.}\label{tab:dto-common}
+\end{xltabular}
+}

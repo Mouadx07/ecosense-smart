@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="637px" preserveAspectRatio="none" style="width:703px;height:637px;" version="1.1" viewBox="0 0 703 637" width="703px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="286" x="212" y="11.625">Base observation_db (PostgreSQL + TimescaleDB)</text><!--class station--><rect fill="#FFFFFF" height="142.1563" id="station" style="stroke: #333333; stroke-width: 1.5;" width="205" x="267.5" y="22.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="38" x="351" y="39.1445">station</text><line style="stroke: #333333; stroke-width: 1.5;" x1="268.5" x2="471.5" y1="47.0391" y2="47.0391"/><ellipse cx="278.5" cy="59.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="286.5" y="62.6641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="268.5" x2="471.5" y1="69.5586" y2="69.5586"/><ellipse cx="278.5" cy="82.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="180" x="286.5" y="85.1836">code : VARCHAR(32) «UNIQUE»</text><ellipse cx="278.5" cy="96.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="128" x="286.5" y="99.7031">name : VARCHAR(100)</text><ellipse cx="278.5" cy="111.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="286.5" y="114.2227">dataset : VARCHAR(20)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="167" x="286.5" y="128.7422">latitude : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="177" x="286.5" y="143.2617">longitude : DOUBLE PRECISION</text><ellipse cx="278.5" cy="154.916" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="286.5" y="157.7813">active : BOOLEAN</text><!--class sensor--><rect fill="#FFFFFF" height="127.6367" id="sensor" style="stroke: #333333; stroke-width: 1.5;" width="205" x="267.5" y="246.0195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="38" x="351" y="262.6445">sensor</text><line style="stroke: #333333; stroke-width: 1.5;" x1="268.5" x2="471.5" y1="270.5391" y2="270.5391"/><ellipse cx="278.5" cy="283.2988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="286.5" y="286.1641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="268.5" x2="471.5" y1="293.0586" y2="293.0586"/><ellipse cx="278.5" cy="305.8184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="124" x="286.5" y="308.6836">station_id : UUID «FK»</text><ellipse cx="278.5" cy="320.3379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="180" x="286.5" y="323.2031">code : VARCHAR(32) «UNIQUE»</text><ellipse cx="278.5" cy="334.8574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="128" x="286.5" y="337.7227">name : VARCHAR(100)</text><ellipse cx="278.5" cy="349.377" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="286.5" y="352.2422">status : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="160" x="286.5" y="366.7617">installed_at : TIMESTAMPTZ</text><!--class variable--><rect fill="#FFFFFF" height="142.1563" id="variable" style="stroke: #333333; stroke-width: 1.5;" width="226" x="6" y="239.0195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="46" x="96" y="255.6445">variable</text><line style="stroke: #333333; stroke-width: 1.5;" x1="7" x2="231" y1="263.5391" y2="263.5391"/><ellipse cx="17" cy="276.2988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="25" y="279.1641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="7" x2="231" y1="286.0586" y2="286.0586"/><ellipse cx="17" cy="298.8184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="178" x="25" y="301.6836">code : VARCHAR(16) «UNIQUE»</text><ellipse cx="17" cy="313.3379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="25" y="316.2031">label : VARCHAR(100)</text><ellipse cx="17" cy="327.8574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="108" x="25" y="330.7227">unit : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="178" x="25" y="345.2422">min_valid : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="182" x="25" y="359.7617">max_valid : DOUBLE PRECISION</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="201" x="25" y="374.2813">missing_code : DOUBLE PRECISION</text><!--class sv--><rect fill="#FFFFFF" height="84.0781" id="sv" style="stroke: #333333; stroke-width: 1.5;" width="179" x="46.5" y="499.0195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="91.5" y="515.6445">sensor_variable</text><line style="stroke: #333333; stroke-width: 1.5;" x1="47.5" x2="224.5" y1="523.5391" y2="523.5391"/><ellipse cx="57.5" cy="536.2988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="146" x="65.5" y="539.1641">sensor_id : UUID «PK, FK»</text><ellipse cx="57.5" cy="550.8184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="65.5" y="553.6836">variable_id : UUID «PK, FK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="47.5" x2="224.5" y1="560.5781" y2="560.5781"/><ellipse cx="57.5" cy="573.3379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="114" x="65.5" y="576.2031">position : SMALLINT</text><!--class m--><rect fill="#FFFFFF" height="171.1953" id="m" style="stroke: #333333; stroke-width: 1.5;" width="186" x="277" y="455.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="79" x="330.5" y="472.1445">measurement</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="93" x="323.5" y="486.6641">&lt;&lt;hypertable&gt;&gt;</text><line style="stroke: #333333; stroke-width: 1.5;" x1="278" x2="462" y1="494.5586" y2="494.5586"/><ellipse cx="288" cy="507.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="155" x="296" y="510.1836">time : TIMESTAMPTZ «PK»</text><ellipse cx="288" cy="521.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="146" x="296" y="524.7031">sensor_id : UUID «PK, FK»</text><ellipse cx="288" cy="536.3574" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="296" y="539.2227">variable_id : UUID «PK, FK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="278" x2="462" y1="546.1172" y2="546.1172"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="296" y="561.7422">value : DOUBLE PRECISION</text><ellipse cx="288" cy="573.3965" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="296" y="576.2617">quality : VARCHAR(16)</text><ellipse cx="288" cy="587.916" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="126" x="296" y="590.7813">source : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="145" x="296" y="605.3008">import_job_id : UUID «FK»</text><ellipse cx="288" cy="616.9551" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="161" x="296" y="619.8203">ingested_at : TIMESTAMPTZ</text><!--class job--><rect fill="#FFFFFF" height="171.1953" id="job" style="stroke: #333333; stroke-width: 1.5;" width="184" x="508" y="224.5195"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="59" x="570.5" y="241.1445">import_job</text><line style="stroke: #333333; stroke-width: 1.5;" x1="509" x2="691" y1="249.0391" y2="249.0391"/><ellipse cx="519" cy="261.7988" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="527" y="264.6641">id : UUID «PK»</text><line style="stroke: #333333; stroke-width: 1.0;" x1="509" x2="691" y1="271.5586" y2="271.5586"/><ellipse cx="519" cy="284.3184" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="150" x="527" y="287.1836">file_name : VARCHAR(255)</text><ellipse cx="519" cy="298.8379" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="527" y="301.7031">status : VARCHAR(16)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="118" x="527" y="316.2227">total_rows : INTEGER</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="146" x="527" y="330.7422">accepted_rows : INTEGER</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="135" x="527" y="345.2617">flagged_rows : INTEGER</text><ellipse cx="519" cy="356.916" fill="#000000" rx="3" ry="3" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="159" x="527" y="359.7813">created_by : VARCHAR(100)</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="153" x="527" y="374.3008">started_at : TIMESTAMPTZ</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="157" x="527" y="388.8203">finished_at : TIMESTAMPTZ</text><!--link station to sensor--><path d="M370,172.7095 C370,172.7095 370,237.7295 370,237.7295 " fill="none" id="station-sensor" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="376" y1="237.7295" y2="245.7295"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="364" y1="237.7295" y2="245.7295"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="370" y1="237.7295" y2="245.7295"/><line style="stroke: #333333; stroke-width: 1.0;" x1="374" x2="366" y1="235.7295" y2="235.7295"/><line style="stroke: #333333; stroke-width: 1.0;" x1="366" x2="374" y1="168.7095" y2="168.7095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="366" x2="374" y1="171.7095" y2="171.7095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="370" y1="172.7095" y2="164.7095"/><!--link sensor to sv--><path d="M272.25,382.1995 C272.25,382.1995 272.25,541.5195 272.25,541.5195 C272.25,541.5195 233.74,541.5195 233.74,541.5195 " fill="none" id="sensor-sv" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="233.74" x2="225.74" y1="541.5195" y2="547.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="233.74" x2="225.74" y1="541.5195" y2="535.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="233.74" x2="225.74" y1="541.5195" y2="541.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="235.74" x2="235.74" y1="545.5195" y2="537.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="268.25" x2="276.25" y1="378.1995" y2="378.1995"/><line style="stroke: #333333; stroke-width: 1.0;" x1="268.25" x2="276.25" y1="381.1995" y2="381.1995"/><line style="stroke: #333333; stroke-width: 1.0;" x1="272.25" x2="272.25" y1="382.1995" y2="374.1995"/><!--link variable to sv--><path d="M136,389.2095 C136,389.2095 136,490.9595 136,490.9595 " fill="none" id="variable-sv" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="136" x2="142" y1="490.9595" y2="498.9595"/><line style="stroke: #333333; stroke-width: 1.0;" x1="136" x2="130" y1="490.9595" y2="498.9595"/><line style="stroke: #333333; stroke-width: 1.0;" x1="136" x2="136" y1="490.9595" y2="498.9595"/><ellipse cx="136" cy="484.9595" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="132" x2="140" y1="385.2095" y2="385.2095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="132" x2="140" y1="388.2095" y2="388.2095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="136" x2="136" y1="389.2095" y2="381.2095"/><!--link sensor to m--><path d="M370,382.0595 C370,382.0595 370,447.2195 370,447.2195 " fill="none" id="sensor-m" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="376" y1="447.2195" y2="455.2195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="364" y1="447.2195" y2="455.2195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="370" y1="447.2195" y2="455.2195"/><ellipse cx="370" cy="441.2195" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="366" x2="374" y1="378.0595" y2="378.0595"/><line style="stroke: #333333; stroke-width: 1.0;" x1="366" x2="374" y1="381.0595" y2="381.0595"/><line style="stroke: #333333; stroke-width: 1.0;" x1="370" x2="370" y1="382.0595" y2="374.0595"/><!--link variable to m--><path d="M240.02,377.5195 C240.02,377.5195 323.5,377.5195 323.5,377.5195 C323.5,377.5195 323.5,447.4395 323.5,447.4395 " fill="none" id="variable-m" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="323.5" x2="329.5" y1="447.4395" y2="455.4395"/><line style="stroke: #333333; stroke-width: 1.0;" x1="323.5" x2="317.5" y1="447.4395" y2="455.4395"/><line style="stroke: #333333; stroke-width: 1.0;" x1="323.5" x2="323.5" y1="447.4395" y2="455.4395"/><ellipse cx="323.5" cy="441.4395" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="236.02" x2="236.02" y1="381.5195" y2="373.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="239.02" x2="239.02" y1="381.5195" y2="373.5195"/><line style="stroke: #333333; stroke-width: 1.0;" x1="240.02" x2="232.02" y1="377.5195" y2="377.5195"/><!--link job to m--><path d="M499.98,388.5195 C499.98,388.5195 416.5,388.5195 416.5,388.5195 C416.5,388.5195 416.5,447.4095 416.5,447.4095 " fill="none" id="job-m" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="416.5" x2="422.5" y1="447.4095" y2="455.4095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="416.5" x2="410.5" y1="447.4095" y2="455.4095"/><line style="stroke: #333333; stroke-width: 1.0;" x1="416.5" x2="416.5" y1="447.4095" y2="455.4095"/><ellipse cx="416.5" cy="441.4095" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="496.98" x2="507.98" y1="388.5195" y2="388.5195"/><ellipse cx="496.98" cy="388.5195" fill="none" rx="4" ry="4" style="stroke: #333333; stroke-width: 1.0;"/><line style="stroke: #333333; stroke-width: 1.0;" x1="503.98" x2="503.98" y1="384.5195" y2="392.5195"/><!--
+@startuml dm_observation
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam queue {
+  BackgroundColor #F0F0F0
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam linetype ortho
+title Base observation_db (PostgreSQL + TimescaleDB)
+entity "station" as station {
+  * id : UUID <<PK>>
+  - -
+  * code : VARCHAR(32) <<UNIQUE>>
+  * name : VARCHAR(100)
+  * dataset : VARCHAR(20)
+  latitude : DOUBLE PRECISION
+  longitude : DOUBLE PRECISION
+  * active : BOOLEAN
+}
+entity "sensor" as sensor {
+  * id : UUID <<PK>>
+  - -
+  * station_id : UUID <<FK>>
+  * code : VARCHAR(32) <<UNIQUE>>
+  * name : VARCHAR(100)
+  * status : VARCHAR(16)
+  installed_at : TIMESTAMPTZ
+}
+entity "variable" as variable {
+  * id : UUID <<PK>>
+  - -
+  * code : VARCHAR(16) <<UNIQUE>>
+  * label : VARCHAR(100)
+  * unit : VARCHAR(16)
+  min_valid : DOUBLE PRECISION
+  max_valid : DOUBLE PRECISION
+  missing_code : DOUBLE PRECISION
+}
+entity "sensor_variable" as sv {
+  * sensor_id : UUID <<PK, FK>>
+  * variable_id : UUID <<PK, FK>>
+  - -
+  * position : SMALLINT
+}
+entity "measurement\n<<hypertable>>" as m {
+  * time : TIMESTAMPTZ <<PK>>
+  * sensor_id : UUID <<PK, FK>>
+  * variable_id : UUID <<PK, FK>>
+  - -
+  value : DOUBLE PRECISION
+  * quality : VARCHAR(16)
+  * source : VARCHAR(16)
+  import_job_id : UUID <<FK>>
+  * ingested_at : TIMESTAMPTZ
+}
+entity "import_job" as job {
+  * id : UUID <<PK>>
+  - -
+  * file_name : VARCHAR(255)
+  * status : VARCHAR(16)
+  total_rows : INTEGER
+  accepted_rows : INTEGER
+  flagged_rows : INTEGER
+  * created_by : VARCHAR(100)
+  started_at : TIMESTAMPTZ
+  finished_at : TIMESTAMPTZ
+}
+station ||- -|{ sensor
+sensor ||- -|{ sv
+variable ||- -o{ sv
+sensor ||- -o{ m
+variable ||- -o{ m
+job |o- -o{ m
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1045
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

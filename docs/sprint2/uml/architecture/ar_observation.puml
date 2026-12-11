@@ -1,0 +1,27 @@
+@startuml ar_observation
+!include ../common.iuml
+skinparam rectangle {
+  FontStyle plain
+}
+rectangle "<b>controller</b>\nObservationController\nDataImportController\nSensorController\nVariableController" as ctrl
+rectangle "<b>dto</b>\nMeasurementBatchRequest\nMeasurementResponse\nTrendResponse · WindowResponse\nImportJobResponse · SensorDto" as dto
+rectangle "<b>service</b>\nObservationService\nDataImportService\nQualityChecker\nTrendService · SensorService" as svc
+rectangle "<b>mapper</b> (MapStruct)\nMeasurementMapper\nSensorMapper" as map
+rectangle "<b>messaging</b>\nObservationEventPublisher\nObservationIngestedEvent" as msg
+rectangle "<b>repository</b> (Spring Data JPA)\nMeasurementRepository\nSensorRepository · StationRepository\nVariableRepository\nImportJobRepository" as repo
+rectangle "<b>entity</b>\nStation · Sensor · SensorVariable\nVariable · Measurement · ImportJob" as ent
+rectangle "<b>config / exception</b>\nSecurityConfig · KafkaConfig\nOpenApiConfig\nGlobalExceptionHandler" as cfg
+database "PostgreSQL\n+ TimescaleDB" as db
+queue "Kafka\nobservation.ingested" as k
+ctrl -down-> svc
+ctrl -right-> dto
+svc -right-> map
+map .up.> dto
+svc -down-> repo
+repo -right-> ent
+map .down.> ent
+repo -down-> db
+svc -left-> msg
+msg -down-> k
+cfg -[hidden]down- msg
+@enduml

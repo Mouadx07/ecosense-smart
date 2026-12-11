@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="468px" preserveAspectRatio="none" style="width:706px;height:468px;" version="1.1" viewBox="0 0 706 468" width="706px" zoomAndPan="magnify"><defs/><g><!--cluster ai-inference--><rect fill="#FFFFFF" height="378" style="stroke: #333333; stroke-width: 1.5;" width="537" x="158" y="24"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="71" x="391" y="37.625">ai-inference</text><ellipse cx="272.5539" cy="74.1108" fill="#FFFFFF" rx="73.5539" ry="17.1108" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="212.0539" y="77.8705">Obtenir une prévision</text><ellipse cx="581.4232" cy="309.0868" fill="#FFFFFF" rx="92.9232" ry="23.0868" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="130" x="516.4232" y="306.226">Valider la fenêtre brute</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="118" x="522.4232" y="320.7456">(lignes, horodatages)</text><ellipse cx="581.6319" cy="227.7699" fill="#FFFFFF" rx="97.6319" ry="22.7699" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="523.6319" y="223.1681">Préparer les entrées</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="139" x="512.1319" y="237.6876">comme à l'entraînement</text><ellipse cx="581.6498" cy="146.8081" fill="#FFFFFF" rx="72.1498" ry="22.3081" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="529.6498" y="145.1002">Calculer intervalle</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="74" x="544.6498" y="159.6198">et probabilité</text><ellipse cx="581.7387" cy="72.8477" fill="#FFFFFF" rx="67.2387" ry="15.8477" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="528.7387" y="76.6075">Mesurer la latence</text><ellipse cx="272.2726" cy="145.7545" fill="#FFFFFF" rx="86.7726" ry="19.7545" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="151" x="196.7726" y="149.5143">Lister les modèles chargés</text><ellipse cx="272.4454" cy="223.0891" fill="#FFFFFF" rx="98.4454" ry="22.0891" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="195.4454" y="222.8289">Consulter les métadonnées</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="237.4454" y="237.3484">d'un modèle</text><ellipse cx="272.2762" cy="297.9552" fill="#FFFFFF" rx="75.2762" ry="17.4552" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="209.7762" y="301.715">Vérifier l'état de santé</text><ellipse cx="272.2762" cy="367.9552" fill="#FFFFFF" rx="75.2762" ry="17.4552" style="stroke: #333333; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="209.7762" y="371.715">Exposer les métriques</text><!--entity PS--><ellipse cx="58.5" cy="124.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M58.5,132.5195 L58.5,159.5195 M45.5,140.5195 L71.5,140.5195 M58.5,159.5195 L45.5,174.5195 M58.5,159.5195 L71.5,174.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="6" y="189.1445">prediction-service</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="27.5" y="111.625">«système»</text><!--entity C--><ellipse cx="58.5" cy="263.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M58.5,271.5195 L58.5,298.5195 M45.5,279.5195 L71.5,279.5195 M58.5,298.5195 L45.5,313.5195 M58.5,298.5195 L71.5,313.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="39" x="39" y="328.1445">Consul</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="27.5" y="250.625">«système»</text><!--entity P--><ellipse cx="58.5" cy="390.5195" fill="#FFFFFF" rx="8" ry="8" style="stroke: #333333; stroke-width: 2.0;"/><path d="M58.5,398.5195 L58.5,425.5195 M45.5,406.5195 L71.5,406.5195 M58.5,425.5195 L45.5,440.5195 M58.5,425.5195 L71.5,440.5195 " fill="none" style="stroke: #333333; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="69" x="24" y="455.1445">Prometheus</text><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="62" x="27.5" y="377.625">«système»</text><!--link PS to I1--><path d="M111.23,122.97 C123.8,117.74 137.29,112.43 150,108 C171.64,100.46 195.88,93.41 216.99,87.7 " fill="none" id="PS-I1" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="222,86.35,212.2696,84.8273,217.1719,87.6499,214.3494,92.5522,222,86.35" style="stroke: #333333; stroke-width: 1.0;"/><!--link PS to I5--><path d="M111.09,146 C131.92,146 156.58,146 180.25,146 " fill="none" id="PS-I5" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="185.29,146,176.29,142,180.29,146,176.29,150,185.29,146" style="stroke: #333333; stroke-width: 1.0;"/><!--link PS to I6--><path d="M111.42,167.95 C123.98,173.06 137.42,178.36 150,183 C169.21,190.08 190.34,197.25 209.52,203.52 " fill="none" id="PS-I6" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="214.35,205.1,207.0409,198.4987,209.5981,203.5446,204.5522,206.1018,214.35,205.1" style="stroke: #333333; stroke-width: 1.0;"/><!--link C to I7--><path d="M89.87,286.86 C116.94,288.52 157.72,291.02 193.79,293.23 " fill="none" id="C-I7" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="199.08,293.56,190.3495,289.0017,194.0899,293.2454,189.8462,296.9859,199.08,293.56" style="stroke: #333333; stroke-width: 1.0;"/><!--link P to I8--><path d="M93.09,405.03 C124.6,398.49 172.46,388.55 210.68,380.62 " fill="none" id="P-I8" style="stroke: #333333; stroke-width: 1.0;"/><polygon fill="#333333" points="215.77,379.57,206.146,377.4773,210.8738,380.5835,207.7676,385.3113,215.77,379.57" style="stroke: #333333; stroke-width: 1.0;"/><!--link I1 to I2--><path d="M330.73,84.53 C345.37,89.57 360.05,97.02 371,108 C399.87,136.97 378.22,161.03 401,195 C428.36,235.8 442.42,241.84 484,268 C496.01,275.55 509.65,282.31 522.81,288.05 " fill="none" id="I1-I2" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="527.64,290.12,520.9434,282.8981,523.0443,288.1504,517.792,290.2513,527.64,290.12" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="402" y="191.6563">«include»</text><!--link I1 to I3--><path d="M323.07,86.52 C339.07,91.78 356.42,98.85 371,108 C386.97,118.02 386.1,126.45 401,138 C434.86,164.24 445.76,167.69 484,187 C497.29,193.71 511.93,200.31 525.7,206.2 " fill="none" id="I1-I3" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="530.34,208.16,523.6244,200.9558,525.7391,206.2025,520.4924,208.3172,530.34,208.16" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="402" y="134.6563">«include»</text><!--link I1 to I4--><path d="M346.25,73.76 C395.44,73.6 460.09,73.39 509.01,73.23 " fill="none" id="I1-I4" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="514.29,73.22,505.2786,69.2457,509.29,73.2343,505.3015,77.2457,514.29,73.22" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="402" y="70.6563">«include»</text><!--link I1 to I9--><path d="M324.54,86.14 C377.83,98.81 461.45,118.69 518.51,132.26 " fill="none" id="I1-I9" style="stroke: #333333; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#333333" points="523.6,133.47,515.7681,127.4983,518.7354,132.3145,513.9192,135.2818,523.6,133.47" style="stroke: #333333; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="51" x="402" y="103.6563">«include»</text><!--
+@startuml uc_ai
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  StereotypeFontSize 10
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #555555
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #333333
+  LifeLineBorderColor #888888
+  BoxBackgroundColor #F5F5F5
+  BoxBorderColor #999999
+  GroupBackgroundColor #EEEEEE
+  GroupBorderColor #777777
+  DividerBackgroundColor #EEEEEE
+}
+skinparam QueueBackgroundColor #F0F0F0
+skinparam QueueBorderColor #333333
+skinparam sequenceFootbox hide
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+hide circle
+skinparam folder {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+left to right direction
+actor "prediction-service" as PS <<système>>
+actor "Consul" as C <<système>>
+actor "Prometheus" as P <<système>>
+rectangle "ai-inference" {
+  usecase "Obtenir une prévision" as I1
+  usecase "Valider la fenêtre brute\n(lignes, horodatages)" as I2
+  usecase "Préparer les entrées\ncomme à l'entraînement" as I3
+  usecase "Calculer intervalle\net probabilité" as I9
+  usecase "Mesurer la latence" as I4
+  usecase "Lister les modèles chargés" as I5
+  usecase "Consulter les métadonnées\nd'un modèle" as I6
+  usecase "Vérifier l'état de santé" as I7
+  usecase "Exposer les métriques" as I8
+}
+PS - -> I1
+PS - -> I5
+PS - -> I6
+C - -> I7
+P - -> I8
+I1 ..> I2 : <<include>>
+I1 ..> I3 : <<include>>
+I1 ..> I4 : <<include>>
+I1 ..> I9 : <<include>>
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v1523
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

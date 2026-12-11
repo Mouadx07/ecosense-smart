@@ -1,0 +1,13 @@
+{\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|L{2.4cm}|L{2.2cm}|L{2.1cm}|L{2.7cm}|L{2.1cm}|Y|}
+\hline
+\en \textbf{Topic} & \textbf{Message} & \textbf{Producteur} & \textbf{Consommateurs (groupe)} & \textbf{Clé, partitions, rétention} & \textbf{Champs} \\ \hline
+\endhead
+\texttt{observation.\allowbreak{}ingested} & Observation\allowbreak{}Ingested\allowbreak{}Event & observation-service & environment-alert-service (groupe alert-service); prediction-service (groupe prediction-service) & \texttt{sensorId}, 3 partitions, 7 jours & \texttt{eventId}, \texttt{occurredAt}, \texttt{sensorId}, \texttt{stationCode}, \texttt{timestamp}, \texttt{values} \\ \hline
+\texttt{prediction.\allowbreak{}created} & Prediction\allowbreak{}Created\allowbreak{}Event & prediction-service & environment-alert-service (groupe alert-service) & \texttt{sensorId}, 3 partitions, 7 jours & \texttt{eventId}, \texttt{occurredAt}, \texttt{predictionId}, \texttt{sensorId}, \texttt{modelType}, \texttt{modelVersion}, \texttt{exceedanceProbability}, \texttt{residualSigma1h}, \texttt{values} \\ \hline
+\texttt{alert.\allowbreak{}raised} & Alert\allowbreak{}Raised\allowbreak{}Event & environment-alert-service & assistant-service (optionnel) & \texttt{sensorId}, 3 partitions, 30 jours & \texttt{eventId}, \texttt{occurredAt}, \texttt{alertId}, \texttt{sensorId}, \texttt{variableCode}, \texttt{type}, \texttt{severity}, \texttt{source}, \texttt{value}, \texttt{thresholdValue}, \texttt{residual} \\ \hline
+\caption{Catalogue des événements métiers (topics Kafka).}\label{tab:events}
+\end{xltabular}
+}

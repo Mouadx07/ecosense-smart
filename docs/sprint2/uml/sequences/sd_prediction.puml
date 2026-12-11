@@ -1,0 +1,59 @@
+@startuml sd_prediction
+!include ../common.iuml
+skinparam maxMessageSize 130
+skinparam ParticipantPadding 2
+skinparam BoxPadding 2
+autonumber "<b>0."
+actor "Analyste" as A
+participant "Frontend" as FE
+participant "api-gateway" as GW
+box "prediction-service" #F7F7F7
+participant "Prediction\nController" as PC
+participant "Prediction\nService" as PS
+participant "Observation\nClient (Feign)" as OCl
+participant "Inference\nClient (Feign)" as ICl
+participant "Prediction\nRepository" as PR
+participant "PredictionEvent\nPublisher" as PUB
+end box
+participant "observation-\nservice" as OBS
+participant "ai-inference" as AI
+queue "Kafka" as K
+
+A -> FE : choisir capteur et modèle
+FE -> GW : POST /api/predictions (JWT)
+GW -> PC : PredictionCreateRequest
+activate PC
+PC -> PS : requestPrediction(dto, user)
+activate PS
+PS -> PR : save(request PENDING)
+PS -> OCl : getWindow(sensorId, W + 6)
+OCl -> OBS : GET /api/observations/window?sensorId&size=W+6
+OBS --> OCl : WindowResponse (valeurs brutes, null si manquant)
+alt plus de 30 % de valeurs manquantes
+  PS -> PR : request.fail("données insuffisantes")
+  PS --> PC : InsufficientDataException
+  PC --> GW : 422 Unprocessable Entity
+else fenêtre exploitable
+  PS -> ICl : predict(PredictRequest)
+  note right of ICl : @CircuitBreaker, @Retry\ntimeout 2 s
+  ICl -> AI : POST /predict
+  alt ai-inference indisponible ou circuit ouvert
+    ICl --> PS : fallback()
+    PS -> PR : request.fail("prévision indisponible")
+    PS --> PC : InferenceUnavailableException
+    PC --> GW : 503 Service Unavailable
+  else réponse reçue
+    AI --> ICl : PredictResponse (3 × F, intervalles,\nprobabilité, latencyMs)
+    ICl --> PS : PredictResponse
+    PS -> PR : save(prediction + predictedValues + bornes)
+    PS -> PUB : publish(PredictionCreatedEvent)
+    PUB -> K : send("prediction.created", key = sensorId)
+    PS --> PC : PredictionResponse
+    deactivate PS
+    PC --> GW : 201 Created
+    deactivate PC
+    GW --> FE : 201 Created (PredictionResponse)
+    FE --> A : afficher les courbes +1 h, +6 h, +24 h
+  end
+end
+@enduml

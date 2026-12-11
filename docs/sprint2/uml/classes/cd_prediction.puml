@@ -1,0 +1,78 @@
+@startuml cd_prediction
+!include ../common.iuml
+skinparam linetype ortho
+class PredictionRequest <<Entity>> {
+  - id : UUID
+  - sensorId : UUID
+  - dataset : DatasetType
+  - modelType : ModelType
+  - trigger : TriggerType
+  - requestedBy : String
+  - requestedAt : Instant
+  - status : PredictionStatus
+  - errorMessage : String
+  + complete(p : Prediction) : void
+  + fail(reason : String) : void
+}
+class Prediction <<Entity>> {
+  - id : UUID
+  - modelVersion : String
+  - windowStart : Instant
+  - windowEnd : Instant
+  - latencyMs : double
+  - exceedanceProbability : Double
+  - createdAt : Instant
+}
+class PredictedValue <<Entity>> {
+  - id : Long
+  - horizonHours : int
+  - targetTime : Instant
+  - variableCode : String
+  - value : double
+  - lowerBound : Double
+  - upperBound : Double
+}
+class ForecastEvaluation <<Entity>> {
+  - id : Long
+  - observedValue : double
+  - absoluteError : double
+  - evaluatedAt : Instant
+}
+class PredictionSchedule <<Entity>> {
+  - id : UUID
+  - sensorId : UUID
+  - modelType : ModelType
+  - cronExpression : String
+  - active : boolean
+  - createdBy : String
+}
+class ProcessedEvent <<Entity>> {
+  - eventId : UUID
+  - processedAt : Instant
+}
+enum ModelType <<enumeration>> {
+  GRU
+  TRANSFORMER
+  TRANSFORMER_MT
+}
+enum TriggerType <<enumeration>> {
+  MANUAL
+  SCHEDULED
+}
+enum PredictionStatus <<enumeration>> {
+  PENDING
+  COMPLETED
+  FAILED
+}
+PredictionRequest "1" -- "0..1" Prediction : produit >
+Prediction "1" *-- "1..*" PredictedValue : contient >
+PredictedValue "1" -- "0..1" ForecastEvaluation : évaluée par >
+PredictionSchedule "1" -- "0..*" PredictionRequest : déclenche >
+PredictionRequest ..> ModelType
+PredictionRequest ..> TriggerType
+PredictionRequest ..> PredictionStatus
+note bottom of PredictedValue
+  3 horizons (+1 h, +6 h, +24 h)
+  × F variables par prévision
+end note
+@enduml

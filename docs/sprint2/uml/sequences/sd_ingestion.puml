@@ -1,0 +1,59 @@
+@startuml sd_ingestion
+!include ../common.iuml
+skinparam maxMessageSize 130
+skinparam ParticipantPadding 2
+skinparam BoxPadding 2
+autonumber "<b>0."
+participant "Simulateur" as Sim
+participant "api-gateway" as GW
+box "observation-service" #F7F7F7
+participant "Observation\nController" as OC
+participant "Observation\nService" as OS
+participant "Quality\nChecker" as QC
+participant "Sensor\nRepository" as SR
+participant "Measurement\nRepository" as MR
+participant "ObservationEvent\nPublisher" as PUB
+end box
+queue "Kafka" as K
+box "environment-alert-service" #F7F7F7
+participant "ObservationEvent\nListener" as AL
+participant "AlertEvaluation\nService" as AES
+end box
+
+Sim -> GW : POST /api/observations\n(JWT client credentials)
+GW -> GW : valider le JWT
+GW -> OC : POST /api/observations (MeasurementBatchRequest)
+activate OC
+OC -> OS : ingest(batch)
+activate OS
+OS -> SR : findByCode(sensorCode)
+SR --> OS : Optional<Sensor>
+alt capteur inconnu
+  OS --> OC : SensorNotFoundException
+  OC --> GW : 404 Not Found
+  GW --> Sim : 404 Not Found
+else capteur connu
+  loop pour chaque valeur
+    OS -> QC : check(value, variable)
+    QC --> OS : VALID | OUT_OF_RANGE | MISSING
+  end
+  OS -> MR : saveAll(measurements)
+  OS -> PUB : publish(ObservationIngestedEvent)
+  PUB -> K : send("observation.ingested", key = sensorId)
+  OS --> OC : MeasurementBatchResponse
+  deactivate OS
+  OC --> GW : 201 Created
+  deactivate OC
+  GW --> Sim : 201 Created
+end
+== Traitement asynchrone ==
+K -> AL : observation.ingested
+activate AL
+AL -> AES : evaluate(event)
+activate AES
+AES -> AES : ignorer si eventId déjà traité
+AES -> AES : appliquer les règles de seuil
+note right of AES : suite : diagramme de séquence\ndu traitement des alertes
+deactivate AES
+deactivate AL
+@enduml

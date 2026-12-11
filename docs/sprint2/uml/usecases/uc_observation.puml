@@ -1,0 +1,37 @@
+@startuml uc_observation
+!include ../common.iuml
+left to right direction
+actor "Observateur" as Obs
+actor "Analyste" as Ana
+actor "Administrateur" as Adm
+actor "Simulateur\nde capteurs" as Sim <<système>>
+actor "prediction-service" as PS <<système>>
+Ana -up-|> Obs
+Adm -up-|> Ana
+rectangle "observation-service" {
+  usecase "Consulter les mesures" as U1
+  usecase "Consulter les tendances" as U2
+  usecase "Filtrer par période\net par variable" as U3
+  usecase "Importer un fichier CSV" as U4
+  usecase "Suivre l'état d'un import" as U5
+  usecase "Gérer les stations\net les capteurs" as U6
+  usecase "Gérer les variables\net les plages valides" as U7
+  usecase "Transmettre une mesure" as U8
+  usecase "Contrôler la qualité\nd'une mesure" as U9
+  usecase "Publier\nobservation.ingested" as U10
+  usecase "Fournir une fenêtre\nde mesures" as U11
+}
+Obs --> U1
+Obs --> U2
+Ana --> U4
+Ana --> U5
+Adm --> U6
+Adm --> U7
+Sim --> U8
+PS --> U11
+U3 .> U1 : <<extend>>
+U3 .> U2 : <<extend>>
+U4 ..> U9 : <<include>>
+U8 ..> U9 : <<include>>
+U9 ..> U10 : <<include>>
+@enduml

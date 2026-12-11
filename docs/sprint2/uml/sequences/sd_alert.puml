@@ -1,0 +1,66 @@
+@startuml sd_alert
+!include ../common.iuml
+skinparam maxMessageSize 130
+skinparam ParticipantPadding 2
+skinparam BoxPadding 2
+autonumber "<b>0."
+queue "Kafka" as K
+box "environment-alert-service" #F7F7F7
+participant "PredictionEvent\nListener" as PL
+participant "ObservationEvent\nListener" as OL
+participant "AlertEvaluation\nService" as AES
+participant "ForecastSnapshot\nRepository" as FSR
+participant "Alert\nRepository" as AR
+participant "Alert\nController" as AC
+participant "Alert\nService" as AS
+participant "Sse\nBroadcaster" as SSE
+end box
+participant "Frontend" as FE
+actor "Analyste" as A
+
+== Réception d'une prévision ==
+K -> PL : prediction.created
+PL -> FSR : saveAll(snapshots par variable et horizon)
+PL -> AES : evaluateForecast(event)
+activate AES
+alt probabilité de dépassement ≥ seuil (règle EARLY_WARNING)
+  AES -> AR : save(Alert EARLY_WARNING, OPEN)
+  AES -> SSE : broadcast(alert)
+  AES -> K : send("alert.raised")
+end
+deactivate AES
+== Réception de la mesure observée ==
+K -> OL : observation.ingested
+OL -> AES : evaluate(event)
+activate AES
+AES -> FSR : find(sensorId, variable, time, horizon = 1)
+alt prévision trouvée
+  AES -> AES : résidu = |observé − prédit|\n(σ fourni avec la prévision)
+  alt résidu > k · σ (règle OUTLIER)
+    AES -> AR : save(Alert OUTLIER, OPEN)
+    AES -> SSE : broadcast(alert)
+    SSE -> FE : event: alert (SSE)
+    AES -> K : send("alert.raised")
+  end
+end
+deactivate AES
+== Acquittement par l'analyste ==
+A -> FE : acquitter l'alerte
+FE -> AC : PATCH /api/alerts/{id}/acknowledge (via Gateway)
+activate AC
+AC -> AS : acknowledge(id, user)
+activate AS
+AS -> AR : findById(id)
+alt statut différent de OPEN
+  AS --> AC : InvalidAlertStateException
+  AC --> FE : 409 Conflict
+else statut OPEN
+  AS -> AS : alert.acknowledge(user)\n(ajout dans history)
+  AS -> AR : save(alert)
+  AS -> SSE : broadcast(alert mise à jour)
+  AS --> AC : AlertResponse
+  deactivate AS
+  AC --> FE : 200 OK
+  deactivate AC
+end
+@enduml

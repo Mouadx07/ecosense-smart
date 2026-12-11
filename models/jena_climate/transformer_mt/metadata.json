@@ -1,0 +1,128 @@
+{
+  "dataset": "jena_climate",
+  "model_type": "transformer_mt",
+  "version": "3.1.1",
+  "trained_at": "2026-12-10T22:28:31+00:00",
+  "tensorflow_version": "2.21.0",
+  "keras_version": "3.15.1",
+  "selected_seed": 456,
+  "features": [
+    "p (mbar)",
+    "T (degC)",
+    "rh (%)",
+    "wv (m/s)",
+    "sh (g/kg)",
+    "rho (g/m**3)"
+  ],
+  "target": "T (degC)",
+  "input_features": [
+    "p (mbar)",
+    "T (degC)",
+    "rh (%)",
+    "wv (m/s)",
+    "sh (g/kg)",
+    "rho (g/m**3)",
+    "mask::p (mbar)",
+    "mask::T (degC)",
+    "mask::rh (%)",
+    "mask::wv (m/s)",
+    "mask::sh (g/kg)",
+    "mask::rho (g/m**3)",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "window": 48,
+  "input_rows_required": 54,
+  "horizons": [
+    1,
+    6,
+    24
+  ],
+  "mean": [
+    988.6531982421875,
+    9.110589981079102,
+    75.94293212890625,
+    2.149400472640991,
+    5.918748378753662,
+    1216.9833984375
+  ],
+  "std": [
+    8.294833183288574,
+    8.651996612548828,
+    16.5346736907959,
+    1.5300761461257935,
+    2.674029588699341,
+    40.94526672363281
+  ],
+  "ffill_limit": 6,
+  "use_mask_input": true,
+  "use_calendar": true,
+  "use_anchor": true,
+  "nonnegative": [
+    "p (mbar)",
+    "rh (%)",
+    "wv (m/s)",
+    "sh (g/kg)",
+    "rho (g/m**3)"
+  ],
+  "calibration": {
+    "method": "platt",
+    "a": 0.8340151502111469,
+    "b": -0.2619342205131851
+  },
+  "outputs": {
+    "reg": [
+      3,
+      6
+    ],
+    "cls": "P(target > threshold at +6 h), raw; apply calibrate_probability(p, meta)"
+  },
+  "hyperparameters": {
+    "window": 48,
+    "d_model": 32,
+    "heads": 2,
+    "num_blocks": 1,
+    "dropout": 0.1,
+    "lr": 0.001
+  },
+  "param_count": 11781,
+  "alert": {
+    "threshold_p90": 20.239999771118164,
+    "horizon_h": 6,
+    "max_fpr_validation": 0.05,
+    "tau_regression": 18.944805472237725,
+    "tau_probability": 0.19545882727418645,
+    "probability_source": "forecast"
+  },
+  "outlier": {
+    "sigma_residual_1h_validation": 0.7723821997642517,
+    "k": 3.0
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "q_target_by_horizon": {
+      "1": 1.1616687774658203,
+      "6": 3.2556662559509277,
+      "24": 5.09337043762207
+    }
+  },
+  "metrics": {
+    "val_mae_target": 1.4983646869659424,
+    "test_mae_target_by_horizon": {
+      "1": 0.5246794819831848,
+      "6": 1.481865644454956,
+      "24": 2.2919039726257324
+    }
+  },
+  "load": "import ecosense_layers; keras.models.load_model(path, compile=False)",
+  "forecast_probability": {
+    "method": "logistic",
+    "horizon": 6,
+    "a": 0.7597856279760895,
+    "b": -15.808914468855555,
+    "fitted_on": "validation",
+    "note": "p = sigmoid(a * forecast_target_6h + b)"
+  }
+}
