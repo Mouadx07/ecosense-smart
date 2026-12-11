@@ -146,6 +146,36 @@ services:
       retries: 20
       start_period: 30s
 
+  config-server:
+    <<: *core
+    build: ./infra/config-server
+    image: ecosense/config-server
+    environment:
+      CONFIG_GIT_URI: /workspace
+      CONFIG_GIT_LABEL: ${CONFIG_GIT_LABEL:-main}
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "${CONFIG_SERVER_PORT}:8888"
+    volumes:
+      - ./.git:/workspace/.git:ro
+    depends_on:
+      consul:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8888 &&
+          printf 'GET /actuator/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
   prometheus:
     <<: *obs
     image: prom/prometheus:v3.5.0
