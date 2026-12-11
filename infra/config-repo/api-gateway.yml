@@ -1,0 +1,27 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+                allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+                allowed-headers: '*'
+                exposed-headers: Location
+                allow-credentials: true
+                max-age: 3600
+          routes:
+            - id: observation-service
+              uri: lb://observation-service
+              predicates:
+                - Path=/api/observations/**,/api/data/**,/api/sensors/**,/api/variables/**,/api/stations/**
+            - id: prediction-service
+              uri: lb://prediction-service
+              predicates:
+                - Path=/api/predictions/**,/api/models/**,/api/schedules/**
+            - id: environment-alert-service
+              uri: lb://environment-alert-service
+              predicates:
+                - Path=/api/alerts/**,/api/alert-rules/**
