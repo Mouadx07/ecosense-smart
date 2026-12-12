@@ -65,3 +65,30 @@ class ErrorResponse(BaseModel):
     message: str
     path: str
     traceId: str | None = None
+
+
+class PredictRequest(BaseModel):
+    dataset: str
+    model_type: str
+    rows: list[list[float | None]]
+    timestamps: list[datetime]
+
+
+class IntervalDto(BaseModel):
+    horizon: int
+    variable: str
+    lower: float
+    upper: float
+    coverage: float
+
+
+class PredictResponse(BaseModel):
+    dataset: str
+    model_type: str
+    model_version: str
+    horizons: list[int]
+    variables: list[str]
+    values: list[list[float]]
+    intervals: list[IntervalDto]
+    exceedance_probability: float | None = None
+    latency_ms: float
