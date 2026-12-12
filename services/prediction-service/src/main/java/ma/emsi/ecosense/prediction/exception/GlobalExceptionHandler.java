@@ -65,6 +65,17 @@ public class GlobalExceptionHandler {
 		return build(HttpStatus.NOT_FOUND, ex.getMessage(), request);
 	}
 
+	@ExceptionHandler(InsufficientDataException.class)
+	ResponseEntity<ErrorResponse> handleUnprocessable(InsufficientDataException ex, HttpServletRequest request) {
+		return build(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage(), request);
+	}
+
+	@ExceptionHandler(InferenceUnavailableException.class)
+	ResponseEntity<ErrorResponse> handleUnavailable(InferenceUnavailableException ex, HttpServletRequest request) {
+		log.warn("ai-inference unavailable: {}", ex.getCause() == null ? ex.getMessage() : ex.getCause().toString());
+		return build(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage(), request);
+	}
+
 	@ExceptionHandler(NoResourceFoundException.class)
 	ResponseEntity<ErrorResponse> handleNoResource(NoResourceFoundException ex, HttpServletRequest request) {
 		return build(HttpStatus.NOT_FOUND, "No endpoint " + request.getMethod() + " " + request.getRequestURI(),

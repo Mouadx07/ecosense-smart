@@ -175,6 +175,7 @@ class ObservationQueryTest extends AbstractApiTest {
 				.get("/api/observations/window")
 		.then()
 				.statusCode(200)
+				.body("dataset", equalTo("JENA_CLIMATE"))
 				.body("variables", contains("T", "RH"))
 				.body("timestamps", contains("2010-06-01T04:00:00Z", "2010-06-01T05:00:00Z"))
 				.body("complete", equalTo(true))

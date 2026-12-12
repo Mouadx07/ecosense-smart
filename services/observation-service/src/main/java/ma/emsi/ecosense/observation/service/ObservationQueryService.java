@@ -29,6 +29,7 @@ import ma.emsi.ecosense.observation.dto.WindowResponse;
 import ma.emsi.ecosense.observation.entity.Measurement;
 import ma.emsi.ecosense.observation.entity.MeasurementId;
 import ma.emsi.ecosense.observation.entity.QualityFlag;
+import ma.emsi.ecosense.observation.entity.Sensor;
 import ma.emsi.ecosense.observation.entity.SensorVariable;
 import ma.emsi.ecosense.observation.entity.Variable;
 import ma.emsi.ecosense.observation.exception.ResourceNotFoundException;
@@ -145,9 +146,9 @@ public class ObservationQueryService {
 	 * values count; a cell is null when the hour or the value is missing or not VALID.
 	 */
 	public WindowResponse window(UUID sensorId, int size) {
-		if (!sensorRepository.existsById(sensorId)) {
-			throw new ResourceNotFoundException("Sensor", sensorId);
-		}
+		Sensor sensor = sensorRepository.findById(sensorId)
+				.orElseThrow(() -> new ResourceNotFoundException("Sensor", sensorId));
+		String dataset = sensor.getStation().getDataset().name();
 		List<SensorVariable> columns = sensorVariableRepository.findByIdSensorIdOrderByPositionAsc(sensorId);
 		List<String> variables = columns.stream().map(sv -> sv.getVariable().getCode()).toList();
 		Map<UUID, Integer> columnIndex = new HashMap<>();
@@ -182,7 +183,7 @@ public class ObservationQueryService {
 		long cells = (long) size * columns.size();
 		long missing = values.stream().flatMap(List::stream).filter(v -> v == null).count();
 		double missingRatio = cells == 0 ? 1.0 : (double) missing / cells;
-		return new WindowResponse(sensorId, variables, timestamps, values, cells > 0 && missing == 0, missingRatio);
+		return new WindowResponse(sensorId, dataset, variables, timestamps, values, cells > 0 && missing == 0, missingRatio);
 	}
 
 	private static void checkRange(Instant from, Instant to) {

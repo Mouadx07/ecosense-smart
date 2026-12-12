@@ -586,6 +586,12 @@ components:
         sensorId:
           type: string
           format: uuid
+        dataset:
+          type: string
+          enum:
+          - JENA_CLIMATE
+          - UCI_AIR_QUALITY
+          description: Jeu de données de la station du capteur (choix du modèle)
         variables:
           type: array
           items:

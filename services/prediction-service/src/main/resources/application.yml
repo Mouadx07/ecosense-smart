@@ -12,8 +12,11 @@ spring:
       retry:
         max-attempts: 10
     openfeign:
-      circuitbreaker:
-        enabled: true
+      client:
+        config:
+          ai-inference:
+            connect-timeout: 2000
+            read-timeout: 2000
   datasource:
     url: jdbc:postgresql://${PREDICTION_DB_HOST:localhost}:${PREDICTION_DB_PORT:5434}/${PREDICTION_DB_NAME:prediction_db}
     username: ${PREDICTION_DB_USER:ecosense}
@@ -24,3 +27,38 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: false
+
+resilience4j:
+  retry:
+    instances:
+      ai-inference:
+        max-attempts: 3
+        wait-duration: 300ms
+        retry-exceptions:
+          - feign.RetryableException
+          - feign.FeignException$FeignServerException
+  circuitbreaker:
+    instances:
+      ai-inference:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 2
+        ignore-exceptions:
+          - feign.FeignException$FeignClientException
+
+ecosense:
+  kafka:
+    topics:
+      prediction-created: prediction.created
