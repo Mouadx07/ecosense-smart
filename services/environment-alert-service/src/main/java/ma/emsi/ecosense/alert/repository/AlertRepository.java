@@ -1,5 +1,6 @@
 package ma.emsi.ecosense.alert.repository;
 
+import java.time.Instant;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -8,11 +9,16 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import ma.emsi.ecosense.alert.document.Alert;
 import ma.emsi.ecosense.alert.document.AlertStatus;
+import ma.emsi.ecosense.alert.document.EventSource;
+import ma.emsi.ecosense.alert.document.RuleType;
 
 public interface AlertRepository extends MongoRepository<Alert, String> {
 
 	Page<Alert> findByStatusOrderByRaisedAtDesc(AlertStatus status, Pageable pageable);
 
 	Page<Alert> findBySensorIdOrderByEventTimeDesc(UUID sensorId, Pageable pageable);
+
+	boolean existsBySensorIdAndVariableCodeAndTypeAndSourceAndEventTimeAndStatus(UUID sensorId, String variableCode,
+			RuleType type, EventSource source, Instant eventTime, AlertStatus status);
 
 }

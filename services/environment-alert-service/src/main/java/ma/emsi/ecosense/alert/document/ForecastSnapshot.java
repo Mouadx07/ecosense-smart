@@ -35,7 +35,7 @@ public class ForecastSnapshot {
 
 	private Double exceedanceProbability;
 
-	private double residualSigma1h;
+	private Double residualSigma1h;
 
 	private String modelType;
 
@@ -119,11 +119,11 @@ public class ForecastSnapshot {
 		this.exceedanceProbability = exceedanceProbability;
 	}
 
-	public double getResidualSigma1h() {
+	public Double getResidualSigma1h() {
 		return residualSigma1h;
 	}
 
-	public void setResidualSigma1h(double residualSigma1h) {
+	public void setResidualSigma1h(Double residualSigma1h) {
 		this.residualSigma1h = residualSigma1h;
 	}
 
