@@ -24,6 +24,7 @@ import ma.emsi.ecosense.prediction.entity.DatasetType;
 import ma.emsi.ecosense.prediction.entity.PredictedValue;
 import ma.emsi.ecosense.prediction.entity.Prediction;
 import ma.emsi.ecosense.prediction.entity.PredictionRequest;
+import ma.emsi.ecosense.prediction.entity.PredictionSchedule;
 import ma.emsi.ecosense.prediction.entity.TriggerType;
 import ma.emsi.ecosense.prediction.event.PredictionCreatedEvent;
 import ma.emsi.ecosense.prediction.exception.InferenceUnavailableException;
@@ -60,6 +61,16 @@ public class PredictionService {
 	}
 
 	public PredictionResponse requestPrediction(PredictionCreateRequest dto, String user) {
+		return run(dto, user, TriggerType.MANUAL, null);
+	}
+
+	public PredictionResponse runSchedule(PredictionSchedule schedule) {
+		return run(new PredictionCreateRequest(schedule.getSensorId(), schedule.getModelType(), null),
+				schedule.getCreatedBy(), TriggerType.SCHEDULED, schedule);
+	}
+
+	private PredictionResponse run(PredictionCreateRequest dto, String user, TriggerType trigger,
+			PredictionSchedule schedule) {
 		List<Integer> horizons = dto.horizons() == null || dto.horizons().isEmpty()
 				? List.of(1, 6, 24)
 				: dto.horizons();
@@ -75,7 +86,8 @@ public class PredictionService {
 		request.setSensorId(dto.sensorId());
 		request.setDataset(dataset);
 		request.setModelType(dto.modelType());
-		request.setTrigger(TriggerType.MANUAL);
+		request.setTrigger(trigger);
+		request.setSchedule(schedule);
 		request.setRequestedBy(user);
 		request = requestRepository.save(request);
 
