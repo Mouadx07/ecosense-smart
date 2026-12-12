@@ -1,5 +1,7 @@
 package ma.emsi.ecosense.prediction.service;
 
+import java.util.List;
+
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
@@ -36,6 +38,12 @@ public class InferenceGateway {
 		return client.getModel(dataset, modelType);
 	}
 
+	@Retry(name = INSTANCE, fallbackMethod = "modelsFallback")
+	@CircuitBreaker(name = INSTANCE)
+	public List<ModelMetadata> listModels() {
+		return client.listModels();
+	}
+
 	@Retry(name = INSTANCE, fallbackMethod = "predictFallback")
 	@CircuitBreaker(name = INSTANCE)
 	public PredictResponse predict(PredictRequest request) {
@@ -46,6 +54,10 @@ public class InferenceGateway {
 		if (error instanceof FeignException.NotFound) {
 			throw new ResourceNotFoundException("Model", dataset + "/" + modelType);
 		}
+		throw unavailable(error);
+	}
+
+	List<ModelMetadata> modelsFallback(Throwable error) {
 		throw unavailable(error);
 	}
 
