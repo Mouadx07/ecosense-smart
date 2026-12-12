@@ -1,0 +1,21 @@
+alert:
+  default-rules:
+    - name: Seed CO threshold
+      type: THRESHOLD
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: PREDICTION
+      horizon-hours: 6
+      operator: GREATER_THAN
+      threshold: 4.10
+      severity: WARNING
+      enabled: true
+    - name: Seed CO early warning
+      type: EARLY_WARNING
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: PREDICTION
+      horizon-hours: 6
+      probability-min: 0.43
+      severity: WARNING
+      enabled: true

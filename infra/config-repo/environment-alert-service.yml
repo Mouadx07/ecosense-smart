@@ -1,0 +1,88 @@
+# Default rules, seeded when alert_rules is empty. Thresholds are the threshold_p90 / tau_probability values
+# of the V3.1.1 bundle (models/<dataset>/transformer/metadata.json, "alert" block).
+# Sensor ids are the seeded JENA-01 and AIRQ-01 sensors of observation-service.
+alert:
+  default-rules:
+    - name: JENA-01 T > 20.24 °C (prévision +6 h)
+      type: THRESHOLD
+      sensor-id: 20000000-0000-0000-0000-000000000001
+      variable-code: T
+      source: PREDICTION
+      horizon-hours: 6
+      operator: GREATER_THAN
+      threshold: 20.24
+      severity: WARNING
+      enabled: true
+    - name: AIRQ-01 CO > 4.10 mg/m³ (prévision +6 h)
+      type: THRESHOLD
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: PREDICTION
+      horizon-hours: 6
+      operator: GREATER_THAN
+      threshold: 4.10
+      severity: WARNING
+      enabled: true
+    - name: JENA-01 T > 20.24 °C (observé)
+      type: THRESHOLD
+      sensor-id: 20000000-0000-0000-0000-000000000001
+      variable-code: T
+      source: OBSERVATION
+      operator: GREATER_THAN
+      threshold: 20.24
+      severity: CRITICAL
+      enabled: true
+    - name: AIRQ-01 CO > 4.10 mg/m³ (observé)
+      type: THRESHOLD
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: OBSERVATION
+      operator: GREATER_THAN
+      threshold: 4.10
+      severity: CRITICAL
+      enabled: true
+    - name: JENA-01 T valeur aberrante (3 σ)
+      type: OUTLIER
+      sensor-id: 20000000-0000-0000-0000-000000000001
+      variable-code: T
+      source: OBSERVATION
+      horizon-hours: 1
+      sigma-factor: 3
+      severity: WARNING
+      enabled: true
+    - name: AIRQ-01 CO valeur aberrante (3 σ)
+      type: OUTLIER
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: OBSERVATION
+      horizon-hours: 1
+      sigma-factor: 3
+      severity: WARNING
+      enabled: true
+    - name: AIRQ-01 CO alerte précoce (+6 h)
+      type: EARLY_WARNING
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: PREDICTION
+      horizon-hours: 6
+      probability-min: 0.4272277037885256
+      severity: WARNING
+      enabled: true
+    - name: JENA-01 T dérive du modèle
+      type: MODEL_DRIFT
+      sensor-id: 20000000-0000-0000-0000-000000000001
+      variable-code: T
+      source: OBSERVATION
+      drift-ratio: 1.5
+      drift-window-hours: 72
+      severity: INFO
+      enabled: true
+    - name: AIRQ-01 CO dérive du modèle
+      type: MODEL_DRIFT
+      sensor-id: 20000000-0000-0000-0000-000000000002
+      variable-code: CO
+      source: OBSERVATION
+      drift-ratio: 1.5
+      drift-window-hours: 72
+      severity: INFO
+      enabled: true

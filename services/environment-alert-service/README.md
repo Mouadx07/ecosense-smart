@@ -27,3 +27,8 @@ Les tests utilisent Testcontainers (Docker requis) :
 ```bash
 ./mvnw verify
 ```
+
+## Règles par défaut
+
+Au démarrage, si la collection `alert_rules` est vide, les règles de `alert.default-rules`
+(`infra/config-repo/environment-alert-service.yml`, seuils issus des `metadata.json` des modèles) sont créées.
