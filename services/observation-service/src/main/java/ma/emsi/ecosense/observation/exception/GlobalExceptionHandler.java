@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import io.micrometer.tracing.Span;
@@ -56,7 +57,7 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler({ ConstraintViolationException.class, HttpMessageNotReadableException.class,
 			MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class,
-			IllegalArgumentException.class })
+			MissingServletRequestPartException.class, IllegalArgumentException.class })
 	ResponseEntity<ErrorResponse> handleBadRequest(Exception ex, HttpServletRequest request) {
 		return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
 	}

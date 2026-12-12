@@ -11,6 +11,10 @@ spring:
       fail-fast: ${CONFIG_FAIL_FAST:false}
       retry:
         max-attempts: 10
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
   datasource:
     url: jdbc:postgresql://${OBSERVATION_DB_HOST:localhost}:${OBSERVATION_DB_PORT:5433}/${OBSERVATION_DB_NAME:observation_db}
     username: ${OBSERVATION_DB_USER:ecosense}

@@ -20,4 +20,7 @@ public interface SensorRepository extends JpaRepository<Sensor, UUID> {
 	@EntityGraph(attributePaths = { "variables", "variables.variable" })
 	List<Sensor> findAllByOrderByCodeAsc();
 
+	@EntityGraph(attributePaths = { "station", "variables", "variables.variable" })
+	Optional<Sensor> findWithVariablesByCode(String code);
+
 }

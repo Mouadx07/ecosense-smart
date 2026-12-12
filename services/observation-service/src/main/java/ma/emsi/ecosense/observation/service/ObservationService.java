@@ -56,6 +56,11 @@ public class ObservationService {
 	 */
 	@Transactional
 	public MeasurementBatchResponse ingest(MeasurementBatchRequest batch) {
+		return ingest(batch, MeasurementSource.STREAM, null);
+	}
+
+	@Transactional
+	public MeasurementBatchResponse ingest(MeasurementBatchRequest batch, MeasurementSource source, UUID importJobId) {
 		Sensor sensor = sensorRepository.findByCode(batch.sensorCode())
 				.orElseThrow(() -> new ResourceNotFoundException("Sensor", batch.sensorCode()));
 		Map<String, Variable> variables = sensor.getVariables().stream()
@@ -88,7 +93,8 @@ public class ObservationService {
 			m.setTime(batch.timestamp());
 			m.setValue(quality == QualityFlag.MISSING ? null : v.value());
 			m.setQuality(quality);
-			m.setSource(MeasurementSource.STREAM);
+			m.setSource(source);
+			m.setImportJobId(importJobId);
 			toSave.add(m);
 			codes.add(variable.getCode());
 		}
