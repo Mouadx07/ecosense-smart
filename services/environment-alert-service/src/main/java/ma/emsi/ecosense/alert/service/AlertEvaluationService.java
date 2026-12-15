@@ -87,9 +87,9 @@ public class AlertEvaluationService {
 				.register(registry);
 	}
 
-	public void evaluateForecast(PredictionCreatedEvent event) {
+	public boolean evaluateForecast(PredictionCreatedEvent event) {
 		if (processedEventRepository.existsById(event.eventId())) {
-			return;
+			return false;
 		}
 		for (PredictedValue value : event.values()) {
 			saveSnapshot(event, value);
@@ -99,11 +99,12 @@ public class AlertEvaluationService {
 			evaluateEarlyWarning(event, value);
 		}
 		processedEventRepository.save(new ProcessedEvent(event.eventId()));
+		return true;
 	}
 
-	public void evaluate(ObservationIngestedEvent event) {
+	public boolean evaluate(ObservationIngestedEvent event) {
 		if (processedEventRepository.existsById(event.eventId())) {
-			return;
+			return false;
 		}
 		for (MeasurementValue value : event.values()) {
 			if (value.value() == null || !VALID.equals(value.quality())) {
@@ -117,6 +118,7 @@ public class AlertEvaluationService {
 					.ifPresent(snapshot -> evaluateResidual(event, value, snapshot));
 		}
 		processedEventRepository.save(new ProcessedEvent(event.eventId()));
+		return true;
 	}
 
 	private void saveSnapshot(PredictionCreatedEvent event, PredictedValue value) {

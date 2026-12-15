@@ -15,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -86,6 +87,12 @@ public class GlobalExceptionHandler {
 	ResponseEntity<ErrorResponse> handleSpring(ErrorResponseException ex, HttpServletRequest request) {
 		HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
 		return build(status, ex.getBody().getDetail(), request);
+	}
+
+	// An SSE client went away: there is no response left to write to.
+	@ExceptionHandler(AsyncRequestNotUsableException.class)
+	void handleClientGone(AsyncRequestNotUsableException ex) {
+		log.debug("Client disconnected: {}", ex.getMessage());
 	}
 
 	@ExceptionHandler(Exception.class)

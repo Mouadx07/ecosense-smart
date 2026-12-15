@@ -24,4 +24,4 @@ spring:
             - id: environment-alert-service
               uri: lb://environment-alert-service
               predicates:
-                - Path=/api/alerts/**,/api/alert-rules/**
+                - Path=/api/alerts/**,/api/alert-rules/**,/api/activity/**

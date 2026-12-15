@@ -36,6 +36,8 @@ import ma.emsi.ecosense.alert.document.EventSource;
 import ma.emsi.ecosense.alert.document.RuleType;
 import ma.emsi.ecosense.alert.document.Severity;
 import ma.emsi.ecosense.alert.document.StatusChange;
+import ma.emsi.ecosense.alert.dto.ActivityEvent;
+import ma.emsi.ecosense.alert.dto.ActivityEvent.Type;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent.MeasurementValue;
 import ma.emsi.ecosense.alert.event.PredictionCreatedEvent;
@@ -45,6 +47,7 @@ import ma.emsi.ecosense.alert.repository.AlertRuleRepository;
 import ma.emsi.ecosense.alert.repository.ForecastSnapshotRepository;
 import ma.emsi.ecosense.alert.repository.ProcessedEventRepository;
 import ma.emsi.ecosense.alert.repository.ResidualPointRepository;
+import ma.emsi.ecosense.alert.service.ActivityService;
 
 @SpringBootTest(properties = {
 		"spring.cloud.config.enabled=false",
@@ -97,6 +100,9 @@ class AlertEvaluationTest {
 	@Autowired
 	MeterRegistry meterRegistry;
 
+	@Autowired
+	ActivityService activity;
+
 	@Test
 	void forecastAboveThresholdRaisesOneAlertAndDuplicateIsIgnored() {
 		UUID sensorId = UUID.randomUUID();
@@ -124,6 +130,43 @@ class AlertEvaluationTest {
 		assertThat(snapshots.findBySensorIdAndVariableCodeAndTargetTimeAndHorizonHours(sensorId, "CO",
 				T0.plusSeconds(6 * 3600), 6)).isPresent();
 		assertThat(alertRaised(sensorId)).contains(alert.getId());
+
+		awaitTrue(() -> !activityOf(marker.eventId()).isEmpty());
+		assertThat(activityOf(event.eventId())).singleElement().satisfies(recorded -> {
+			assertThat(recorded.type()).isEqualTo(Type.PREDICTION);
+			assertThat(recorded.predictionId()).isEqualTo(event.predictionId());
+			assertThat(recorded.exceedanceProbability()).isEqualTo(0.1);
+		});
+		assertThat(activity.recent(200)).filteredOn(recorded -> alert.getId().equals(recorded.alertId()))
+				.singleElement().satisfies(recorded -> {
+					assertThat(recorded.type()).isEqualTo(Type.ALERT);
+					assertThat(recorded.alertType()).isEqualTo(RuleType.THRESHOLD);
+					assertThat(recorded.severity()).isEqualTo(Severity.CRITICAL);
+					assertThat(recorded.value()).isEqualTo(4.6);
+					assertThat(recorded.thresholdValue()).isEqualTo(4.10);
+				});
+	}
+
+	@Test
+	void processedObservationIsRecordedOnceInActivity() {
+		UUID sensorId = UUID.randomUUID();
+		ObservationIngestedEvent event = observation(sensorId, T0, 1.0);
+
+		send(OBSERVATIONS, event);
+		awaitTrue(() -> !activityOf(event.eventId()).isEmpty());
+
+		send(OBSERVATIONS, event);
+		ObservationIngestedEvent marker = observation(sensorId, T0.plusSeconds(3600), 1.0);
+		send(OBSERVATIONS, marker);
+		awaitTrue(() -> !activityOf(marker.eventId()).isEmpty());
+
+		assertThat(activityOf(event.eventId())).singleElement().satisfies(recorded -> {
+			assertThat(recorded.type()).isEqualTo(Type.OBSERVATION);
+			assertThat(recorded.topic()).isEqualTo(OBSERVATIONS);
+			assertThat(recorded.sensorId()).isEqualTo(sensorId);
+			assertThat(recorded.stationCode()).isEqualTo("AIRQ");
+			assertThat(recorded.valueCount()).isEqualTo(1);
+		});
 	}
 
 	@Test
@@ -280,6 +323,10 @@ class AlertEvaluationTest {
 		UUID sensorId = event instanceof PredictionCreatedEvent p ? p.sensorId()
 				: ((ObservationIngestedEvent) event).sensorId();
 		kafka.send(topic, sensorId.toString(), event).join();
+	}
+
+	private List<ActivityEvent> activityOf(UUID eventId) {
+		return activity.recent(200).stream().filter(recorded -> eventId.equals(recorded.eventId())).toList();
 	}
 
 	private List<Alert> alertsOf(UUID sensorId) {

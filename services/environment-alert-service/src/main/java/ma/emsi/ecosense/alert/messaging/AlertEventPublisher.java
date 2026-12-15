@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import ma.emsi.ecosense.alert.document.Alert;
 import ma.emsi.ecosense.alert.event.AlertRaisedEvent;
+import ma.emsi.ecosense.alert.service.ActivityService;
 
 @Component
 public class AlertEventPublisher {
@@ -21,10 +22,13 @@ public class AlertEventPublisher {
 
 	private final String topic;
 
+	private final ActivityService activityService;
+
 	public AlertEventPublisher(KafkaTemplate<String, Object> kafkaTemplate,
-			@Value("${ecosense.kafka.topics.alert-raised}") String topic) {
+			@Value("${ecosense.kafka.topics.alert-raised}") String topic, ActivityService activityService) {
 		this.kafkaTemplate = kafkaTemplate;
 		this.topic = topic;
+		this.activityService = activityService;
 	}
 
 	public void publish(Alert alert, double value) {
@@ -37,6 +41,7 @@ public class AlertEventPublisher {
 						log.error("Failed to publish alert.raised for alert {}", alert.getId(), ex);
 					}
 				});
+		activityService.recordAlert(event);
 	}
 
 }
