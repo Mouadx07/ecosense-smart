@@ -9,7 +9,8 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document("residual_points")
-@CompoundIndex(name = "sensorId_1_variableCode_1_time_-1", def = "{'sensorId': 1, 'variableCode': 1, 'time': -1}")
+@CompoundIndex(name = "sensorId_1_variableCode_1_modelType_1_time_-1",
+		def = "{'sensorId': 1, 'variableCode': 1, 'modelType': 1, 'time': -1}")
 public class ResidualPoint {
 
 	@Id
@@ -21,7 +22,7 @@ public class ResidualPoint {
 
 	private String modelType;
 
-	@Indexed(name = "time_1", expireAfter = "7d")
+	@Indexed(name = "time_1", expireAfter = "30d")
 	private Instant time;
 
 	private double residual;

@@ -16,6 +16,6 @@ db.createCollection("processed_events");
 db.processed_events.createIndex({ processedAt: 1 }, { expireAfterSeconds: 604800 });
 
 db.createCollection("residual_points");
-db.residual_points.createIndex({ sensorId: 1, variableCode: 1, time: -1 });
-// résidus +1 h conservés 7 jours pour le suivi de dérive (fenêtre glissante de 72 h)
-db.residual_points.createIndex({ time: 1 }, { expireAfterSeconds: 604800 });
+db.residual_points.createIndex({ sensorId: 1, variableCode: 1, modelType: 1, time: -1 });
+// résidus +1 h conservés 30 jours pour le suivi de dérive (fenêtre glissante de 72 h)
+db.residual_points.createIndex({ time: 1 }, { expireAfterSeconds: 2592000 });

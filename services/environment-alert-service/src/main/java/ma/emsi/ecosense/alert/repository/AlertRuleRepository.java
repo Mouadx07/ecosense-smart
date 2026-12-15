@@ -14,4 +14,6 @@ public interface AlertRuleRepository extends MongoRepository<AlertRule, String> 
 
 	List<AlertRule> findByTypeAndVariableCodeAndEnabledTrue(RuleType type, String variableCode);
 
+	List<AlertRule> findByTypeAndEnabledTrue(RuleType type);
+
 }

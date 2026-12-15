@@ -26,4 +26,7 @@ public interface AlertRepository extends MongoRepository<Alert, String>, AlertSe
 	List<Alert> findBySensorIdAndVariableCodeAndTypeAndStatusIn(UUID sensorId, String variableCode, RuleType type,
 			Collection<AlertStatus> statuses);
 
+	List<Alert> findBySensorIdAndVariableCodeAndTypeAndModelTypeAndStatusIn(UUID sensorId, String variableCode,
+			RuleType type, String modelType, Collection<AlertStatus> statuses);
+
 }
