@@ -1,0 +1,114 @@
+.forecast-chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forecast-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.forecast-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.forecast-chart__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 16px;
+  border-top: 1.6px solid var(--text);
+}
+
+.legend-line--dashed {
+  border-top-style: dashed;
+}
+
+.legend-line--threshold {
+  border-top: 1px dashed var(--signal);
+}
+
+.legend-band {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  background: var(--band);
+}
+
+.forecast-chart__note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.forecast-chart__plot {
+  position: relative;
+  width: 100%;
+}
+
+.forecast-chart__plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.forecast-chart__axis {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.forecast-chart__threshold {
+  font-size: 12px;
+  fill: var(--signal-text);
+}
+
+.forecast-chart__now {
+  font-size: 12px;
+  fill: var(--text);
+}
+
+.forecast-chart__tooltip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+  padding: 10px 12px;
+  border-radius: var(--radius-data);
+  border: 1px dashed #3A3F47;
+  background: #101114;
+  pointer-events: none;
+}
+
+.forecast-chart__tooltip-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.forecast-chart__tooltip-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.forecast-chart__tooltip-value.is-signal {
+  color: var(--signal-text);
+}
+
+.forecast-chart__tooltip-interval {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}

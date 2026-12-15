@@ -1,0 +1,18 @@
+.model-glyph {
+  display: inline-block;
+  flex: none;
+  width: 0;
+  height: 0;
+}
+
+.model-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.model-name__extension {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}

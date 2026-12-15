@@ -1,0 +1,14 @@
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-data);
+}
+
+.panel--floating {
+  border-radius: var(--radius-float);
+}
+
+.panel--predicted {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}

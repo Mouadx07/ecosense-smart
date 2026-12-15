@@ -1,0 +1,59 @@
+.stat-strip {
+  display: grid;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-data);
+}
+
+.stat-strip--predicted {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.stat-strip__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.stat-strip__cell + .stat-strip__cell {
+  border-left: 1px solid var(--border);
+}
+
+.stat-strip--predicted .stat-strip__cell + .stat-strip__cell {
+  border-left-style: dashed;
+  border-left-color: var(--border-strong);
+}
+
+.stat-strip__label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-strip__value {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.stat-strip__unit {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.stat-strip__caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-strip__cell--signal .stat-strip__label,
+.stat-strip__cell--signal .stat-strip__value {
+  color: var(--signal-text);
+}

@@ -1,0 +1,53 @@
+.dev-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dev-ui__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dev-ui__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.dev-ui__row--between {
+  justify-content: space-between;
+}
+
+.dev-ui__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.dev-ui__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dev-ui__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.dev-ui__glyph-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.dev-ui .signal {
+  color: var(--signal-text);
+}

@@ -1,0 +1,21 @@
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 16px 24px 32px 16px;
+}
+
+.app-shell__rail {
+  position: sticky;
+  top: 16px;
+  flex: none;
+}
+
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

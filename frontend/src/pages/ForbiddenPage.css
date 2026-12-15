@@ -1,0 +1,17 @@
+.forbidden__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.forbidden__link:hover {
+  border-color: var(--border-strong);
+}

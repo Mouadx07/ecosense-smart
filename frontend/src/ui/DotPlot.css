@@ -1,0 +1,74 @@
+.dot-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot-plot__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dot-plot__label {
+  width: 44px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dot-plot__track {
+  position: relative;
+  flex: 1;
+  height: 22px;
+  border-bottom: 1px solid #23272E;
+}
+
+.dot-plot__mark {
+  position: absolute;
+  top: 5px;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+}
+
+.dot-plot__reference {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: var(--faint-2);
+}
+
+.dot-plot__ticks {
+  position: relative;
+  height: 16px;
+  margin-left: 56px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dot-plot__ticks span {
+  position: absolute;
+  top: 0;
+}
+
+.dot-plot__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.dot-plot__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}

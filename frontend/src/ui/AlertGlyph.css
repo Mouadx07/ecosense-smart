@@ -1,0 +1,34 @@
+.alert-glyph {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.alert-glyph--measured::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.alert-glyph--predicted::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--signal);
+}
+
+.alert-glyph--sigma {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-2);
+}
+
+.alert-glyph--icon {
+  color: var(--text-2);
+}

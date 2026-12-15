@@ -1,0 +1,24 @@
+:root {
+  --bg: #07080A;            /* page */
+  --panel: #0C0D10;         /* panels, rail, header pills */
+  --panel-2: #0F1013;       /* future zone of charts, raised tooltip #101114 */
+  --border: #1E2127;        /* panel borders, table header line */
+  --border-strong: #2A2E35; /* inputs, diagram nodes, map rings */
+  --hairline: #15171B;      /* table rows, grid lines */
+  --text: #E8EAED;          /* main text, primary button background */
+  --text-2: #B8BDC5;        /* secondary text on dark */
+  --muted: #8A919C;         /* labels */
+  --faint: #6B727D;         /* inactive icons, sparklines, ticks — not text */
+  --faint-2: #4B515B;       /* grid ticks, reference marks — not text */
+  --signal: #FF5A1F;        /* risk: dots, lines, bars, fills */
+  --signal-text: #FF8A5C;   /* risk: text and numbers */
+  --signal-soft: #FFC9B3;   /* text inside a signal banner */
+  --signal-bg: #140B08;     /* signal banner background */
+  --signal-border: #3A1A0E; /* signal banner border */
+  --signal-chip: #2A120A;   /* small probability chip */
+  --band: #22252B;          /* 90 % interval fill */
+  --series-gru: #E8EAED; --series-transformer: #E8EAED; --series-mt: #9AA1AB;  /* models differ by glyph, see ModelGlyph */
+  --radius-float: 14px;  /* panels floating over the map, rail */
+  --radius-data: 6px;    /* tables, tiles, banners, tooltips */
+  --radius-control: 8px; /* buttons, selects, segmented (inner items 6px) */
+}

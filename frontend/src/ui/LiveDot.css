@@ -1,0 +1,22 @@
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.live-dot__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.live-dot--offline {
+  color: var(--muted);
+}
+
+.live-dot--offline .live-dot__dot {
+  background: var(--muted);
+}
