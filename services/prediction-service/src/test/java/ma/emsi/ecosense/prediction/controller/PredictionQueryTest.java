@@ -44,6 +44,7 @@ import io.restassured.RestAssured;
 import io.restassured.path.json.JsonPath;
 import ma.emsi.ecosense.prediction.event.ObservationIngestedEvent;
 import ma.emsi.ecosense.prediction.event.ObservationIngestedEvent.MeasurementValue;
+import ma.emsi.ecosense.prediction.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -101,6 +102,7 @@ class PredictionQueryTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
 		WIREMOCK.resetAll();
 		circuitBreakers.circuitBreaker("ai-inference").reset();
 		jdbc.execute("TRUNCATE forecast_evaluation, predicted_value, prediction, prediction_request, processed_event");

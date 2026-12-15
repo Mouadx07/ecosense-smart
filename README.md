@@ -51,6 +51,21 @@ docker compose --profile all up -d      # services, bases, Kafka, Keycloak, obse
 | Zipkin | http://localhost:9411 |
 | Consul | http://localhost:8500 |
 
+Le realm `ecosense` est importé au démarrage de Keycloak (`infra/keycloak/ecosense-realm.json`).
+Comptes de démonstration : `viewer`/`viewer`, `analyst`/`analyst`, `admin`/`admin`
+(ADMIN inclut ANALYST, qui inclut VIEWER). Le simulateur utilise le client `ecosense-simulator`
+(rôle SENSOR) et prediction-service le client `ecosense-service` (rôle SERVICE) ; leurs secrets
+de développement sont dans `.env`. `ai-inference` n'a pas de port publié : il n'est joignable que
+depuis le réseau interne, sans authentification.
+
+Obtenir un jeton pour tester l'API :
+
+```bash
+curl -s -d grant_type=client_credentials -d client_id=ecosense-simulator \
+  -d client_secret=simulator-dev-secret \
+  http://localhost:8180/realms/ecosense/protocol/openid-connect/token
+```
+
 ## Structure du dépôt
 
 | Dossier | Contenu |

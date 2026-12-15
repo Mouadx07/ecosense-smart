@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -42,12 +43,14 @@ public class PredictionController {
 		this.evaluationService = evaluationService;
 	}
 
+	@PreAuthorize("hasRole('ANALYST')")
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public PredictionResponse create(@Valid @RequestBody PredictionCreateRequest request, Principal principal) {
 		return predictionService.requestPrediction(request, principal == null ? "anonymous" : principal.getName());
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping
 	public List<PredictionResponse> search(
 			@RequestParam(required = false) UUID sensorId,
@@ -60,11 +63,13 @@ public class PredictionController {
 		return queryService.search(sensorId, model, horizon, from, to, page, size);
 	}
 
+	@PreAuthorize("hasRole('ANALYST')")
 	@GetMapping("/evaluation")
 	public List<EvaluationResponse> evaluation() {
 		return evaluationService.summary();
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping("/{id}")
 	public PredictionResponse get(@PathVariable String id) {
 		return queryService.get(id);

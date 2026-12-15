@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import ma.emsi.ecosense.prediction.dto.WindowResponse;
 
-@FeignClient(name = "observation-service", path = "/api/observations")
+@FeignClient(name = "observation-service", path = "/api/observations", configuration = ServiceTokenFeignConfig.class)
 public interface ObservationClient {
 
 	@GetMapping("/window")

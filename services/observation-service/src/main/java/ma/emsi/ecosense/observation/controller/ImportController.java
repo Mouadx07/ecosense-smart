@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +29,7 @@ public class ImportController {
 		this.importService = importService;
 	}
 
+	@PreAuthorize("hasRole('ANALYST')")
 	@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	@ResponseStatus(HttpStatus.ACCEPTED)
 	public ImportJobResponse submit(@RequestPart("file") MultipartFile file, @RequestParam String sensorCode,
@@ -35,6 +37,7 @@ public class ImportController {
 		return importService.submit(sensorCode, file, principal == null ? "anonymous" : principal.getName());
 	}
 
+	@PreAuthorize("hasRole('ANALYST')")
 	@GetMapping("/{jobId}")
 	public ImportJobResponse findById(@PathVariable UUID jobId) {
 		return importService.findById(jobId);

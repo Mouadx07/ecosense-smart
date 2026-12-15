@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,17 +29,20 @@ public class ScheduleController {
 		this.scheduleService = scheduleService;
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
 	public List<ScheduleDto> list() {
 		return scheduleService.findAll();
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public ScheduleDto create(@Valid @RequestBody ScheduleDto schedule, Principal principal) {
 		return scheduleService.create(schedule, principal == null ? "anonymous" : principal.getName());
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable UUID id) {

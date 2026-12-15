@@ -22,6 +22,7 @@ import org.testcontainers.mongodb.MongoDBContainer;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import ma.emsi.ecosense.alert.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -41,6 +42,7 @@ class AlertRuleControllerTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
 	}
 
 	@Test
@@ -207,6 +209,19 @@ class AlertRuleControllerTest {
 		rule.put("severity", "WARNING");
 		rule.put("enabled", true);
 		return rule;
+	}
+
+	@Test
+	void rulesRequireAnalystToReadAndAdminToWrite() {
+		given().auth().none().when().get("/api/alert-rules").then()
+				.statusCode(401)
+				.body("status", org.hamcrest.Matchers.equalTo(401));
+		given().auth().oauth2(TestJwt.token("VIEWER")).when().get("/api/alert-rules").then()
+				.statusCode(403)
+				.body("error", org.hamcrest.Matchers.equalTo("Forbidden"));
+		given().auth().oauth2(TestJwt.token("ANALYST")).when().get("/api/alert-rules").then().statusCode(200);
+		given().auth().oauth2(TestJwt.token("ANALYST")).when().patch("/api/alert-rules/{id}/enabled", "any-id")
+				.then().statusCode(403);
 	}
 
 }

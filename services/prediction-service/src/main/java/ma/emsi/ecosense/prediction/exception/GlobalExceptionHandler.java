@@ -10,6 +10,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.ErrorResponseException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -92,6 +94,16 @@ public class GlobalExceptionHandler {
 	ResponseEntity<ErrorResponse> handleSpring(ErrorResponseException ex, HttpServletRequest request) {
 		HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
 		return build(status, ex.getBody().getDetail(), request);
+	}
+
+	@ExceptionHandler(AuthenticationException.class)
+	ResponseEntity<ErrorResponse> handleUnauthenticated(AuthenticationException ex, HttpServletRequest request) {
+		return build(HttpStatus.UNAUTHORIZED, "Missing or invalid bearer token", request);
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	ResponseEntity<ErrorResponse> handleForbidden(AccessDeniedException ex, HttpServletRequest request) {
+		return build(HttpStatus.FORBIDDEN, "Insufficient role for this operation", request);
 	}
 
 	@ExceptionHandler(Exception.class)

@@ -71,7 +71,7 @@ class ObservationEventTest extends AbstractApiTest {
 		while (System.nanoTime() < deadline) {
 			ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(500));
 			records.forEach(r -> {
-				if (r.value().contains("2009-01-01T05:00:00Z")) {
+				if (JENA_SENSOR_ID.equals(r.key()) && r.value().contains("2009-01-01T05:00:00Z")) {
 					all.add(r);
 				}
 			});

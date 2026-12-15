@@ -3,6 +3,7 @@ package ma.emsi.ecosense.alert.controller;
 import java.util.List;
 
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,11 +25,13 @@ public class ActivityController {
 		this.activityService = activityService;
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping("/recent")
 	public List<ActivityEvent> recent(@RequestParam(defaultValue = "20") @Min(1) @Max(200) int limit) {
 		return activityService.recent(limit);
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
 	public SseEmitter stream() {
 		return activityService.subscribe();

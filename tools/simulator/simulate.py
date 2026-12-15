@@ -8,6 +8,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -156,6 +157,37 @@ def inject_anomaly(row: HourlyRow, target: str, sigma: float, k: float) -> None:
         row.values[target] = row.values[target] + k * sigma
 
 
+class TokenProvider:
+    """Client-credentials token from Keycloak, cached and renewed shortly before it expires."""
+
+    MARGIN_SECONDS = 30
+
+    def __init__(self, token_url: str, client_id: str, client_secret: str,
+                 opener=urllib.request.urlopen, clock=time.monotonic):
+        self.token_url = token_url
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self._opener = opener
+        self._clock = clock
+        self._token = None
+        self._expires_at = 0.0
+
+    def get(self) -> str:
+        if self._token is None or self._clock() >= self._expires_at:
+            form = urllib.parse.urlencode({
+                "grant_type": "client_credentials",
+                "client_id": self.client_id,
+                "client_secret": self.client_secret,
+            }).encode()
+            request = urllib.request.Request(self.token_url, data=form, method="POST",
+                                             headers={"Content-Type": "application/x-www-form-urlencoded"})
+            with self._opener(request, timeout=10) as response:
+                payload = json.loads(response.read())
+            self._token = payload["access_token"]
+            self._expires_at = self._clock() + max(payload.get("expires_in", 60) - self.MARGIN_SECONDS, 0)
+        return self._token
+
+
 def post_batch(url: str, batch: dict, token: str | None) -> dict:
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     if token:
@@ -174,6 +206,11 @@ def parse_args(argv=None):
     parser.add_argument("--start-row", type=int, default=0, help="index de la première ligne horaire")
     parser.add_argument("--rows", type=int, help="nombre d'heures à envoyer (défaut : jusqu'à la fin)")
     parser.add_argument("--gateway", default=os.environ.get("SIM_GATEWAY", "http://localhost:8080"))
+    parser.add_argument("--keycloak", default=os.environ.get("SIM_KEYCLOAK", "http://localhost:8180"),
+                        help="URL de Keycloak (realm ecosense)")
+    parser.add_argument("--client-id", default=os.environ.get("SIM_CLIENT_ID", "ecosense-simulator"))
+    parser.add_argument("--client-secret", default=os.environ.get("SIM_CLIENT_SECRET"),
+                        help="secret du client SENSOR (défaut : SIM_CLIENT_SECRET)")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models")
     parser.add_argument("--inject-anomaly", action="store_true")
@@ -185,6 +222,17 @@ def parse_args(argv=None):
     if not args.dataset:
         parser.error("--dataset ou --scenario requis")
     return args
+
+
+def token_source(args):
+    """SIM_TOKEN wins when set (fixed token); otherwise client credentials against Keycloak."""
+    fixed = os.environ.get("SIM_TOKEN")
+    if fixed:
+        return lambda: fixed
+    if not args.client_secret:
+        return None
+    token_url = args.keycloak.rstrip("/") + "/realms/ecosense/protocol/openid-connect/token"
+    return TokenProvider(token_url, args.client_id, args.client_secret).get
 
 
 def run(args) -> int:
@@ -210,18 +258,21 @@ def run(args) -> int:
         inject_anomaly(selected[args.anomaly_row], meta["target"], sigma, args.anomaly_sigma)
 
     url = args.gateway.rstrip("/") + "/api/observations"
-    token = os.environ.get("SIM_TOKEN")
+    tokens = token_source(args)
+    if tokens is None:
+        print("--client-secret (ou SIM_CLIENT_SECRET) requis", file=sys.stderr)
+        return 2
     pause = 3600.0 / args.speed if args.speed > 0 else 0.0
     sent = 0
     for i, row in enumerate(selected):
         batch = build_batch(dataset, features, row)
         try:
-            result = post_batch(url, batch, token)
+            result = post_batch(url, batch, tokens())
         except urllib.error.HTTPError as e:
             print(f"{batch['timestamp']} HTTP {e.code}: {e.read().decode(errors='replace')}", file=sys.stderr)
             return 1
         except urllib.error.URLError as e:
-            print(f"{url} injoignable : {e.reason}", file=sys.stderr)
+            print(f"{url} ou Keycloak injoignable : {e.reason}", file=sys.stderr)
             return 1
         sent += 1
         marker = " (anomalie)" if args.inject_anomaly and i == args.anomaly_row else ""

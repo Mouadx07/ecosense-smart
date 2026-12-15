@@ -32,6 +32,7 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import ma.emsi.ecosense.prediction.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -45,6 +46,9 @@ class ScheduleTest {
 	@ServiceConnection
 	static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
 
+	static final String SERVICE_TOKEN_RESPONSE = """
+			{"access_token": "service-token", "token_type": "Bearer", "expires_in": 300}""";
+
 	static final WireMockServer WIREMOCK = new WireMockServer(options().dynamicPort());
 
 	static {
@@ -56,6 +60,7 @@ class ScheduleTest {
 	@DynamicPropertySource
 	static void services(DynamicPropertyRegistry registry) {
 		registry.add("spring.cloud.discovery.client.simple.instances.observation-service[0].uri", WIREMOCK::baseUrl);
+		registry.add("spring.security.oauth2.client.provider.keycloak.token-uri", () -> WIREMOCK.baseUrl() + "/token");
 		registry.add("spring.cloud.discovery.client.simple.instances.ai-inference[0].uri", WIREMOCK::baseUrl);
 	}
 
@@ -73,6 +78,8 @@ class ScheduleTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
+		WIREMOCK.stubFor(post(urlPathEqualTo("/token")).willReturn(okJson(SERVICE_TOKEN_RESPONSE)));
 	}
 
 	@Test

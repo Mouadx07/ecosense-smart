@@ -36,6 +36,7 @@ import ma.emsi.ecosense.alert.document.EventSource;
 import ma.emsi.ecosense.alert.document.RuleType;
 import ma.emsi.ecosense.alert.document.Severity;
 import ma.emsi.ecosense.alert.repository.AlertRepository;
+import ma.emsi.ecosense.alert.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -60,6 +61,7 @@ class AlertControllerTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
 	}
 
 	@Test
@@ -163,6 +165,7 @@ class AlertControllerTest {
 		HttpClient client = HttpClient.newHttpClient();
 		HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/alerts/stream"))
 				.header("Accept", "text/event-stream")
+				.header("Authorization", "Bearer " + TestJwt.token("VIEWER"))
 				.GET().build();
 		HttpResponse<Stream<String>> response = client.send(request, HttpResponse.BodyHandlers.ofLines());
 		assertThat(response.statusCode()).isEqualTo(200);

@@ -1,0 +1,128 @@
+{
+  "realm": "ecosense",
+  "displayName": "EcoSense Smart",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "VIEWER",
+        "description": "Consultation des mesures, prévisions et alertes"
+      },
+      {
+        "name": "ANALYST",
+        "description": "Lancement de prévisions, imports, acquittement des alertes",
+        "composite": true,
+        "composites": { "realm": ["VIEWER"] }
+      },
+      {
+        "name": "ADMIN",
+        "description": "Administration des capteurs, règles et planifications",
+        "composite": true,
+        "composites": { "realm": ["ANALYST"] }
+      },
+      {
+        "name": "SENSOR",
+        "description": "Envoi de mesures (simulateur, capteurs)"
+      },
+      {
+        "name": "SERVICE",
+        "description": "Appels internes entre services"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ecosense-frontend",
+      "name": "EcoSense frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:5173",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    },
+    {
+      "clientId": "ecosense-simulator",
+      "name": "EcoSense simulator",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${SIMULATOR_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    },
+    {
+      "clientId": "ecosense-service",
+      "name": "EcoSense internal services",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${SERVICE_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-ecosense-simulator",
+      "enabled": true,
+      "serviceAccountClientId": "ecosense-simulator",
+      "realmRoles": ["SENSOR"]
+    },
+    {
+      "username": "service-account-ecosense-service",
+      "enabled": true,
+      "serviceAccountClientId": "ecosense-service",
+      "realmRoles": ["SERVICE"]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@ecosense.local",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Viewer",
+      "credentials": [{ "type": "password", "value": "viewer", "temporary": false }],
+      "realmRoles": ["VIEWER"]
+    },
+    {
+      "username": "analyst",
+      "enabled": true,
+      "email": "analyst@ecosense.local",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Analyst",
+      "credentials": [{ "type": "password", "value": "analyst", "temporary": false }],
+      "realmRoles": ["ANALYST"]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@ecosense.local",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}

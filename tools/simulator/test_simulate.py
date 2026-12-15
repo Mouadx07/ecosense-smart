@@ -1,5 +1,9 @@
+import io
+import json
 import tempfile
+import urllib.parse
 import unittest
+import unittest.mock
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -66,6 +70,32 @@ class SimulatorTest(unittest.TestCase):
         simulate.inject_anomaly(row, meta["target"], meta["outlier"]["sigma_residual_1h_validation"], 4)
         self.assertAlmostEqual(row.values["CO(GT)"], 1.0 + 4 * meta["outlier"]["sigma_residual_1h_validation"])
 
+
+    def test_token_is_cached_and_renewed_before_expiry(self):
+        calls = []
+        now = [0.0]
+
+        def opener(request, timeout):
+            calls.append(urllib.parse.parse_qs(request.data.decode()))
+            return io.BytesIO(json.dumps({"access_token": f"t{len(calls)}", "expires_in": 300}).encode())
+
+        provider = simulate.TokenProvider("http://kc/token", "ecosense-simulator", "secret",
+                                          opener=opener, clock=lambda: now[0])
+        self.assertEqual(provider.get(), "t1")
+        now[0] = 200
+        self.assertEqual(provider.get(), "t1")
+        now[0] = 271
+        self.assertEqual(provider.get(), "t2")
+        self.assertEqual(calls[0]["grant_type"], ["client_credentials"])
+        self.assertEqual(calls[0]["client_id"], ["ecosense-simulator"])
+        self.assertEqual(calls[0]["client_secret"], ["secret"])
+
+    def test_fixed_token_overrides_client_credentials(self):
+        args = simulate.parse_args(["--dataset", "jena", "--client-secret", "s"])
+        with unittest.mock.patch.dict("os.environ", {"SIM_TOKEN": "fixed"}):
+            self.assertEqual(simulate.token_source(args)(), "fixed")
+        with unittest.mock.patch.dict("os.environ", {}, clear=True):
+            self.assertIsNone(simulate.token_source(simulate.parse_args(["--dataset", "jena"])))
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -41,6 +42,7 @@ public class AlertController {
 		this.streamService = streamService;
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping
 	public List<AlertResponse> search(@RequestParam(required = false) AlertStatus status,
 			@RequestParam(required = false) UUID sensorId,
@@ -51,16 +53,19 @@ public class AlertController {
 		return alertService.search(new AlertSearchCriteria(status, sensorId, from, to), page, size);
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
 	public SseEmitter stream() {
 		return streamService.subscribe();
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping("/{id}")
 	public AlertResponse findById(@PathVariable String id) {
 		return alertService.findById(id);
 	}
 
+	@PreAuthorize("hasRole('ANALYST')")
 	@PatchMapping("/{id}/acknowledge")
 	public AlertResponse acknowledge(@PathVariable String id, @Valid @RequestBody AcknowledgeRequest request,
 			Principal principal) {

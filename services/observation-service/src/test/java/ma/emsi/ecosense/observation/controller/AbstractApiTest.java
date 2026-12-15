@@ -9,6 +9,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import io.restassured.RestAssured;
+import ma.emsi.ecosense.observation.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -36,6 +37,7 @@ abstract class AbstractApiTest {
 	@BeforeEach
 	void configureRestAssured() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN", "SENSOR", "SERVICE");
 	}
 
 }

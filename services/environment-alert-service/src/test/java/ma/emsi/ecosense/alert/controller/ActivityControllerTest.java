@@ -33,6 +33,7 @@ import io.restassured.RestAssured;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent.MeasurementValue;
 import ma.emsi.ecosense.alert.service.ActivityService;
+import ma.emsi.ecosense.alert.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -55,6 +56,7 @@ class ActivityControllerTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
 	}
 
 	@Test
@@ -99,6 +101,7 @@ class ActivityControllerTest {
 		HttpClient client = HttpClient.newHttpClient();
 		HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/activity/stream"))
 				.header("Accept", "text/event-stream")
+				.header("Authorization", "Bearer " + TestJwt.token("VIEWER"))
 				.GET().build();
 		HttpResponse<Stream<String>> response = client.send(request, HttpResponse.BodyHandlers.ofLines());
 		assertThat(response.statusCode()).isEqualTo(200);
@@ -121,6 +124,12 @@ class ActivityControllerTest {
 	private static ObservationIngestedEvent observation() {
 		return new ObservationIngestedEvent(UUID.randomUUID(), Instant.now(), UUID.randomUUID(), "AIRQ",
 				Instant.parse("2026-12-01T10:00:00Z"), List.of(new MeasurementValue("CO", 2.1, "VALID")));
+	}
+
+	@Test
+	void recentActivityRequiresToken() {
+		given().auth().none().when().get("/api/activity/recent").then().statusCode(401);
+		given().auth().oauth2(TestJwt.token("VIEWER")).when().get("/api/activity/recent").then().statusCode(200);
 	}
 
 }

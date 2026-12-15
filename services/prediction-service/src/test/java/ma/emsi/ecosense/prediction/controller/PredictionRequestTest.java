@@ -4,6 +4,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalToJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.matchingJsonPath;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
@@ -51,6 +52,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
+import ma.emsi.ecosense.prediction.TestJwt;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.cloud.config.enabled=false",
@@ -67,6 +69,9 @@ class PredictionRequestTest {
 	@ServiceConnection
 	static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
 
+	static final String SERVICE_TOKEN_RESPONSE = """
+			{"access_token": "service-token", "token_type": "Bearer", "expires_in": 300}""";
+
 	static final WireMockServer WIREMOCK = new WireMockServer(options().dynamicPort());
 
 	static {
@@ -78,6 +83,7 @@ class PredictionRequestTest {
 	@DynamicPropertySource
 	static void services(DynamicPropertyRegistry registry) {
 		registry.add("spring.cloud.discovery.client.simple.instances.observation-service[0].uri", WIREMOCK::baseUrl);
+		registry.add("spring.security.oauth2.client.provider.keycloak.token-uri", () -> WIREMOCK.baseUrl() + "/token");
 		registry.add("spring.cloud.discovery.client.simple.instances.ai-inference[0].uri", WIREMOCK::baseUrl);
 	}
 
@@ -109,7 +115,9 @@ class PredictionRequestTest {
 	@BeforeEach
 	void setUp() {
 		RestAssured.port = port;
+		RestAssured.requestSpecification = TestJwt.as("ADMIN");
 		WIREMOCK.resetAll();
+		WIREMOCK.stubFor(post(urlPathEqualTo("/token")).willReturn(okJson(SERVICE_TOKEN_RESPONSE)));
 		cacheManager.getCacheNames().forEach(name -> cacheManager.getCache(name).clear());
 		circuitBreakers.circuitBreaker("ai-inference").reset();
 		stubModel("uci_air_quality", "gru", UCI_METADATA);
@@ -386,5 +394,48 @@ class PredictionRequestTest {
 			              {"horizon":6,"variable":"T (degC)","lower":18.9,"upper":21.3,"coverage":0.9},
 			              {"horizon":24,"variable":"T (degC)","lower":15.4,"upper":18.6,"coverage":0.9}],
 			 "exceedance_probability":0.73,"latency_ms":41.0}""";
+
+	@Test
+	void rejectsRequestWithoutToken() {
+		given().auth().none()
+				.contentType(ContentType.JSON)
+				.body(Map.of("sensorId", UUID.randomUUID(), "modelType", "GRU"))
+		.when()
+				.post("/api/predictions")
+		.then()
+				.statusCode(401)
+				.body("status", org.hamcrest.Matchers.equalTo(401))
+				.body("path", org.hamcrest.Matchers.equalTo("/api/predictions"));
+	}
+
+	@Test
+	void viewerCannotCreatePrediction() {
+		given().auth().oauth2(TestJwt.token("VIEWER"))
+				.contentType(ContentType.JSON)
+				.body(Map.of("sensorId", UUID.randomUUID(), "modelType", "GRU"))
+		.when()
+				.post("/api/predictions")
+		.then()
+				.statusCode(403)
+				.body("error", org.hamcrest.Matchers.equalTo("Forbidden"));
+	}
+
+	@Test
+	void analystCreatesPredictionAndWindowCallCarriesServiceToken() {
+		UUID sensorId = UUID.randomUUID();
+		stubWindow(sensorId, "UCI_AIR_QUALITY", List.of("PT08.S1", "CO", "T"), UCI_ROWS, 1.0 / 12);
+		stubPredict(UCI_PREDICTION);
+
+		given().auth().oauth2(TestJwt.token("ANALYST"))
+				.contentType(ContentType.JSON)
+				.body(Map.of("sensorId", sensorId, "modelType", "GRU"))
+		.when()
+				.post("/api/predictions")
+		.then()
+				.statusCode(201);
+
+		WIREMOCK.verify(getRequestedFor(urlPathEqualTo("/api/observations/window"))
+				.withHeader("Authorization", equalTo("Bearer service-token")));
+	}
 
 }

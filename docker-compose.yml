@@ -126,14 +126,20 @@ services:
   keycloak:
     <<: *core
     image: quay.io/keycloak/keycloak:26.4
-    command: start-dev
+    command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
       KC_HEALTH_ENABLED: "true"
       KC_HTTP_PORT: 8080
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      SIMULATOR_CLIENT_SECRET: ${SIMULATOR_CLIENT_SECRET}
+      SERVICE_CLIENT_SECRET: ${SERVICE_CLIENT_SECRET}
     ports:
       - "${KEYCLOAK_PORT}:8080"
+    volumes:
+      - ./infra/keycloak:/opt/keycloak/data/import:ro
     healthcheck:
       test:
         - CMD-SHELL
@@ -181,6 +187,8 @@ services:
     build: ./infra/api-gateway
     image: ecosense/api-gateway
     environment:
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
       CONFIG_FAIL_FAST: "true"
       CONSUL_HOST: consul
@@ -210,6 +218,8 @@ services:
     build: ./services/observation-service
     image: ecosense/observation-service
     environment:
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
       CONFIG_FAIL_FAST: "true"
       CONSUL_HOST: consul
@@ -247,6 +257,9 @@ services:
     build: ./services/prediction-service
     image: ecosense/prediction-service
     environment:
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
+      SERVICE_CLIENT_SECRET: ${SERVICE_CLIENT_SECRET}
       CONFIG_SERVER_URL: http://config-server:8888
       CONFIG_FAIL_FAST: "true"
       CONSUL_HOST: consul
@@ -284,6 +297,8 @@ services:
     build: ./services/environment-alert-service
     image: ecosense/environment-alert-service
     environment:
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
       CONFIG_FAIL_FAST: "true"
       CONSUL_HOST: consul

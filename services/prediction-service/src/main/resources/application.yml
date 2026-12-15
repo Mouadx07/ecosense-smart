@@ -17,6 +17,19 @@ spring:
           ai-inference:
             connect-timeout: 2000
             read-timeout: 2000
+  security:
+    oauth2:
+      client:
+        registration:
+          ecosense-service:
+            provider: keycloak
+            client-id: ${SERVICE_CLIENT_ID:ecosense-service}
+            client-secret: ${SERVICE_CLIENT_SECRET:}
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            # explicit endpoint: discovery would compare the public issuer with the internal URL
+            token-uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8180}/realms/ecosense/protocol/openid-connect/token
   datasource:
     url: jdbc:postgresql://${PREDICTION_DB_HOST:localhost}:${PREDICTION_DB_PORT:5434}/${PREDICTION_DB_NAME:prediction_db}
     username: ${PREDICTION_DB_USER:ecosense}

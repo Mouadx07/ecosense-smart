@@ -40,7 +40,7 @@ class AlertServiceApplicationTests {
 
 	@Test
 	void unknownPathReturnsErrorResponse() {
-		RestAssured.given().port(port)
+		RestAssured.given().port(port).auth().oauth2(TestJwt.token("VIEWER"))
 				.when().get("/api/v1/unknown")
 				.then().statusCode(404)
 				.contentType(ContentType.JSON)

@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,12 +39,14 @@ public class ObservationController {
 		this.queryService = queryService;
 	}
 
+	@PreAuthorize("hasRole('SENSOR')")
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public MeasurementBatchResponse ingest(@Valid @RequestBody MeasurementBatchRequest batch) {
 		return observationService.ingest(batch);
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping
 	public List<MeasurementResponse> search(
 			@RequestParam(required = false) UUID sensorId,
@@ -55,11 +58,13 @@ public class ObservationController {
 		return queryService.search(sensorId, variable, from, to, page, size);
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping("/{id}")
 	public MeasurementResponse findById(@PathVariable String id) {
 		return queryService.findById(id);
 	}
 
+	@PreAuthorize("hasRole('VIEWER')")
 	@GetMapping("/trends")
 	public TrendResponse trends(
 			@RequestParam UUID sensorId,
@@ -70,6 +75,7 @@ public class ObservationController {
 		return queryService.trends(sensorId, variable, from, to, bucket);
 	}
 
+	@PreAuthorize("hasRole('SERVICE')")
 	@GetMapping("/window")
 	public WindowResponse window(@RequestParam UUID sensorId, @RequestParam @Min(1) @Max(2000) int size) {
 		return queryService.window(sensorId, size);
