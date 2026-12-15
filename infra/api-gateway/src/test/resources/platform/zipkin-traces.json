@@ -1,0 +1,38 @@
+[
+  [
+    {"traceId": "aaaa000000000001", "id": "a1", "name": "http get /actuator/health", "kind": "SERVER",
+     "timestamp": 1797372780000000, "duration": 2000,
+     "localEndpoint": {"serviceName": "prediction-service"}, "tags": {"uri": "/actuator/health", "method": "GET"}}
+  ],
+  [
+    {"traceId": "4f1a9e000000c92b", "id": "r1", "name": "ecosense.prediction.scheduled",
+     "timestamp": 1797371700000000, "duration": 40000,
+     "localEndpoint": {"serviceName": "prediction-service"}, "tags": {"model": "GRU"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "r1", "id": "c1", "name": "http get", "kind": "CLIENT",
+     "timestamp": 1797371700001000, "duration": 8000, "localEndpoint": {"serviceName": "prediction-service"},
+     "tags": {"clientName": "ma.emsi.ecosense.prediction.client.ObservationClient", "http.method": "GET",
+              "http.url": "/window?sensorId={sensorId}&size={size}"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "c1", "id": "s1", "name": "http get /api/observations/window",
+     "kind": "SERVER", "timestamp": 1797371700002000, "duration": 6000,
+     "localEndpoint": {"serviceName": "observation-service"},
+     "tags": {"method": "GET", "uri": "/api/observations/window"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "s1", "id": "sec1", "name": "secured request",
+     "timestamp": 1797371700002500, "duration": 5000, "localEndpoint": {"serviceName": "observation-service"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "sec1", "id": "db1", "name": "query", "kind": "CLIENT",
+     "timestamp": 1797371700003000, "duration": 3000, "localEndpoint": {"serviceName": "observation-service"},
+     "tags": {"db.system": "postgresql"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "r1", "id": "i1", "name": "http post", "kind": "CLIENT",
+     "timestamp": 1797371700010000, "duration": 20000, "localEndpoint": {"serviceName": "prediction-service"},
+     "tags": {"clientName": "ma.emsi.ecosense.prediction.client.InferenceClient", "http.method": "POST",
+              "http.url": "/predict"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "r1", "id": "k1", "name": "prediction.created send",
+     "kind": "PRODUCER", "timestamp": 1797371700031000, "duration": 2000,
+     "localEndpoint": {"serviceName": "prediction-service"}, "tags": {"messaging.system": "kafka"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "k1", "id": "k2", "name": "prediction.created process",
+     "kind": "CONSUMER", "timestamp": 1797371700034000, "duration": 6000,
+     "localEndpoint": {"serviceName": "environment-alert-service"}, "tags": {"messaging.system": "kafka"}},
+    {"traceId": "4f1a9e000000c92b", "parentId": "k2", "id": "e1", "name": "alert rule evaluation",
+     "timestamp": 1797371700035000, "duration": 4000,
+     "localEndpoint": {"serviceName": "environment-alert-service"}, "tags": {"source": "forecast"}}
+  ]
+]

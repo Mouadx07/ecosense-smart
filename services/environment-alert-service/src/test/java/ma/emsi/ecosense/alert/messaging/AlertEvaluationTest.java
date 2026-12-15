@@ -111,6 +111,7 @@ class AlertEvaluationTest {
 
 		send(PREDICTIONS, event);
 		awaitTrue(() -> alertsOf(sensorId).size() == 1);
+		double duplicatesBefore = duplicates("prediction.created");
 
 		send(PREDICTIONS, event);
 		PredictionCreatedEvent marker = prediction(sensorId, 1.0, 1.0, 0.1, 0.4);
@@ -119,6 +120,7 @@ class AlertEvaluationTest {
 
 		List<Alert> raised = alertsOf(sensorId);
 		assertThat(raised).hasSize(1);
+		assertThat(duplicates("prediction.created")).isEqualTo(duplicatesBefore + 1);
 		Alert alert = raised.getFirst();
 		assertThat(alert.getType()).isEqualTo(RuleType.THRESHOLD);
 		assertThat(alert.getSource()).isEqualTo(EventSource.PREDICTION);
@@ -317,6 +319,10 @@ class AlertEvaluationTest {
 
 	private double earlyWarnings(String outcome) {
 		return meterRegistry.get("ecosense.early.warning").tag("outcome", outcome).counter().count();
+	}
+
+	private double duplicates(String topic) {
+		return meterRegistry.get("ecosense.kafka.duplicates").tag("topic", topic).counter().count();
 	}
 
 	private void send(String topic, Object event) {

@@ -25,3 +25,12 @@ spring:
               uri: lb://environment-alert-service
               predicates:
                 - Path=/api/alerts/**,/api/alert-rules/**,/api/activity/**
+
+ecosense:
+  platform:
+    consul-url: http://${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+    prometheus-url: ${PROMETHEUS_URL:http://localhost:9090}
+    zipkin-url: ${ZIPKIN_URL:http://localhost:9411}
+    keycloak-url: ${KEYCLOAK_INTERNAL_URL:http://localhost:8180}
+    kafka-bootstrap: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    timeout: 2s

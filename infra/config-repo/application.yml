@@ -41,6 +41,10 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+    distribution:
+      # buckets let Prometheus compute p95 latencies
+      percentiles-histogram:
+        http.server.requests: true
 
 logging:
   structured:

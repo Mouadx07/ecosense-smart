@@ -1,0 +1,254 @@
+openapi: 3.0.3
+info:
+  title: api-gateway API
+  version: 1.0.0
+  description: Contrat REST propre à api-gateway (vue plateforme) -- EcoSense Smart. Les autres chemins /api/**
+    sont routés vers les services et décrits dans leurs propres contrats.
+servers:
+- url: http://localhost:8080
+paths:
+  /api/platform/overview:
+    get:
+      summary: État en direct de la plateforme (composants, flux Kafka, résilience)
+      tags:
+      - api-gateway
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN. Agrège Consul, Prometheus et le broker Kafka, chaque source interrogée
+        en parallèle avec un délai de 2 s. Une source indisponible donne UNKNOWN ou null, la réponse reste 200.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatformOverview'
+        '401':
+          description: Jeton absent ou invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle insuffisant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/platform/traces/latest:
+    get:
+      summary: Dernière trace de prévision qui atteint ai-inference, aplatie
+      tags:
+      - api-gateway
+      security:
+      - bearerAuth: []
+      description: 'Rôle requis : ADMIN. Lue dans Zipkin ; les spans sont triés par début et indentés selon
+        leur parent.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraceSummary'
+        '401':
+          description: Jeton absent ou invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Rôle insuffisant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Aucune trace récente (ou Zipkin indisponible)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    PlatformOverview:
+      type: object
+      properties:
+        generatedAt:
+          type: string
+          format: date-time
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComponentStatus'
+        kafkaTopics:
+          type: array
+          items:
+            $ref: '#/components/schemas/KafkaTopicFlow'
+        resilience:
+          $ref: '#/components/schemas/Resilience'
+      required:
+      - generatedAt
+      - components
+      - kafkaTopics
+      - resilience
+    ComponentStatus:
+      type: object
+      properties:
+        name:
+          type: string
+          example: prediction-service
+        kind:
+          type: string
+          enum:
+          - GATEWAY
+          - SERVICE
+          - INFERENCE
+          - BROKER
+          - INFRASTRUCTURE
+        port:
+          type: integer
+          example: 8082
+        store:
+          type: string
+          nullable: true
+          example: PostgreSQL
+        status:
+          type: string
+          enum:
+          - UP
+          - DOWN
+          - UNKNOWN
+        metricLabel:
+          type: string
+          nullable: true
+          example: p95
+        metricValue:
+          type: string
+          nullable: true
+          description: Valeur déjà formatée avec son unité ; null si la métrique n'existe pas.
+          example: 42 ms
+        trafficLastMinute:
+          type: boolean
+          nullable: true
+      required:
+      - name
+      - kind
+      - port
+      - status
+    KafkaTopicFlow:
+      type: object
+      properties:
+        topic:
+          type: string
+          example: observation.ingested
+        messagesPerMinute:
+          type: number
+          format: double
+          nullable: true
+        lag:
+          type: integer
+          format: int64
+          nullable: true
+        deadLetters:
+          type: integer
+          format: int64
+          nullable: true
+          description: Messages publiés sur <topic>.DLT depuis le démarrage des producteurs.
+        consumers:
+          type: array
+          items:
+            type: string
+      required:
+      - topic
+      - consumers
+    Resilience:
+      type: object
+      properties:
+        aiInferenceBreaker:
+          type: string
+          enum:
+          - CLOSED
+          - OPEN
+          - HALF_OPEN
+          - UNKNOWN
+        duplicatesIgnored:
+          type: integer
+          format: int64
+          nullable: true
+      required:
+      - aiInferenceBreaker
+    TraceSummary:
+      type: object
+      properties:
+        traceId:
+          type: string
+        durationMs:
+          type: number
+          format: double
+        spans:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceSpan'
+      required:
+      - traceId
+      - durationMs
+      - spans
+    TraceSpan:
+      type: object
+      properties:
+        service:
+          type: string
+        operation:
+          type: string
+        depth:
+          type: integer
+        startMs:
+          type: number
+          format: double
+          description: Début relatif au début de la trace.
+        durationMs:
+          type: number
+          format: double
+        kind:
+          type: string
+          enum:
+          - HTTP
+          - DB
+          - KAFKA
+          - INFERENCE
+          - RULE
+      required:
+      - service
+      - operation
+      - depth
+      - startMs
+      - durationMs
+      - kind
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        traceId:
+          type: string
+      required:
+      - timestamp
+      - status
+      - error
+      - message
+      - path
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

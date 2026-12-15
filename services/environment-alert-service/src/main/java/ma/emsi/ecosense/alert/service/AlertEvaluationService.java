@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationRegistry;
 
 import ma.emsi.ecosense.alert.document.Alert;
 import ma.emsi.ecosense.alert.document.AlertRule;
@@ -65,10 +67,16 @@ public class AlertEvaluationService {
 
 	private final Counter earlyWarningNotConfirmed;
 
+	private final Counter duplicateObservations;
+
+	private final Counter duplicatePredictions;
+
+	private final ObservationRegistry observationRegistry;
+
 	public AlertEvaluationService(AlertRuleRepository ruleRepository, AlertRepository alertRepository,
 			ForecastSnapshotRepository snapshotRepository, ResidualPointRepository residualRepository,
 			ProcessedEventRepository processedEventRepository, AlertEventPublisher publisher,
-			AlertStreamService stream, MeterRegistry meterRegistry) {
+			AlertStreamService stream, MeterRegistry meterRegistry, ObservationRegistry observationRegistry) {
 		this.ruleRepository = ruleRepository;
 		this.alertRepository = alertRepository;
 		this.snapshotRepository = snapshotRepository;
@@ -78,6 +86,16 @@ public class AlertEvaluationService {
 		this.stream = stream;
 		this.earlyWarningConfirmed = earlyWarningCounter(meterRegistry, "confirmed");
 		this.earlyWarningNotConfirmed = earlyWarningCounter(meterRegistry, "not_confirmed");
+		this.duplicateObservations = duplicateCounter(meterRegistry, "observation.ingested");
+		this.duplicatePredictions = duplicateCounter(meterRegistry, "prediction.created");
+		this.observationRegistry = observationRegistry;
+	}
+
+	private static Counter duplicateCounter(MeterRegistry registry, String topic) {
+		return Counter.builder("ecosense.kafka.duplicates")
+				.description("Kafka events skipped because their eventId was already processed")
+				.tag("topic", topic)
+				.register(registry);
 	}
 
 	private static Counter earlyWarningCounter(MeterRegistry registry, String outcome) {
@@ -89,36 +107,48 @@ public class AlertEvaluationService {
 
 	public boolean evaluateForecast(PredictionCreatedEvent event) {
 		if (processedEventRepository.existsById(event.eventId())) {
+			duplicatePredictions.increment();
 			return false;
 		}
-		for (PredictedValue value : event.values()) {
-			saveSnapshot(event, value);
-		}
-		for (PredictedValue value : event.values()) {
-			evaluateForecastThresholds(event.sensorId(), value);
-			evaluateEarlyWarning(event, value);
-		}
+		ruleEvaluation("forecast").observe(() -> {
+			for (PredictedValue value : event.values()) {
+				saveSnapshot(event, value);
+			}
+			for (PredictedValue value : event.values()) {
+				evaluateForecastThresholds(event.sensorId(), value);
+				evaluateEarlyWarning(event, value);
+			}
+		});
 		processedEventRepository.save(new ProcessedEvent(event.eventId()));
 		return true;
 	}
 
 	public boolean evaluate(ObservationIngestedEvent event) {
 		if (processedEventRepository.existsById(event.eventId())) {
+			duplicateObservations.increment();
 			return false;
 		}
-		for (MeasurementValue value : event.values()) {
-			if (value.value() == null || !VALID.equals(value.quality())) {
-				continue;
+		ruleEvaluation("observation").observe(() -> {
+			for (MeasurementValue value : event.values()) {
+				if (value.value() == null || !VALID.equals(value.quality())) {
+					continue;
+				}
+				resolveThresholdAlerts(event, value);
+				closeEarlyWarnings(event, value);
+				evaluateObservationThresholds(event, value);
+				snapshotRepository.findBySensorIdAndVariableCodeAndTargetTimeAndHorizonHours(event.sensorId(),
+						value.variableCode(), event.timestamp(), 1)
+						.ifPresent(snapshot -> evaluateResidual(event, value, snapshot));
 			}
-			resolveThresholdAlerts(event, value);
-			closeEarlyWarnings(event, value);
-			evaluateObservationThresholds(event, value);
-			snapshotRepository.findBySensorIdAndVariableCodeAndTargetTimeAndHorizonHours(event.sensorId(),
-					value.variableCode(), event.timestamp(), 1)
-					.ifPresent(snapshot -> evaluateResidual(event, value, snapshot));
-		}
+		});
 		processedEventRepository.save(new ProcessedEvent(event.eventId()));
 		return true;
+	}
+
+	private Observation ruleEvaluation(String source) {
+		return Observation.createNotStarted("ecosense.alert.evaluation", observationRegistry)
+				.contextualName("alert rule evaluation")
+				.lowCardinalityKeyValue("source", source);
 	}
 
 	private void saveSnapshot(PredictionCreatedEvent event, PredictedValue value) {

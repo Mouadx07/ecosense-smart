@@ -194,6 +194,9 @@ services:
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
       ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
+      ZIPKIN_URL: http://zipkin:9411
+      PROMETHEUS_URL: http://prometheus:9090
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     ports:
       - "${API_GATEWAY_PORT}:8080"
     depends_on:
