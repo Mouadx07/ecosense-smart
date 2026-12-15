@@ -13,6 +13,8 @@ import org.springframework.scheduling.TaskScheduler;
 import org.springframework.scheduling.support.CronTrigger;
 import org.springframework.stereotype.Component;
 
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationRegistry;
 import jakarta.annotation.PreDestroy;
 import ma.emsi.ecosense.prediction.entity.PredictionSchedule;
 import ma.emsi.ecosense.prediction.repository.PredictionScheduleRepository;
@@ -25,13 +27,15 @@ public class PredictionScheduler {
 	private final TaskScheduler taskScheduler;
 	private final PredictionScheduleRepository repository;
 	private final PredictionService predictionService;
+	private final ObservationRegistry observationRegistry;
 	private final Map<UUID, ScheduledFuture<?>> tasks = new HashMap<>();
 
 	public PredictionScheduler(TaskScheduler taskScheduler, PredictionScheduleRepository repository,
-			PredictionService predictionService) {
+			PredictionService predictionService, ObservationRegistry observationRegistry) {
 		this.taskScheduler = taskScheduler;
 		this.repository = repository;
 		this.predictionService = predictionService;
+		this.observationRegistry = observationRegistry;
 	}
 
 	@EventListener(ApplicationReadyEvent.class)
@@ -51,8 +55,12 @@ public class PredictionScheduler {
 	}
 
 	private void run(PredictionSchedule schedule) {
+		// one parent span, so the window, inference and event of a scheduled run share a trace
+		Observation observation = Observation.createNotStarted("ecosense.prediction.scheduled", observationRegistry)
+				.lowCardinalityKeyValue("model", schedule.getModelType().name())
+				.highCardinalityKeyValue("schedule", schedule.getId().toString());
 		try {
-			predictionService.runSchedule(schedule);
+			observation.observe(() -> predictionService.runSchedule(schedule));
 		}
 		catch (RuntimeException e) {
 			log.warn("Scheduled prediction {} failed for sensor {}: {}", schedule.getId(), schedule.getSensorId(),

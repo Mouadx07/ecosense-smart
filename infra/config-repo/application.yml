@@ -6,9 +6,15 @@ spring:
       discovery:
         prefer-ip-address: true
         health-check-path: /actuator/health
+        query-passing: true
         instance-id: ${spring.application.name}:${random.value}
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    # carry the trace context through Kafka headers
+    template:
+      observation-enabled: true
+    listener:
+      observation-enabled: true
   security:
     oauth2:
       resourceserver:

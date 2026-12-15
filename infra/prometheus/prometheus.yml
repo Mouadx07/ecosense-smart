@@ -6,3 +6,37 @@ scrape_configs:
   - job_name: prometheus
     static_configs:
       - targets: ["localhost:9090"]
+
+  - job_name: spring-services
+    metrics_path: /actuator/prometheus
+    consul_sd_configs:
+      - server: consul:8500
+        services:
+          - api-gateway
+          - observation-service
+          - prediction-service
+          - environment-alert-service
+    relabel_configs:
+      # instances of stopped containers stay registered with a critical check
+      - source_labels: [__meta_consul_health]
+        regex: passing|warning
+        action: keep
+      - source_labels: [__meta_consul_service]
+        target_label: service
+      - source_labels: [__meta_consul_service_id]
+        target_label: instance
+
+  - job_name: ai-inference
+    metrics_path: /metrics
+    consul_sd_configs:
+      - server: consul:8500
+        services:
+          - ai-inference
+    relabel_configs:
+      - source_labels: [__meta_consul_health]
+        regex: passing|warning
+        action: keep
+      - source_labels: [__meta_consul_service]
+        target_label: service
+      - source_labels: [__meta_consul_service_id]
+        target_label: instance

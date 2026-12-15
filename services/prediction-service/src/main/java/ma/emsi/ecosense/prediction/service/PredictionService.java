@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import feign.FeignException;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import ma.emsi.ecosense.prediction.client.ObservationClient;
 import ma.emsi.ecosense.prediction.dto.IntervalDto;
 import ma.emsi.ecosense.prediction.dto.ModelMetadata;
@@ -47,10 +49,11 @@ public class PredictionService {
 	private final PredictionMapper mapper;
 	private final ApplicationEventPublisher events;
 	private final TransactionTemplate tx;
+	private final MeterRegistry meterRegistry;
 
 	public PredictionService(PredictionRequestRepository requestRepository, PredictionRepository predictionRepository,
 			ObservationClient observationClient, InferenceGateway inference, PredictionMapper mapper,
-			ApplicationEventPublisher events, TransactionTemplate tx) {
+			ApplicationEventPublisher events, TransactionTemplate tx, MeterRegistry meterRegistry) {
 		this.requestRepository = requestRepository;
 		this.predictionRepository = predictionRepository;
 		this.observationClient = observationClient;
@@ -58,6 +61,7 @@ public class PredictionService {
 		this.mapper = mapper;
 		this.events = events;
 		this.tx = tx;
+		this.meterRegistry = meterRegistry;
 	}
 
 	public PredictionResponse requestPrediction(PredictionCreateRequest dto, String user) {
@@ -91,9 +95,11 @@ public class PredictionService {
 		request.setRequestedBy(user);
 		request = requestRepository.save(request);
 
+		String datasetName = dataset.name().toLowerCase(Locale.ROOT);
+		String modelName = dto.modelType().name().toLowerCase(Locale.ROOT);
+		Timer.Sample sample = Timer.start(meterRegistry);
+		String outcome = "failure";
 		try {
-			String datasetName = dataset.name().toLowerCase(Locale.ROOT);
-			String modelName = dto.modelType().name().toLowerCase(Locale.ROOT);
 			ModelMetadata meta = inference.getModel(datasetName, modelName);
 
 			WindowResponse window = window(dto.sensorId(), meta.inputRowsRequired());
@@ -108,7 +114,9 @@ public class PredictionService {
 			PredictResponse result = inference.predict(
 					new PredictRequest(datasetName, modelName, window.values(), window.timestamps()));
 			UUID requestId = request.getId();
-			return tx.execute(status -> save(requestId, window, meta, result, horizons));
+			PredictionResponse response = tx.execute(status -> save(requestId, window, meta, result, horizons));
+			outcome = "success";
+			return response;
 		}
 		catch (InsufficientDataException | InferenceUnavailableException | ResourceNotFoundException e) {
 			request.fail(e.getMessage());
@@ -119,6 +127,15 @@ public class PredictionService {
 			request.fail("Erreur inattendue");
 			requestRepository.save(request);
 			throw e;
+		}
+		finally {
+			sample.stop(Timer.builder("ecosense.prediction.latency")
+					.description("Window fetch, inference and persistence of one prediction")
+					.tag("dataset", datasetName)
+					.tag("model", modelName)
+					.tag("outcome", outcome)
+					.publishPercentileHistogram()
+					.register(meterRegistry));
 		}
 	}
 
