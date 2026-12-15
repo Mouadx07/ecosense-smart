@@ -15,8 +15,12 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @CompoundIndex(name = "sensorId_1_eventTime_-1", def = "{'sensorId': 1, 'eventTime': -1}")
 public class Alert {
 
+	public static final String SYSTEM = "system";
+
 	@Id
 	private String id;
+
+	private String ruleId;
 
 	private UUID sensorId;
 
@@ -42,6 +46,8 @@ public class Alert {
 
 	private Double driftRatio;
 
+	private String modelType;
+
 	private AlertStatus status = AlertStatus.OPEN;
 
 	private Instant raisedAt;
@@ -49,16 +55,27 @@ public class Alert {
 	private List<StatusChange> statusHistory = new ArrayList<>();
 
 	public void open(Instant at) {
-		changeStatus(AlertStatus.OPEN, null, at, null);
+		changeStatus(AlertStatus.OPEN, SYSTEM, at, null);
 		raisedAt = at;
 	}
 
 	public void acknowledge(String user) {
-		changeStatus(AlertStatus.ACKNOWLEDGED, user, Instant.now(), null);
+		acknowledge(user, null);
 	}
 
-	public void resolve() {
-		changeStatus(AlertStatus.RESOLVED, null, Instant.now(), null);
+	public void acknowledge(String user, String comment) {
+		if (status != AlertStatus.OPEN) {
+			throw new IllegalStateException("Alert " + id + " is " + status + ", only OPEN alerts can be acknowledged");
+		}
+		changeStatus(AlertStatus.ACKNOWLEDGED, user, Instant.now(), comment);
+	}
+
+	public void resolve(String comment) {
+		changeStatus(AlertStatus.RESOLVED, SYSTEM, Instant.now(), comment);
+	}
+
+	public boolean isActive() {
+		return status == AlertStatus.OPEN || status == AlertStatus.ACKNOWLEDGED;
 	}
 
 	private void changeStatus(AlertStatus newStatus, String user, Instant at, String comment) {
@@ -76,6 +93,14 @@ public class Alert {
 
 	public void setId(String id) {
 		this.id = id;
+	}
+
+	public String getRuleId() {
+		return ruleId;
+	}
+
+	public void setRuleId(String ruleId) {
+		this.ruleId = ruleId;
 	}
 
 	public UUID getSensorId() {
@@ -172,6 +197,14 @@ public class Alert {
 
 	public void setDriftRatio(Double driftRatio) {
 		this.driftRatio = driftRatio;
+	}
+
+	public String getModelType() {
+		return modelType;
+	}
+
+	public void setModelType(String modelType) {
+		this.modelType = modelType;
 	}
 
 	public AlertStatus getStatus() {

@@ -125,7 +125,7 @@ class AlertRepositoryTest {
 		assertThat(stored.getStatus()).isEqualTo(AlertStatus.ACKNOWLEDGED);
 		assertThat(stored.getStatusHistory()).extracting(StatusChange::getStatus, StatusChange::getChangedBy)
 				.containsExactly(
-						org.assertj.core.groups.Tuple.tuple(AlertStatus.OPEN, null),
+						org.assertj.core.groups.Tuple.tuple(AlertStatus.OPEN, "system"),
 						org.assertj.core.groups.Tuple.tuple(AlertStatus.ACKNOWLEDGED, "analyst"));
 		assertThat(alerts.findByStatusOrderByRaisedAtDesc(AlertStatus.ACKNOWLEDGED, PageRequest.of(0, 10)))
 				.hasSize(1);

@@ -23,6 +23,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.context.ActiveProfiles;
+
+import io.micrometer.core.instrument.MeterRegistry;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.mongodb.MongoDBContainer;
 
@@ -33,6 +35,7 @@ import ma.emsi.ecosense.alert.document.Comparator;
 import ma.emsi.ecosense.alert.document.EventSource;
 import ma.emsi.ecosense.alert.document.RuleType;
 import ma.emsi.ecosense.alert.document.Severity;
+import ma.emsi.ecosense.alert.document.StatusChange;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent;
 import ma.emsi.ecosense.alert.event.ObservationIngestedEvent.MeasurementValue;
 import ma.emsi.ecosense.alert.event.PredictionCreatedEvent;
@@ -90,6 +93,9 @@ class AlertEvaluationTest {
 
 	@Autowired
 	ProcessedEventRepository processedEvents;
+
+	@Autowired
+	MeterRegistry meterRegistry;
 
 	@Test
 	void forecastAboveThresholdRaisesOneAlertAndDuplicateIsIgnored() {
@@ -187,6 +193,87 @@ class AlertEvaluationTest {
 		awaitTrue(() -> processedEvents.existsById(unlikely.eventId()));
 
 		assertThat(alertsOf(sensorId)).isEmpty();
+	}
+
+	@Test
+	void thresholdAlertResolvesWhenLaterObservationIsBackUnderThreshold() {
+		UUID sensorId = UUID.randomUUID();
+		AlertRule rule = threshold(sensorId);
+		rule.setSource(EventSource.OBSERVATION);
+		rule.setHorizonHours(null);
+		rules.save(rule);
+
+		ObservationIngestedEvent high = observation(sensorId, T0, 5.0);
+		send(OBSERVATIONS, high);
+		awaitTrue(() -> processedEvents.existsById(high.eventId()));
+		assertThat(alertsOf(sensorId)).singleElement().satisfies(alert -> {
+			assertThat(alert.getStatus()).isEqualTo(AlertStatus.OPEN);
+			assertThat(alert.getRuleId()).isEqualTo(rule.getId());
+		});
+
+		ObservationIngestedEvent stillHigh = observation(sensorId, T0.plusSeconds(3600), 4.5);
+		send(OBSERVATIONS, stillHigh);
+		awaitTrue(() -> processedEvents.existsById(stillHigh.eventId()));
+		assertThat(alertsOf(sensorId)).filteredOn(alert -> alert.getStatus() == AlertStatus.RESOLVED).isEmpty();
+
+		ObservationIngestedEvent back = observation(sensorId, T0.plusSeconds(7200), 3.0);
+		send(OBSERVATIONS, back);
+		awaitTrue(() -> processedEvents.existsById(back.eventId()));
+
+		List<Alert> raised = alertsOf(sensorId);
+		assertThat(raised).hasSize(2).allSatisfy(alert -> {
+			assertThat(alert.getStatus()).isEqualTo(AlertStatus.RESOLVED);
+			assertThat(alert.getStatusHistory()).last().extracting(StatusChange::getStatus)
+					.isEqualTo(AlertStatus.RESOLVED);
+		});
+	}
+
+	@Test
+	void earlyWarningIsClosedByTheObservationAtItsTargetTime() {
+		double confirmedBefore = earlyWarnings("confirmed");
+		double notConfirmedBefore = earlyWarnings("not_confirmed");
+		UUID exceeded = UUID.randomUUID();
+		UUID stayedLow = UUID.randomUUID();
+		for (UUID sensorId : List.of(exceeded, stayedLow)) {
+			rules.save(earlyWarning(sensorId));
+			rules.save(threshold(sensorId));
+			PredictionCreatedEvent likely = prediction(sensorId, 2.0, 3.0, 0.6, 0.4);
+			send(PREDICTIONS, likely);
+			awaitTrue(() -> processedEvents.existsById(likely.eventId()));
+		}
+		Instant target = T0.plusSeconds(6 * 3600);
+
+		ObservationIngestedEvent before = observation(exceeded, T0.plusSeconds(3600), 5.0);
+		send(OBSERVATIONS, before);
+		awaitTrue(() -> processedEvents.existsById(before.eventId()));
+		assertThat(alertsOf(exceeded)).singleElement()
+				.satisfies(alert -> assertThat(alert.getStatus()).isEqualTo(AlertStatus.OPEN));
+
+		ObservationIngestedEvent high = observation(exceeded, target, 4.5);
+		ObservationIngestedEvent low = observation(stayedLow, target, 3.0);
+		send(OBSERVATIONS, high);
+		send(OBSERVATIONS, low);
+		awaitTrue(() -> processedEvents.existsById(high.eventId()) && processedEvents.existsById(low.eventId()));
+
+		assertThat(alertsOf(exceeded)).singleElement().satisfies(alert -> {
+			assertThat(alert.getStatus()).isEqualTo(AlertStatus.RESOLVED);
+			assertThat(alert.getThresholdValue()).isEqualTo(4.10);
+			assertThat(alert.getModelType()).isEqualTo("GRU");
+			assertThat(alert.getObservedValue()).isEqualTo(4.5);
+			assertThat(alert.getStatusHistory()).last().extracting(StatusChange::getComment)
+					.isEqualTo("dépassement confirmé");
+		});
+		assertThat(alertsOf(stayedLow)).singleElement().satisfies(alert -> {
+			assertThat(alert.getStatus()).isEqualTo(AlertStatus.RESOLVED);
+			assertThat(alert.getStatusHistory()).last().extracting(StatusChange::getComment)
+					.isEqualTo("non confirmé");
+		});
+		assertThat(earlyWarnings("confirmed")).isEqualTo(confirmedBefore + 1);
+		assertThat(earlyWarnings("not_confirmed")).isEqualTo(notConfirmedBefore + 1);
+	}
+
+	private double earlyWarnings(String outcome) {
+		return meterRegistry.get("ecosense.early.warning").tag("outcome", outcome).counter().count();
 	}
 
 	private void send(String topic, Object event) {

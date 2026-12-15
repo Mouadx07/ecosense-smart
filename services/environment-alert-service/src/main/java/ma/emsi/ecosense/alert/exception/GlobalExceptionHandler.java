@@ -71,6 +71,11 @@ public class GlobalExceptionHandler {
 				request);
 	}
 
+	@ExceptionHandler(InvalidAlertStateException.class)
+	ResponseEntity<ErrorResponse> handleInvalidState(InvalidAlertStateException ex, HttpServletRequest request) {
+		return build(HttpStatus.CONFLICT, ex.getMessage(), request);
+	}
+
 	@ExceptionHandler(DuplicateKeyException.class)
 	ResponseEntity<ErrorResponse> handleConflict(DuplicateKeyException ex, HttpServletRequest request) {
 		return build(HttpStatus.CONFLICT, "Resource conflicts with existing data", request);

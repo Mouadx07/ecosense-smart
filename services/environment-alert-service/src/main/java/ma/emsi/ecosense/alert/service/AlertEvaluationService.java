@@ -1,11 +1,16 @@
 package ma.emsi.ecosense.alert.service;
 
 import java.time.Instant;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 
 import ma.emsi.ecosense.alert.document.Alert;
 import ma.emsi.ecosense.alert.document.AlertRule;
@@ -34,6 +39,14 @@ public class AlertEvaluationService {
 
 	private static final String VALID = "VALID";
 
+	private static final Set<AlertStatus> ACTIVE = EnumSet.of(AlertStatus.OPEN, AlertStatus.ACKNOWLEDGED);
+
+	static final String CONFIRMED = "dépassement confirmé";
+
+	static final String NOT_CONFIRMED = "non confirmé";
+
+	static final String BACK_UNDER_THRESHOLD = "retour sous le seuil";
+
 	private final AlertRuleRepository ruleRepository;
 
 	private final AlertRepository alertRepository;
@@ -46,15 +59,32 @@ public class AlertEvaluationService {
 
 	private final AlertEventPublisher publisher;
 
+	private final AlertStreamService stream;
+
+	private final Counter earlyWarningConfirmed;
+
+	private final Counter earlyWarningNotConfirmed;
+
 	public AlertEvaluationService(AlertRuleRepository ruleRepository, AlertRepository alertRepository,
 			ForecastSnapshotRepository snapshotRepository, ResidualPointRepository residualRepository,
-			ProcessedEventRepository processedEventRepository, AlertEventPublisher publisher) {
+			ProcessedEventRepository processedEventRepository, AlertEventPublisher publisher,
+			AlertStreamService stream, MeterRegistry meterRegistry) {
 		this.ruleRepository = ruleRepository;
 		this.alertRepository = alertRepository;
 		this.snapshotRepository = snapshotRepository;
 		this.residualRepository = residualRepository;
 		this.processedEventRepository = processedEventRepository;
 		this.publisher = publisher;
+		this.stream = stream;
+		this.earlyWarningConfirmed = earlyWarningCounter(meterRegistry, "confirmed");
+		this.earlyWarningNotConfirmed = earlyWarningCounter(meterRegistry, "not_confirmed");
+	}
+
+	private static Counter earlyWarningCounter(MeterRegistry registry, String outcome) {
+		return Counter.builder("ecosense.early.warning")
+				.description("EARLY_WARNING alerts checked against the observation at their target time")
+				.tag("outcome", outcome)
+				.register(registry);
 	}
 
 	public void evaluateForecast(PredictionCreatedEvent event) {
@@ -79,6 +109,8 @@ public class AlertEvaluationService {
 			if (value.value() == null || !VALID.equals(value.quality())) {
 				continue;
 			}
+			resolveThresholdAlerts(event, value);
+			closeEarlyWarnings(event, value);
 			evaluateObservationThresholds(event, value);
 			snapshotRepository.findBySensorIdAndVariableCodeAndTargetTimeAndHorizonHours(event.sensorId(),
 					value.variableCode(), event.timestamp(), 1)
@@ -138,8 +170,59 @@ public class AlertEvaluationService {
 			}
 			alert.setPredictedValue(value.value());
 			alert.setProbability(probability);
+			alert.setModelType(event.modelType());
+			alert.setThresholdValue(exceedanceThreshold(rule, event.sensorId(), value.variableCode()));
 			raise(alert, value.value());
 		}
+	}
+
+	// The exceedance probability refers to the target threshold (threshold_p90), held by the
+	// EARLY_WARNING rule itself or else by the THRESHOLD rule of the same variable.
+	private Double exceedanceThreshold(AlertRule earlyWarning, UUID sensorId, String variableCode) {
+		if (earlyWarning.getThreshold() != null) {
+			return earlyWarning.getThreshold();
+		}
+		return rules(RuleType.THRESHOLD, sensorId, variableCode).stream()
+				.map(AlertRule::getThreshold)
+				.filter(Objects::nonNull)
+				.findFirst()
+				.orElse(null);
+	}
+
+	private void resolveThresholdAlerts(ObservationIngestedEvent event, MeasurementValue value) {
+		for (Alert alert : activeAlerts(RuleType.THRESHOLD, event.sensorId(), value.variableCode())) {
+			if (alert.getEventTime().isAfter(event.timestamp()) || stillExceeded(alert, value.value())) {
+				continue;
+			}
+			alert.resolve(BACK_UNDER_THRESHOLD);
+			stream.broadcast(alertRepository.save(alert));
+		}
+	}
+
+	private boolean stillExceeded(Alert alert, double value) {
+		AlertRule rule = alert.getRuleId() == null ? null : ruleRepository.findById(alert.getRuleId()).orElse(null);
+		if (rule != null && rule.getThreshold() != null && rule.getOperator() != null) {
+			return rule.matches(value);
+		}
+		return alert.getThresholdValue() == null || value > alert.getThresholdValue();
+	}
+
+	private void closeEarlyWarnings(ObservationIngestedEvent event, MeasurementValue value) {
+		for (Alert alert : activeAlerts(RuleType.EARLY_WARNING, event.sensorId(), value.variableCode())) {
+			if (!alert.getEventTime().equals(event.timestamp())) {
+				continue;
+			}
+			Double threshold = alert.getThresholdValue();
+			boolean confirmed = threshold != null && value.value() > threshold;
+			(confirmed ? earlyWarningConfirmed : earlyWarningNotConfirmed).increment();
+			alert.setObservedValue(value.value());
+			alert.resolve(confirmed ? CONFIRMED : NOT_CONFIRMED);
+			stream.broadcast(alertRepository.save(alert));
+		}
+	}
+
+	private List<Alert> activeAlerts(RuleType type, UUID sensorId, String variableCode) {
+		return alertRepository.findBySensorIdAndVariableCodeAndTypeAndStatusIn(sensorId, variableCode, type, ACTIVE);
 	}
 
 	private void evaluateObservationThresholds(ObservationIngestedEvent event, MeasurementValue value) {
@@ -190,6 +273,7 @@ public class AlertEvaluationService {
 	private static Alert newAlert(AlertRule rule, UUID sensorId, String variableCode, EventSource source,
 			Instant eventTime) {
 		Alert alert = new Alert();
+		alert.setRuleId(rule.getId());
 		alert.setSensorId(sensorId);
 		alert.setVariableCode(variableCode);
 		alert.setType(rule.getType());
@@ -207,8 +291,9 @@ public class AlertEvaluationService {
 			return;
 		}
 		alert.open(Instant.now());
-		Alert saved = alertRepository.save(alert);
-		publisher.publish(Objects.requireNonNull(saved), value);
+		Alert saved = Objects.requireNonNull(alertRepository.save(alert));
+		stream.broadcast(saved);
+		publisher.publish(saved, value);
 	}
 
 }
