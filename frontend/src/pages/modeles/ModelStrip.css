@@ -1,0 +1,125 @@
+.model-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  overflow: hidden;
+}
+
+.model-strip__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 22px 20px;
+}
+
+.model-strip__cell + .model-strip__cell {
+  border-left: 1px solid var(--border);
+}
+
+.model-strip__cell + .model-strip__cell--extension {
+  border-left-color: var(--border-strong);
+}
+
+.model-strip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.model-strip__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.model-strip__extension {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.model-strip__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.model-strip__architecture {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.model-strip__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.model-strip__value {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-strip__unit {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.model-strip__caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.model-strip__served {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.model-strip__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.model-strip__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-strip__horizon {
+  width: 36px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.model-strip__track {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+
+.model-strip__track span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+}
+
+.model-strip__bar-value {
+  width: 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,40 @@
+.modeles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.modeles__error {
+  padding: 14px 16px;
+  color: var(--signal-text);
+}
+
+.modeles__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.modeles__production {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modeles__section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.modeles__section-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.modeles__section-head span {
+  font-size: 12px;
+  color: var(--muted);
+}

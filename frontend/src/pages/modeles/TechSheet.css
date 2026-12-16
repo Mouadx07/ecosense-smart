@@ -1,0 +1,42 @@
+.tech-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tech-sheet .table th,
+.tech-sheet .table td {
+  padding: 11px 20px;
+}
+
+.tech-sheet__model {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.tech-sheet__label {
+  color: var(--text-2);
+}
+
+.tech-sheet__value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-sheet__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tech-sheet__caption,
+.tech-sheet__note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tech-sheet__note {
+  margin: 0;
+  padding: 0 4px;
+}
