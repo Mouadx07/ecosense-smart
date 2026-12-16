@@ -1,0 +1,69 @@
+.capteurs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.capteurs-page__select select {
+  height: 40px;
+  padding: 0 12px;
+  color: var(--text);
+  font: 500 13px var(--font-sans);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.capteurs-page__select select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.capteurs-page__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.capteurs-page .stat-strip__value {
+  font-size: 28px;
+}
+
+.capteurs-page__variables {
+  overflow: hidden;
+}
+
+.capteurs-page__panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.capteurs-page__panel-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.capteurs-page__panel-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.capteurs-page__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin: 0 -1px -1px 0;
+}
+
+.capteurs-page .stat-strip__caption {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

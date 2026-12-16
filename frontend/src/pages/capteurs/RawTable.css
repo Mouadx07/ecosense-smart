@@ -1,0 +1,91 @@
+.raw-table {
+  overflow: hidden;
+}
+
+.raw-table__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 12px;
+}
+
+.raw-table__head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.raw-table__pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.raw-table__pager .button {
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.raw-table .table-wrap {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.raw-table .table th,
+.raw-table .table td {
+  padding: 11px 20px;
+}
+
+.raw-table__time {
+  font-family: var(--font-mono);
+  color: var(--text-2);
+}
+
+.raw-table__value {
+  color: var(--text);
+}
+
+.raw-table__none {
+  color: var(--muted);
+}
+
+.raw-table__quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.raw-table__quality i {
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.raw-table__quality--flag {
+  color: var(--text);
+}
+
+.raw-table__quality--flag i {
+  background: none;
+  border: 1.5px solid var(--muted);
+}
+
+.raw-table__source {
+  color: var(--muted);
+}
+
+.raw-table__raw {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}

@@ -1,3 +1,4 @@
+export { CapteursPage } from './capteurs/CapteursPage'
 export { CartePage } from './carte/CartePage'
 import { PlaceholderPage } from './PlaceholderPage'
 
@@ -15,10 +16,6 @@ export const ModelesPage = () => (
 
 export const PlateformePage = () => (
   <PlaceholderPage title="Plateforme" description="État des services, flux d'événements et traces" />
-)
-
-export const CapteursPage = () => (
-  <PlaceholderPage title="Capteurs" description="Stations, variables mesurées et historique" />
 )
 
 export const ReglesPage = () => (
