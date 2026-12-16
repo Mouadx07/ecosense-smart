@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "EcoSense Smart — scénario de démonstration",
+    "description": "Parcours complet via la gateway : jeton, ingestion d'une mesure AIRQ-01 au-dessus du seuil CO, prévision GRU, alertes ouvertes puis acquittement.\n\nLes requêtes ANALYST utilisent l'OAuth 2.0 de la collection (Authorization Code + PKCE, client ecosense-frontend) : onglet Authorization de la collection → « Get New Access Token », se connecter avec analyst / analyst. L'ingestion utilise le jeton client_credentials du client ecosense-simulator (rôle SENSOR).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      { "key": "grant_type", "value": "authorization_code_with_pkce", "type": "string" },
+      { "key": "authUrl", "value": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/auth", "type": "string" },
+      { "key": "accessTokenUrl", "value": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token", "type": "string" },
+      { "key": "clientId", "value": "ecosense-frontend", "type": "string" },
+      { "key": "redirect_uri", "value": "http://localhost:5173/", "type": "string" },
+      { "key": "useBrowser", "value": false, "type": "boolean" },
+      { "key": "challengeAlgorithm", "value": "S256", "type": "string" },
+      { "key": "scope", "value": "openid", "type": "string" },
+      { "key": "client_authentication", "value": "body", "type": "string" },
+      { "key": "tokenName", "value": "ecosense-analyst", "type": "string" },
+      { "key": "addTokenTo", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "keycloakUrl", "value": "http://localhost:8180" },
+    { "key": "realm", "value": "ecosense" },
+    { "key": "simulatorClientSecret", "value": "simulator-dev-secret" },
+    { "key": "sensorCode", "value": "AIRQ-01" },
+    { "key": "sensorId", "value": "20000000-0000-0000-0000-000000000002" },
+    { "key": "measuredAt", "value": "" },
+    { "key": "sensorToken", "value": "" },
+    { "key": "predictionId", "value": "" },
+    { "key": "alertId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Jeton capteur (client_credentials)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('access_token présent', () => pm.expect(body.access_token).to.be.a('string'));",
+              "pm.collectionVariables.set('sensorToken', body.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "ecosense-simulator" },
+            { "key": "client_secret", "value": "{{simulatorClientSecret}}" }
+          ]
+        },
+        "url": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token"
+      }
+    },
+    {
+      "name": "2. Ingérer une mesure (SENSOR)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const hour = new Date();",
+              "hour.setUTCMinutes(0, 0, 0);",
+              "pm.collectionVariables.set('measuredAt', hour.toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('mesures acceptées', () => pm.expect(body.accepted).to.be.above(0));",
+              "pm.collectionVariables.set('sensorId', body.sensorId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{sensorToken}}", "type": "string" }]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sensorCode\": \"{{sensorCode}}\",\n  \"timestamp\": \"{{measuredAt}}\",\n  \"values\": [\n    { \"variableCode\": \"CO\", \"value\": 5.2 },\n    { \"variableCode\": \"PT08.S1\", \"value\": 1620 },\n    { \"variableCode\": \"C6H6\", \"value\": 21.4 },\n    { \"variableCode\": \"NOx\", \"value\": 410 },\n    { \"variableCode\": \"NO2\", \"value\": 168 },\n    { \"variableCode\": \"T\", \"value\": 12.8 },\n    { \"variableCode\": \"RH\", \"value\": 55.1 },\n    { \"variableCode\": \"AH\", \"value\": 0.81 }\n  ]\n}"
+        },
+        "url": "{{gatewayUrl}}/api/observations"
+      }
+    },
+    {
+      "name": "3. Mesures du capteur (VIEWER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/observations?sensorId={{sensorId}}",
+          "host": ["{{gatewayUrl}}"],
+          "path": ["api", "observations"],
+          "query": [{ "key": "sensorId", "value": "{{sensorId}}" }]
+        }
+      }
+    },
+    {
+      "name": "4. Demander une prévision GRU (ANALYST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('identifiant de prévision', () => pm.expect(body.id).to.be.a('string'));",
+              "pm.collectionVariables.set('predictionId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sensorId\": \"{{sensorId}}\",\n  \"modelType\": \"GRU\",\n  \"horizons\": [1, 6, 24]\n}"
+        },
+        "url": "{{gatewayUrl}}/api/predictions"
+      }
+    },
+    {
+      "name": "5. Consulter la prévision (VIEWER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{gatewayUrl}}/api/predictions/{{predictionId}}"
+      }
+    },
+    {
+      "name": "6. Alertes ouvertes du capteur (VIEWER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const alerts = pm.response.json();",
+              "pm.test('au moins une alerte ouverte', () => pm.expect(alerts).to.be.an('array').that.is.not.empty);",
+              "if (alerts.length) { pm.collectionVariables.set('alertId', alerts[0].id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/alerts?status=OPEN&sensorId={{sensorId}}",
+          "host": ["{{gatewayUrl}}"],
+          "path": ["api", "alerts"],
+          "query": [
+            { "key": "status", "value": "OPEN" },
+            { "key": "sensorId", "value": "{{sensorId}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Acquitter l'alerte (ANALYST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('statut ACKNOWLEDGED', () => pm.expect(pm.response.json().status).to.eql('ACKNOWLEDGED'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comment\": \"Pic de CO vérifié sur site\"\n}"
+        },
+        "url": "{{gatewayUrl}}/api/alerts/{{alertId}}/acknowledge"
+      }
+    },
+    {
+      "name": "8. Acquitter à nouveau → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+              "pm.test('ErrorResponse', () => pm.expect(pm.response.json()).to.include.keys('timestamp', 'status', 'error', 'message', 'path', 'traceId'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{gatewayUrl}}/api/alerts/{{alertId}}/acknowledge"
+      }
+    }
+  ]
+}
