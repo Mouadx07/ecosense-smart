@@ -34,12 +34,24 @@ reproduit exactement les prévisions de l'entraînement. Détails : `models/READ
 
 ## Démarrage
 
-Prérequis : Docker Desktop (8 Go de mémoire alloués), JDK 21, Node.js 24, Python 3.12.
+Prérequis : Docker Desktop (8 Go de mémoire alloués, machine de 16 Go). Pour développer hors
+conteneurs : JDK 21, Node.js 24, Python 3.12.
 
 ```bash
 cp .env.example .env
-python tools/download_data.py           # jeux de données dans data/
-docker compose --profile all up -d      # services, bases, Kafka, Keycloak, observabilité
+python tools/download_data.py           # jeux de données dans data/ (simulateur, import)
+docker compose --profile all up -d      # tout le système, démarré dans l'ordre des dépendances
+docker compose --profile all ps         # tous les conteneurs « healthy », kafka-init terminé (0)
+```
+
+Le premier lancement construit les images (une dizaine de minutes) ; ensuite le système est prêt
+en 2 à 3 minutes. Profils : `core` (bases, Kafka, Consul, Keycloak, serveur de configuration,
+passerelle, microservices, ai-inference), `obs` (Prometheus, Grafana, Zipkin), `all` (`core` +
+`obs` + application web servie par nginx).
+
+```bash
+docker compose --profile all down       # arrêt, données conservées
+docker compose --profile all down -v    # arrêt et suppression des données
 ```
 
 | Interface | Adresse |
@@ -47,9 +59,16 @@ docker compose --profile all up -d      # services, bases, Kafka, Keycloak, obse
 | Application web | http://localhost:5173 |
 | API (Swagger, via la passerelle) | http://localhost:8080 |
 | Keycloak | http://localhost:8180 |
-| Grafana | http://localhost:3000 |
-| Zipkin | http://localhost:9411 |
+| Serveur de configuration | http://localhost:8888 |
 | Consul | http://localhost:8500 |
+| Prometheus | http://localhost:9090 |
+| Grafana (`admin`/`admin`) | http://localhost:3000 |
+| Zipkin | http://localhost:9411 |
+
+Les services sont aussi joignables directement : observation-service 8081, prediction-service 8082,
+environment-alert-service 8083 ; bases PostgreSQL 5433 (observations) et 5434 (prédictions),
+MongoDB 27017, Kafka 9092. Les ports se règlent dans `.env`, sauf celui de l'application web
+(5173, déclaré dans Keycloak et dans la configuration CORS de la passerelle).
 
 Le realm `ecosense` est importé au démarrage de Keycloak (`infra/keycloak/ecosense-realm.json`).
 Comptes de démonstration : `viewer`/`viewer`, `analyst`/`analyst`, `admin`/`admin`

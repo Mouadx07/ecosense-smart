@@ -10,10 +10,14 @@ x-obs: &obs
   restart: unless-stopped
   networks: [ecosense-net]
 
+x-java-env: &java-env
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65 -XX:+ExitOnOutOfMemoryError
+
 services:
   postgres-observation:
     <<: *core
     image: timescale/timescaledb:2.17.2-pg16
+    mem_limit: 512m
     environment:
       POSTGRES_DB: ${OBSERVATION_DB_NAME}
       POSTGRES_USER: ${OBSERVATION_DB_USER}
@@ -31,6 +35,7 @@ services:
   postgres-prediction:
     <<: *core
     image: postgres:16-alpine
+    mem_limit: 256m
     environment:
       POSTGRES_DB: ${PREDICTION_DB_NAME}
       POSTGRES_USER: ${PREDICTION_DB_USER}
@@ -48,6 +53,8 @@ services:
   mongo:
     <<: *core
     image: mongo:7.0
+    mem_limit: 512m
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${ALERT_DB_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${ALERT_DB_PASSWORD}
@@ -67,6 +74,7 @@ services:
     <<: *core
     image: confluentinc/cp-kafka:7.9.0
     hostname: kafka
+    mem_limit: 1g
     environment:
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
       KAFKA_NODE_ID: 1
@@ -82,6 +90,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
     ports:
       - "${KAFKA_PORT}:9092"
     volumes:
@@ -114,6 +123,7 @@ services:
   consul:
     <<: *core
     image: hashicorp/consul:1.20
+    mem_limit: 192m
     command: agent -dev -client=0.0.0.0 -ui
     ports:
       - "${CONSUL_PORT}:8500"
@@ -126,6 +136,7 @@ services:
   keycloak:
     <<: *core
     image: quay.io/keycloak/keycloak:26.4
+    mem_limit: 1280m
     command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
@@ -156,7 +167,9 @@ services:
     <<: *core
     build: ./infra/config-server
     image: ecosense/config-server
+    mem_limit: 512m
     environment:
+      <<: *java-env
       CONFIG_GIT_URI: /workspace
       CONFIG_GIT_LABEL: ${CONFIG_GIT_LABEL:-main}
       CONSUL_HOST: consul
@@ -186,7 +199,9 @@ services:
     <<: *core
     build: ./infra/api-gateway
     image: ecosense/api-gateway
+    mem_limit: 640m
     environment:
+      <<: *java-env
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
@@ -200,7 +215,15 @@ services:
     ports:
       - "${API_GATEWAY_PORT}:8080"
     depends_on:
+      keycloak:
+        condition: service_healthy
       config-server:
+        condition: service_healthy
+      observation-service:
+        condition: service_healthy
+      prediction-service:
+        condition: service_healthy
+      environment-alert-service:
         condition: service_healthy
     healthcheck:
       test:
@@ -220,7 +243,9 @@ services:
     <<: *core
     build: ./services/observation-service
     image: ecosense/observation-service
+    mem_limit: 768m
     environment:
+      <<: *java-env
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
@@ -238,6 +263,10 @@ services:
       - "${OBSERVATION_SERVICE_PORT}:8081"
     depends_on:
       postgres-observation:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+      keycloak:
         condition: service_healthy
       config-server:
         condition: service_healthy
@@ -259,7 +288,9 @@ services:
     <<: *core
     build: ./services/prediction-service
     image: ecosense/prediction-service
+    mem_limit: 768m
     environment:
+      <<: *java-env
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       SERVICE_CLIENT_SECRET: ${SERVICE_CLIENT_SECRET}
@@ -278,6 +309,12 @@ services:
       - "${PREDICTION_SERVICE_PORT}:8082"
     depends_on:
       postgres-prediction:
+        condition: service_healthy
+      ai-inference:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+      keycloak:
         condition: service_healthy
       config-server:
         condition: service_healthy
@@ -299,7 +336,9 @@ services:
     <<: *core
     build: ./services/environment-alert-service
     image: ecosense/environment-alert-service
+    mem_limit: 768m
     environment:
+      <<: *java-env
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_PORT}/realms/ecosense
       CONFIG_SERVER_URL: http://config-server:8888
@@ -317,6 +356,10 @@ services:
       - "${ALERT_SERVICE_PORT}:8083"
     depends_on:
       mongo:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+      keycloak:
         condition: service_healthy
       config-server:
         condition: service_healthy
@@ -338,6 +381,7 @@ services:
     <<: *core
     build: ./services/ai-inference
     image: ecosense/ai-inference
+    mem_limit: 1536m
     environment:
       MODELS_DIR: /models
       SERVICE_HOST: ai-inference
@@ -365,6 +409,7 @@ services:
   prometheus:
     <<: *obs
     image: prom/prometheus:v3.5.0
+    mem_limit: 384m
     ports:
       - "${PROMETHEUS_PORT}:9090"
     volumes:
@@ -379,6 +424,7 @@ services:
   grafana:
     <<: *obs
     image: grafana/grafana:11.6.0
+    mem_limit: 256m
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
@@ -399,8 +445,33 @@ services:
   zipkin:
     <<: *obs
     image: openzipkin/zipkin:3.5
+    mem_limit: 512m
     ports:
       - "${ZIPKIN_PORT}:9411"
+
+  frontend:
+    profiles: [all]
+    restart: unless-stopped
+    networks: [ecosense-net]
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:${API_GATEWAY_PORT}
+        VITE_KEYCLOAK_URL: http://localhost:${KEYCLOAK_PORT}
+        VITE_GRAFANA_URL: http://localhost:${GRAFANA_PORT}
+        VITE_ZIPKIN_URL: http://localhost:${ZIPKIN_PORT}
+    image: ecosense/frontend
+    mem_limit: 64m
+    ports:
+      - "5173:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
 networks:
   ecosense-net:
