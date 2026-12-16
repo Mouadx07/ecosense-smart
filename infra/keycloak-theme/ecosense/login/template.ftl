@@ -85,40 +85,6 @@
 
 <body class="${properties.kcBodyClass!}" data-page-id="login-${pageId}">
 <div class="${properties.kcLoginClass!}">
-    <aside class="es-hero" aria-hidden="true">
-        <@brand/>
-        <div class="es-hero__body">
-            <p class="es-hero__headline">${msg("esHeadline")}</p>
-            <p class="es-hero__lead">${msg("esLead")}</p>
-            <figure class="es-chart">
-                <svg viewBox="0 0 480 200" preserveAspectRatio="none" focusable="false">
-                    <line class="es-chart__grid" x1="0" y1="50" x2="480" y2="50"/>
-                    <line class="es-chart__grid" x1="0" y1="100" x2="480" y2="100"/>
-                    <line class="es-chart__grid" x1="0" y1="150" x2="480" y2="150"/>
-                    <polygon class="es-chart__band" points="300,104 340,66 400,70 480,78 480,170 400,150 340,132 300,104"/>
-                    <line class="es-chart__threshold" x1="0" y1="82" x2="480" y2="82"/>
-                    <polyline class="es-chart__observed" points="0,150 18,146 34,152 52,138 70,128 84,124 98,136 114,148 132,142 150,150 168,146 186,144 204,148 222,140 240,138 258,128 276,116 290,108 300,104"/>
-                    <line class="es-chart__now" x1="300" y1="20" x2="300" y2="186"/>
-                    <polyline class="es-chart__forecast" points="300,104 340,99 400,110 480,124"/>
-                    <circle class="es-chart__point" cx="300" cy="104" r="4"/>
-                    <circle class="es-chart__risk-halo" cx="340" cy="99" r="11"/>
-                    <circle class="es-chart__risk" cx="340" cy="99" r="4.5"/>
-                </svg>
-                <figcaption class="es-legend">
-                    <span><i class="es-legend__line"></i>${msg("esLegendObserved")}</span>
-                    <span><i class="es-legend__line es-legend__line--dashed"></i>${msg("esLegendForecast")}</span>
-                    <span><i class="es-legend__band"></i>${msg("esLegendBand")}</span>
-                    <span class="es-legend__signal"><i class="es-legend__line es-legend__line--signal"></i>${msg("esLegendThreshold")}</span>
-                </figcaption>
-            </figure>
-        </div>
-        <ul class="es-hero__horizons">
-            <li><span>+1 h</span></li>
-            <li class="is-signal"><span>+6 h</span></li>
-            <li><span>+24 h</span></li>
-        </ul>
-    </aside>
-
     <main class="es-main">
         <div class="es-main__brand"><@brand/></div>
         <div class="${properties.kcFormCardClass!}">

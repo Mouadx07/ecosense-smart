@@ -115,79 +115,26 @@ input {
 /* Layout */
 
 .es-login {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   padding: 16px;
 }
 
-.es-hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 24px 28px;
-  background: rgba(12, 13, 16, 0.86);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-float);
-}
-
-.es-hero__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 560px;
-}
-
-.es-hero__headline {
-  font-size: 34px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-}
-
-.es-hero__lead {
-  max-width: 460px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.es-hero__horizons {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.es-hero__horizons li {
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-data);
-}
-
-.es-hero__horizons li.is-signal {
-  color: var(--signal-text);
-  border-color: var(--signal-border);
-  background: var(--signal-bg);
-}
-
 .es-main {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 24px 8px;
+  padding: 24px 0;
 }
 
 .es-main__brand {
-  display: none;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 4px;
 }
 
 .es-main__footer {
@@ -227,123 +174,6 @@ input {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* Decorative chart */
-
-.es-chart {
-  margin: 18px 0 0;
-}
-
-.es-chart svg {
-  display: block;
-  width: 100%;
-  height: 200px;
-  overflow: visible;
-}
-
-.es-chart__grid {
-  stroke: var(--hairline);
-  stroke-width: 1;
-}
-
-.es-chart__band {
-  fill: var(--band);
-  opacity: 0.85;
-}
-
-.es-chart__threshold {
-  stroke: var(--signal);
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
-  opacity: 0.7;
-}
-
-.es-chart__observed {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.es-chart__forecast {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.6;
-  stroke-dasharray: 4 4;
-  vector-effect: non-scaling-stroke;
-}
-
-.es-chart__now {
-  stroke: var(--border-strong);
-  stroke-width: 1;
-}
-
-.es-chart__point {
-  fill: var(--bg);
-  stroke: var(--text);
-  stroke-width: 1.6;
-}
-
-.es-chart__risk {
-  fill: var(--signal);
-}
-
-.es-chart__risk-halo {
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 1;
-  opacity: 0.45;
-  transform-origin: 340px 99px;
-  animation: es-pulse 2.4s ease-out infinite;
-}
-
-@keyframes es-pulse {
-  from { transform: scale(0.5); opacity: 0.7; }
-  to { transform: scale(1.6); opacity: 0; }
-}
-
-.es-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.es-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.es-legend__line {
-  width: 18px;
-  height: 0;
-  border-top: 1.6px solid var(--text);
-}
-
-.es-legend__line--dashed {
-  border-top-style: dashed;
-}
-
-.es-legend__line--signal {
-  border-top: 1px dashed var(--signal);
-}
-
-.es-legend__signal {
-  color: var(--signal-text);
-}
-
-.es-legend__band {
-  width: 14px;
-  height: 10px;
-  background: var(--band);
-  border-radius: 2px;
 }
 
 /* Card */
@@ -773,36 +603,12 @@ input[type='checkbox'] {
   text-decoration: none;
 }
 
-/* Narrow screens: card only */
-
-@media (max-width: 900px) {
-  .es-login {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .es-hero {
-    display: none;
-  }
-
-  .es-main {
-    justify-content: flex-start;
-    padding-top: 12vh;
-  }
-
-  .es-main__brand {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-  }
-}
+/* Narrow screens */
 
 @media (max-width: 440px) {
-  .es-login {
-    padding: 16px;
-  }
-
   .es-main {
-    padding: 24px 0;
+    justify-content: flex-start;
+    padding-top: 10vh;
   }
 
   .es-card {
@@ -816,10 +622,6 @@ input[type='checkbox'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .es-chart__risk-halo {
-    animation: none;
-  }
-
   .es-input {
     transition: none;
   }
