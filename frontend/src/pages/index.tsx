@@ -1,11 +1,8 @@
+export { AlertesPage } from './alertes/AlertesPage'
 export { CapteursPage } from './capteurs/CapteursPage'
 export { CartePage } from './carte/CartePage'
 export { PrevisionsPage } from './previsions/PrevisionsPage'
 import { PlaceholderPage } from './PlaceholderPage'
-
-export const AlertesPage = () => (
-  <PlaceholderPage title="Alertes" description="Alertes à traiter, acquittées et résolues" />
-)
 
 export const ModelesPage = () => (
   <PlaceholderPage title="Modèles" description="Architecture, résultats sur le jeu de test et suivi en service" />

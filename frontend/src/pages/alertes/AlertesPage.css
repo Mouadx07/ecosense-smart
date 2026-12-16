@@ -1,0 +1,93 @@
+.alertes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.alertes__ratio {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--faint);
+}
+
+.alertes__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.alertes__list {
+  flex: 3 1 520px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-float);
+}
+
+.alertes__detail {
+  flex: 2 1 380px;
+  min-width: 0;
+}
+
+.alertes__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.alertes__select select {
+  height: 40px;
+  padding: 0 12px;
+  color: var(--text);
+  font: 500 12px var(--font-sans);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.alertes__select select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.alertes__live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.alertes__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.alertes__live.is-offline .alertes__live-dot {
+  background: transparent;
+  border: 1px solid var(--faint);
+}
+
+.alertes__message {
+  margin: 0;
+  padding: 32px 16px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.alertes__placeholder {
+  padding: 32px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  border-radius: var(--radius-float);
+}
