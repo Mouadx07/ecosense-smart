@@ -233,7 +233,22 @@
         "val_mae_target_tuning": 1.4994
       },
       "48": {
-        "val_mae_target_tuning": 1.5239
+        "val_mae_target_tuning": 1.5239,
+        "test_mae_target_by_horizon": {
+          "1": 0.5649,
+          "6": 1.4929,
+          "24": 2.2879
+        },
+        "test_rmse_target_by_horizon": {
+          "1": 0.7664,
+          "6": 1.924,
+          "24": 2.8987
+        },
+        "seeds": [
+          42,
+          123,
+          456
+        ]
       },
       "note": "Moyenne de 3 graines sur le test ; même configuration GRU, seule la fenêtre change. Réglage : meilleure MAE de validation par fenêtre."
     }
