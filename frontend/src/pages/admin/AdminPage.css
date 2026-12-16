@@ -1,0 +1,171 @@
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.admin__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin__section h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.admin__code {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+}
+
+.admin__id {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.admin__codes {
+  font: 400 12px var(--font-mono);
+  color: var(--text-2);
+}
+
+.admin__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin__actions .button {
+  height: 32px;
+}
+
+.admin__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--signal-text);
+}
+
+.admin__import {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: var(--radius-data);
+}
+
+.admin__import-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.4fr) auto;
+  align-items: start;
+  gap: 16px;
+}
+
+.admin__import-form > .button {
+  margin-top: 24px;
+  height: 44px;
+}
+
+.admin__file {
+  padding: 10px 12px;
+  line-height: 22px;
+}
+
+.admin__file::file-selector-button {
+  margin-right: 12px;
+  padding: 0 10px;
+  height: 22px;
+  color: var(--text);
+  font: 500 12px var(--font-sans);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin__job {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin__job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.admin__job-file {
+  font-family: var(--font-mono);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin__job-state {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.admin__job-state--failed {
+  color: var(--signal-text);
+}
+
+.admin__progress {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  background: #1A1D22;
+  border-radius: 2px;
+}
+
+.admin__progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--text);
+  transition: width 300ms ease;
+}
+
+.admin__progress-fill--unknown {
+  width: 25%;
+  animation: admin-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes admin-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin__progress-fill--unknown {
+    animation: none;
+  }
+}
+
+.admin__job-caption {
+  margin: 0;
+  font: 400 12px var(--font-mono);
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .admin__import-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin__import-form > .button {
+    margin-top: 0;
+  }
+}

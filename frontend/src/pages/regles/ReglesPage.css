@@ -1,0 +1,55 @@
+.regles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.regles__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.regles__table {
+  flex: 3 1 560px;
+  min-width: 0;
+}
+
+.regles__side {
+  flex: 2 1 360px;
+  min-width: 0;
+  position: sticky;
+  top: 16px;
+}
+
+.regles__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.regles__id {
+  font: 400 11px var(--font-mono);
+  color: var(--muted);
+}
+
+.regles__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.regles__params {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.regles__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--signal-text);
+}
