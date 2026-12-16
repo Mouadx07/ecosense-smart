@@ -1,10 +1,7 @@
 export { CapteursPage } from './capteurs/CapteursPage'
 export { CartePage } from './carte/CartePage'
+export { PrevisionsPage } from './previsions/PrevisionsPage'
 import { PlaceholderPage } from './PlaceholderPage'
-
-export const PrevisionsPage = () => (
-  <PlaceholderPage title="Prévisions" description="Variable principale à +1 h, +6 h et +24 h avec l'incertitude" />
-)
 
 export const AlertesPage = () => (
   <PlaceholderPage title="Alertes" description="Alertes à traiter, acquittées et résolues" />

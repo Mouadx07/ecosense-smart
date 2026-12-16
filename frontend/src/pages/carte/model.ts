@@ -1,5 +1,5 @@
 import type { ModelInfo, ModelType, PredictionResponse, SensorDto } from '../../api/types'
-import { STATION_DISPLAY } from '../../config/stationDisplay'
+import { DATASET_PHRASES, STATION_DISPLAY } from '../../config/stationDisplay'
 import { formatNumber } from '../../lib/format'
 
 export type VariableRole = 'main' | 'secondary' | 'unmeasured'
@@ -8,6 +8,12 @@ export type VariableRole = 'main' | 'secondary' | 'unmeasured'
 export function datasetOf(sensor: SensorDto): string | undefined {
   const fromApi = (sensor as SensorDto & { dataset?: string | null }).dataset
   return fromApi ? fromApi.toUpperCase() : STATION_DISPLAY[sensor.code]?.dataset
+}
+
+/** « AIRQ-01 · qualité de l'air » */
+export function sensorOption(sensor: SensorDto): string {
+  const phrase = DATASET_PHRASES[datasetOf(sensor) ?? '']
+  return phrase ? `${sensor.code} · ${phrase}` : `${sensor.code} · ${sensor.name}`
 }
 
 export function findModel(models: ModelInfo[] | undefined, dataset: string | undefined, modelType: string | undefined) {

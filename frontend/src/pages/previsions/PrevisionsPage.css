@@ -1,0 +1,138 @@
+.previsions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.previsions__select select {
+  height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  font: 500 13px var(--font-sans);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.previsions__select select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.previsions__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.previsions__model-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.previsions__run {
+  margin-left: auto;
+}
+
+.previsions__banner-link {
+  color: var(--signal-soft);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.previsions__banner-link:hover {
+  text-decoration: underline;
+}
+
+.previsions__error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+}
+
+.previsions__error strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.previsions__error span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.previsions__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-data);
+}
+
+.previsions__tech dt {
+  display: inline;
+  color: var(--muted);
+}
+
+.previsions__tech dd {
+  display: inline;
+  margin: 0 0 0 6px;
+}
+
+.previsions__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.previsions__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.previsions__section-head h2,
+.previsions__section-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.previsions__section-head h3 {
+  font-size: 14px;
+}
+
+.previsions__section-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.previsions__unit {
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+.previsions__secondary-value {
+  color: var(--text-2);
+}
+
+.previsions__missing {
+  color: var(--muted);
+}
+
+.previsions__empty {
+  margin: 0;
+  padding: 40px 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}

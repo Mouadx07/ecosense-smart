@@ -62,3 +62,20 @@ export const MAIN_VARIABLE_PHRASES: Record<string, string> = {
 
 /** Dataset timestamps are replayed as UTC instants; show them on the dataset's own clock. */
 export const DATA_TIME_ZONE = 'UTC'
+
+/** How the station select names what a station measures. */
+export const DATASET_PHRASES: Record<string, string> = {
+  UCI_AIR_QUALITY: "qualité de l'air",
+  JENA_CLIMATE: 'climat',
+}
+
+/** Short name of a main variable in running text (« CO (variable principale) »). */
+export const MAIN_VARIABLE_NAMES: Record<string, string> = {
+  CO: 'CO',
+  T: 'température',
+}
+
+/** Regulatory reference shown next to the statistical threshold, when one exists. */
+export const THRESHOLD_NOTES: Record<string, string> = {
+  CO: 'limite UE : 10 mg/m³ sur 8 h',
+}

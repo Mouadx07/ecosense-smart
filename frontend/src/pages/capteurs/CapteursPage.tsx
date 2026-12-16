@@ -4,7 +4,7 @@ import type { SensorDto, VariableDto } from '../../api/types'
 import { DATA_TIME_ZONE } from '../../config/stationDisplay'
 import { formatDate, formatNumber, formatPercent, formatTime } from '../../lib/format'
 import { PageHeader, Panel, Segmented, StatStrip, TechSwitch, useTechView, type SegmentedOption, type StatCell } from '../../ui'
-import { datasetOf, mainVariableOf } from '../carte/model'
+import { datasetOf, mainVariableOf, sensorOption } from '../carte/model'
 import { useModels, useSensors, useVariables } from '../carte/useCarteData'
 import { RawTable } from './RawTable'
 import { TrendDetail } from './TrendDetail'
@@ -28,20 +28,10 @@ const PERIOD_OPTIONS: SegmentedOption<Period>[] = [
   { value: '30d', label: '30 j' },
 ]
 
-const DATASET_PHRASES: Record<string, string> = {
-  UCI_AIR_QUALITY: "qualité de l'air",
-  JENA_CLIMATE: 'climat',
-}
-
 const STATUS_LABELS: Record<SensorDto['status'], string> = {
   ACTIVE: 'Actif',
   INACTIVE: 'Inactif',
   MAINTENANCE: 'Maintenance',
-}
-
-function sensorOption(sensor: SensorDto): string {
-  const phrase = DATASET_PHRASES[datasetOf(sensor) ?? '']
-  return phrase ? `${sensor.code} · ${phrase}` : `${sensor.code} · ${sensor.name}`
 }
 
 export function CapteursPage() {

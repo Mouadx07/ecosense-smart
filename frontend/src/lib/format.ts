@@ -88,3 +88,17 @@ export function formatRelative(value: DateInput, now: DateInput = Date.now()): s
   if (hours < 24) return `il y a ${hours} h`
   return `il y a ${Math.floor(hours / 24)} j`
 }
+
+const UNIT_LABELS: Record<string, string> = {
+  'mg/m3': 'mg/m³',
+  'ug/m3': 'µg/m³',
+  'g/m3': 'g/m³',
+  degC: '°C',
+  raw: 'brut',
+}
+
+/** Units as stored (`mg/m3`, `degC`) written for reading. */
+export function formatUnit(unit: string | null | undefined): string {
+  if (!unit) return ''
+  return UNIT_LABELS[unit] ?? unit
+}
