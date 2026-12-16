@@ -1,0 +1,136 @@
+.plateforme {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.plateforme h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.plateforme__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.plateforme__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.plateforme__error {
+  padding: 14px 16px;
+  color: var(--signal-text);
+}
+
+.plateforme__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plateforme__mono {
+  font-family: var(--font-mono);
+}
+
+.plateforme__muted {
+  color: var(--muted);
+}
+
+.plateforme__signal {
+  color: var(--signal-text);
+}
+
+.plateforme__caption {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.plateforme__caption:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.plateforme__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.plateforme__count-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.plateforme__count--down {
+  color: var(--signal-text);
+}
+
+.plateforme__count--down .plateforme__count-dot {
+  background: var(--signal);
+}
+
+.plateforme__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.plateforme__kafka {
+  flex: 2 1 520px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.plateforme__kafka h2 {
+  padding: 16px 16px 8px;
+}
+
+.plateforme__resilience {
+  flex: 1 1 300px;
+  padding: 16px;
+}
+
+.plateforme__resilience h2 {
+  margin-bottom: 8px;
+}
+
+.plateforme__resilience dl {
+  margin: 0;
+}
+
+.plateforme__resilience dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+}
+
+.plateforme__resilience dl > div:last-child {
+  border-bottom: 0;
+}
+
+.plateforme__resilience dt {
+  color: var(--muted);
+}
+
+.plateforme__resilience dd {
+  margin: 0;
+  font-family: var(--font-mono);
+}

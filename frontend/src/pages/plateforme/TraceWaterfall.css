@@ -1,0 +1,95 @@
+.waterfall {
+  overflow-x: auto;
+}
+
+.waterfall__inner {
+  min-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.waterfall__axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 300px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.waterfall__row {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border-top: 1px solid var(--hairline);
+}
+
+.waterfall__label {
+  width: 300px;
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.waterfall__service {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.waterfall__operation {
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.waterfall__track {
+  flex: 1;
+  position: relative;
+  height: 18px;
+}
+
+.waterfall__bar {
+  position: absolute;
+  top: 4px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.waterfall__bar--http {
+  background: #3A3F47;
+}
+
+.waterfall__bar--db {
+  background: #6B727D;
+}
+
+.waterfall__bar--kafka {
+  background: #9AA1AB;
+}
+
+.waterfall__bar--inference {
+  background: var(--text);
+}
+
+.waterfall__bar--rule {
+  background: var(--signal);
+}
+
+.waterfall__duration {
+  position: absolute;
+  top: 1px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.waterfall__duration--inside {
+  color: var(--text);
+}

@@ -33,6 +33,11 @@ export type StatusChangeDto = AlertSchemas['StatusChangeDto']
 export type ActivityEvent = AlertSchemas['ActivityEvent']
 
 export type PlatformOverview = GatewaySchemas['PlatformOverview']
+export type ComponentStatus = GatewaySchemas['ComponentStatus']
+export type KafkaTopicFlow = GatewaySchemas['KafkaTopicFlow']
+export type Resilience = GatewaySchemas['Resilience']
+export type TraceSummary = GatewaySchemas['TraceSummary']
+export type TraceSpan = GatewaySchemas['TraceSpan']
 
 export type ModelType = 'GRU' | 'TRANSFORMER' | 'TRANSFORMER_MT'
 export type AlertType = 'THRESHOLD' | 'EARLY_WARNING' | 'OUTLIER' | 'MODEL_DRIFT'
