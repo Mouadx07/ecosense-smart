@@ -1,6 +1,10 @@
 {
   "realm": "ecosense",
   "displayName": "EcoSense Smart",
+  "loginTheme": "ecosense",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,
