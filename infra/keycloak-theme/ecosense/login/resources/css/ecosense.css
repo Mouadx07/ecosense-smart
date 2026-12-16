@@ -137,6 +137,10 @@ input {
   margin-bottom: 4px;
 }
 
+.es-main__brand .es-brand {
+  justify-content: center;
+}
+
 .es-main__footer {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -204,11 +208,6 @@ input {
 .es-card__required {
   color: var(--muted);
   font-size: 13px;
-}
-
-#kc-page-title,
-.es-card__subtitle {
-  text-align: center;
 }
 
 .required {
