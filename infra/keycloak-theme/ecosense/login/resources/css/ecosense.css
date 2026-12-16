@@ -206,6 +206,11 @@ input {
   font-size: 13px;
 }
 
+#kc-page-title,
+.es-card__subtitle {
+  text-align: center;
+}
+
 .required {
   color: var(--signal-text);
 }
