@@ -1,0 +1,110 @@
+.carte-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+}
+
+.carte-pill {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-float);
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.carte-header__brand {
+  padding: 0 18px;
+}
+
+.carte-header__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.carte-header__scope {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.carte-header__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carte-header__actions .tech-switch {
+  height: 52px;
+  padding: 0 14px;
+  border-radius: var(--radius-float);
+}
+
+.carte-header__icon {
+  position: relative;
+  width: 52px;
+  padding: 0;
+  justify-content: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.carte-header__icon:focus-visible,
+.carte-header__menu button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.carte-header__badge {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--signal);
+  color: #07080A;
+  font: 600 11px/16px var(--font-mono);
+  text-align: center;
+}
+
+.carte-header__user {
+  position: relative;
+}
+
+.carte-header__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 160px;
+  padding: 4px;
+  background: #101114;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-data);
+  z-index: 30;
+}
+
+.carte-header__menu button {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carte-header__menu button:hover {
+  background: var(--selected);
+}

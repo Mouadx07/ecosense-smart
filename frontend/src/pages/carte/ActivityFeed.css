@@ -1,0 +1,83 @@
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activity-feed__title {
+  padding: 0 8px 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.activity-feed__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activity-feed__row {
+  display: flex;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: var(--radius-data);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.activity-feed__row:nth-child(4) {
+  opacity: 0.55;
+}
+
+.activity-feed__row.is-new {
+  animation: activity-fade 1.6s ease-out;
+}
+
+@keyframes activity-fade {
+  from {
+    background: #1A1D22;
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.activity-feed__time {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.activity-feed__label {
+  color: var(--text);
+}
+
+.activity-feed__label.is-signal,
+.activity-feed__topic.is-signal {
+  color: var(--signal-text);
+}
+
+.activity-feed__detail {
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-feed__row.is-technical {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.activity-feed__topic {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-feed__row.is-new {
+    animation: none;
+  }
+}

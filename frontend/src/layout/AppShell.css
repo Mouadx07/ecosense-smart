@@ -19,3 +19,28 @@
   flex-direction: column;
   gap: 16px;
 }
+
+/* The map page is full-bleed: the rail floats over it under the header. */
+.app-shell--map {
+  display: block;
+  padding: 0;
+}
+
+.app-shell--map .app-shell__rail {
+  position: fixed;
+  left: 16px;
+  top: 84px;
+  z-index: 6;
+}
+
+@media (max-width: 899px) {
+  .app-shell--map {
+    display: flex;
+    padding: 16px;
+  }
+
+  .app-shell--map .app-shell__rail {
+    position: sticky;
+    top: 16px;
+  }
+}

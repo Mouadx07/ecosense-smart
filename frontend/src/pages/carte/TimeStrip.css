@@ -1,0 +1,122 @@
+.time-strip {
+  height: 116px;
+  padding: 14px 18px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-float);
+}
+
+.time-strip__play {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.time-strip__play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.time-strip__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-strip__track {
+  position: relative;
+  height: 40px;
+}
+
+.time-strip__area {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+}
+
+.time-strip__tick {
+  position: absolute;
+  top: 2px;
+  width: 2px;
+  height: 8px;
+  background: var(--faint);
+}
+
+.time-strip__tick.is-critical {
+  background: var(--signal);
+}
+
+.time-strip__playhead {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  width: 2px;
+  background: var(--text);
+}
+
+.time-strip__chip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 11px/14px var(--font-mono);
+  white-space: nowrap;
+}
+
+.time-strip__labels {
+  position: relative;
+  height: 14px;
+}
+
+.time-strip__label {
+  position: absolute;
+  top: 0;
+  font: 400 11px/14px var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.time-strip__label--middle {
+  transform: translateX(-50%);
+}
+
+.time-strip__label--end {
+  transform: translateX(-100%);
+}
+
+.time-strip__label.is-strong {
+  color: var(--text);
+}
+
+.time-strip__reading {
+  min-height: 14px;
+  font: 400 11px/14px var(--font-mono);
+  color: var(--text-2);
+}
+
+.time-strip__speed {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font: 400 11px/14px var(--font-mono);
+  color: var(--muted);
+}

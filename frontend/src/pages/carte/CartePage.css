@@ -1,0 +1,105 @@
+.carte {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.carte__map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.carte__header {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+.carte__layers {
+  position: absolute;
+  left: 80px;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 5;
+}
+
+.carte__panel {
+  position: absolute;
+  right: 16px;
+  top: 84px;
+  z-index: 5;
+}
+
+.carte__feed {
+  position: absolute;
+  left: 80px;
+  bottom: 148px;
+  /* the map box is centred, so the AIRQ-01 marker sits at 50vw − 202px: stop the feed before it */
+  width: min(400px, calc(50vw - 296px));
+  z-index: 4;
+}
+
+.carte__strip {
+  position: absolute;
+  left: 16px;
+  right: 412px;
+  bottom: 16px;
+  z-index: 4;
+}
+
+@media (max-width: 899px) {
+  .carte {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .carte__map {
+    position: relative;
+    order: 1;
+    height: 560px;
+    border-radius: var(--radius-float);
+  }
+
+  .carte__header,
+  .carte__layers,
+  .carte__panel,
+  .carte__feed,
+  .carte__strip {
+    position: static;
+    width: auto;
+  }
+
+  .carte__header {
+    order: 0;
+  }
+
+  .carte__layers {
+    order: 2;
+  }
+
+  .carte__panel {
+    order: 3;
+  }
+
+  .carte__panel .station-panel {
+    width: 100%;
+    max-height: none;
+  }
+
+  .carte__feed {
+    order: 4;
+  }
+
+  .carte__strip {
+    order: 5;
+  }
+}

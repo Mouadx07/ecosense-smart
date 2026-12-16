@@ -1,8 +1,5 @@
+export { CartePage } from './carte/CartePage'
 import { PlaceholderPage } from './PlaceholderPage'
-
-export const CartePage = () => (
-  <PlaceholderPage title="Carte en direct" description="Stations, dernières mesures et alertes en cours" />
-)
 
 export const PrevisionsPage = () => (
   <PlaceholderPage title="Prévisions" description="Variable principale à +1 h, +6 h et +24 h avec l'incertitude" />
