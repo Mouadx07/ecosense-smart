@@ -2,10 +2,12 @@ import { useCallback, useMemo, useState } from 'react'
 import type { ActivityEvent, ModelType, SensorDto } from '../../api/types'
 import { DATASET_LABELS, STATION_DISPLAY, project } from '../../config/stationDisplay'
 import { useOpenAlerts } from '../../lib/useOpenAlerts'
+import { Button } from '../../ui'
 import { ActivityFeed } from './ActivityFeed'
 import { CarteHeader } from './CarteHeader'
 import { LayerSwitch, Legend } from './LayerSwitch'
 import { MapLayer } from './MapLayer'
+import { NO_PAN, toScreen, useMapView, type Pan } from './mapView'
 import {
   cardNumber,
   datasetOf,
@@ -50,6 +52,7 @@ export function CartePage() {
   const [chosenId, setChosenId] = useState<string>()
   const [panelOpen, setPanelOpen] = useState(true)
   const [chosenVariable, setChosenVariable] = useState<string>()
+  const [pan, setPan] = useState<Pan>(NO_PAN)
   const [modelOverride, setModelOverride] = useState<Record<string, ModelType>>({})
 
   const units = useMemo(() => new Map((variables ?? []).map((v) => [v.code, v.unit])), [variables])
@@ -97,6 +100,16 @@ export function CartePage() {
     [sensors],
   )
 
+  const points = useMemo(
+    () =>
+      sensors.flatMap((s) => {
+        const display = STATION_DISPLAY[s.code]
+        return display ? [project(display.lon, display.lat)] : []
+      }),
+    [sensors],
+  )
+  const { view, refFor } = useMapView(points)
+
   const variableCount = sensors.reduce((sum, s) => sum + s.variableCodes.length, 0)
   const selectedRole = selected ? variableRole(selected.sensor, variable, selected.mainVariable) : 'secondary'
   const panelRole = selectedRole === 'main' ? 'main' : 'secondary'
@@ -110,12 +123,12 @@ export function CartePage() {
 
   return (
     <div className="carte">
-      <div className="carte__map">
-        <MapLayer>
+      <div className="carte__map" ref={refFor('map')}>
+        <MapLayer view={view} pan={pan} onPan={setPan}>
           {stations.map(({ sensor, info, mainVariable }) => {
             const display = STATION_DISPLAY[sensor.code]
             if (!display) return null
-            const [x, y] = project(display.lon, display.lat)
+            const [x, y] = toScreen(view, project(display.lon, display.lat))
             const role = variableRole(sensor, variable, mainVariable)
             const sensorAlerts = openAlerts.filter((a) => a.sensorId === sensor.id)
             const state = markerState({
@@ -144,7 +157,7 @@ export function CartePage() {
         </MapLayer>
       </div>
 
-      <div className="carte__header">
+      <div className="carte__header" ref={refFor('header')}>
         <CarteHeader
           stations={new Set(sensors.map((s) => s.stationId)).size}
           variables={variableCount}
@@ -154,7 +167,7 @@ export function CartePage() {
       </div>
 
       {selected ? (
-        <div className="carte__layers">
+        <div className="carte__layers" ref={refFor('layers')}>
           <LayerSwitch
             variables={selected.sensor.variableCodes}
             mainVariable={selected.mainVariable}
@@ -168,11 +181,16 @@ export function CartePage() {
             min={seriesValues.length ? Math.min(...seriesValues) : undefined}
             max={seriesValues.length ? Math.max(...seriesValues) : undefined}
           />
+          {pan.x !== 0 || pan.y !== 0 ? (
+            <Button className="carte__recenter" onClick={() => setPan(NO_PAN)}>
+              Recentrer la carte
+            </Button>
+          ) : null}
         </div>
       ) : null}
 
       {selected && panelOpen ? (
-        <div className="carte__panel">
+        <div className="carte__panel" ref={refFor('panel')}>
           <StationPanel
             sensor={selected.sensor}
             datasetLabel={selected.dataset ? DATASET_LABELS[selected.dataset] ?? selected.dataset : '—'}
@@ -205,12 +223,12 @@ export function CartePage() {
         </div>
       ) : null}
 
-      <div className="carte__feed">
+      <div className="carte__feed" ref={refFor('feed')}>
         <ActivityFeed events={feed.events} liveIds={feed.liveIds} stationOf={stationOf} />
       </div>
 
       {latestTime !== undefined ? (
-        <div className="carte__strip">
+        <div className="carte__strip" ref={refFor('strip')}>
           <TimeStrip
             now={latestTime}
             observed={series}

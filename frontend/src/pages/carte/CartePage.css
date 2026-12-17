@@ -39,15 +39,18 @@
 .carte__feed {
   position: absolute;
   left: 80px;
-  bottom: 148px;
-  /* the map box is centred, so the AIRQ-01 marker sits at 50vw − 202px: stop the feed before it */
-  width: min(400px, calc(50vw - 296px));
+  bottom: 152px;
+  width: min(360px, calc(100vw - 520px));
+  /* never taller than the room left under the variable switch */
+  max-height: calc(100vh - 152px - 220px);
+  overflow: hidden;
   z-index: 4;
 }
 
+/* starts after the rail (16px + 52px) so the play button is never under it */
 .carte__strip {
   position: absolute;
-  left: 16px;
+  left: 80px;
   right: 412px;
   bottom: 16px;
   z-index: 4;
@@ -76,6 +79,7 @@
   .carte__strip {
     position: static;
     width: auto;
+    max-height: none;
   }
 
   .carte__header {
