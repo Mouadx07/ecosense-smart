@@ -48,8 +48,12 @@ export function MapLayer({ view, pan, onPan, children }: MapLayerProps) {
 
   useLayoutEffect(() => {
     latest.current = { view, onPan }
-    if (!drag.current?.moved) apply(pan)
   })
+
+  // only a new offset or a new fit moves the map: other renders (live data) must not undo a gesture in progress
+  useLayoutEffect(() => {
+    if (!drag.current?.moved) apply(pan)
+  }, [pan, view])
 
   useEffect(() => {
     const box = root.current

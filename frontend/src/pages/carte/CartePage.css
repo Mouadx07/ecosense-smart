@@ -29,6 +29,13 @@
   z-index: 5;
 }
 
+/* out of the switch column's box, so showing it does not refit the map */
+.carte__recenter {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+}
+
 .carte__panel {
   position: absolute;
   right: 16px;
@@ -101,6 +108,10 @@
 
   .carte__feed {
     order: 4;
+  }
+
+  .carte__recenter {
+    position: static;
   }
 
   .carte__strip {

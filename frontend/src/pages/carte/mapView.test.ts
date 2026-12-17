@@ -19,9 +19,18 @@ describe('fitMapView', () => {
     [590, 580],
   ]
 
-  it('keeps the default view when nothing is in the way', () => {
+  it('keeps the default view when nothing is in the way and it already covers the area', () => {
+    const view = fitMapView({ width: 1440, height: 900, points, marker, obstacles: [] })
+    expect(view).toEqual(defaultView(1440))
+  })
+
+  it('enlarges the drawing until it covers a wide area', () => {
     const view = fitMapView({ width: 1920, height: 1000, points, marker, obstacles: [] })
-    expect(view).toEqual(defaultView(1920))
+    expect(view.scale).toBeGreaterThanOrEqual(1920 / 1440 - 0.01)
+    expect(view.x).toBeLessThanOrEqual(0)
+    expect(view.y).toBeLessThanOrEqual(0)
+    expect(view.x + view.scale * 1440).toBeGreaterThanOrEqual(1920 - 1)
+    expect(view.y + view.scale * 900).toBeGreaterThanOrEqual(1000 - 1)
   })
 
   it('moves or zooms out so markers clear the floating panels', () => {
@@ -48,10 +57,15 @@ describe('clampPan', () => {
   const view = { scale: 1, x: -80, y: 0 }
 
   it('leaves a small drag as it is', () => {
-    expect(clampPan({ x: 120, y: -60 }, view, 1280, 610)).toEqual({ x: 120, y: -60 })
+    expect(clampPan({ x: 40, y: -60 }, view, 1280, 610)).toEqual({ x: 40, y: -60 })
   })
 
-  it('stops before the drawing leaves the middle of the screen', () => {
-    expect(clampPan({ x: 5000, y: -5000 }, view, 1280, 610)).toEqual({ x: 720, y: 305 - 900 })
+  it('shows at most a thin strip of background past the drawing', () => {
+    expect(clampPan({ x: 5000, y: -5000 }, view, 1280, 610)).toEqual({ x: 96, y: 610 - 16 - 900 })
+    expect(clampPan({ x: -5000, y: 5000 }, view, 1280, 610)).toEqual({ x: -96, y: 16 })
+  })
+
+  it('always allows the fitted position', () => {
+    expect(clampPan({ x: 0, y: 0 }, { scale: 0.6, x: -50, y: 300 }, 1280, 610)).toEqual({ x: 0, y: 0 })
   })
 })

@@ -35,6 +35,7 @@ export interface FitInput {
 }
 
 const SCALE_STEP = 0.05
+const MAX_SCALE = 2
 const MOVE_STEP = 4
 
 /** Screen position of a point of the 1440 × 900 drawing. */
@@ -50,16 +51,26 @@ export interface Pan {
 
 export const NO_PAN: Pan = { x: 0, y: 0 }
 
-/** Keeps the middle of the map area over the drawing, so it can never be dragged out of sight. */
-export function clampPan(pan: Pan, view: MapView, width: number, height: number): Pan {
-  const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
+/** How much empty background may show past the drawing's edge once the map is dragged to its limit. */
+export const PAN_MARGIN = 16
+
+/**
+ * Stops the drawing's edges at `PAN_MARGIN` from the map area's edges: a drawing larger than the area
+ * keeps covering it, a smaller one stays inside it. The fitted position itself is always allowed.
+ */
+export function clampPan(pan: Pan, view: MapView, width: number, height: number, margin = PAN_MARGIN): Pan {
+  const axis = (value: number, offset: number, size: number, extent: number) => {
+    const towardStart = margin - offset
+    const towardEnd = extent - margin - offset - size
+    return Math.min(Math.max(value, Math.min(towardStart, towardEnd, 0)), Math.max(towardStart, towardEnd, 0))
+  }
   return {
-    x: clamp(pan.x, width / 2 - view.x - view.scale * MAP_WIDTH, width / 2 - view.x),
-    y: clamp(pan.y, height / 2 - view.y - view.scale * MAP_HEIGHT, height / 2 - view.y),
+    x: axis(pan.x, view.x, view.scale * MAP_WIDTH, width),
+    y: axis(pan.y, view.y, view.scale * MAP_HEIGHT, height),
   }
 }
 
-/** The drawing centred horizontally and pinned to the top, at full size. */
+/** The drawing centred horizontally and pinned to the top, at full size: the framing the fit starts from. */
 export function defaultView(width: number): MapView {
   return { scale: 1, x: (width - MAP_WIDTH) / 2, y: 0 }
 }
@@ -72,7 +83,9 @@ function overlap(a: Rect, b: Rect): number {
 
 /**
  * Smallest change from the default view (largest scale first, then shortest move) that keeps every
- * marker and its label inside the map area and clear of the floating panels.
+ * marker and its label inside the map area and clear of the floating panels. Scales from the one
+ * where the drawing covers the whole area are tried first, so no empty background shows around it;
+ * smaller ones only when the markers would not fit otherwise.
  */
 export function fitMapView({ width, height, points, marker, obstacles, gap = 12, minScale = 0.55 }: FitInput): MapView {
   const base = defaultView(width)
@@ -89,14 +102,24 @@ export function fitMapView({ width, height, points, marker, obstacles, gap = 12,
 
   let best: { view: MapView; covered: number } | undefined
 
-  for (let scale = 1; scale >= minScale - 1e-9; scale -= SCALE_STEP) {
+  const cover = Math.max(width / MAP_WIDTH, height / MAP_HEIGHT)
+  const maxScale = Math.min(Math.max(1, cover), MAX_SCALE)
+
+  for (let scale = maxScale; scale >= minScale - 1e-9; scale -= SCALE_STEP) {
+    const covering = scale >= cover - 1e-9
     // zooming out around the middle of the screen keeps the default framing as far as possible
     const wantX = cx + scale * (base.x - cx)
     const wantY = cy + scale * (base.y - cy)
-    const fromX = gap + marker.left - scale * minX
-    const toX = width - gap - marker.right - scale * maxX
-    const fromY = gap + marker.top - scale * minY
-    const toY = height - gap - marker.bottom - scale * maxY
+    let fromX = gap + marker.left - scale * minX
+    let toX = width - gap - marker.right - scale * maxX
+    let fromY = gap + marker.top - scale * minY
+    let toY = height - gap - marker.bottom - scale * maxY
+    if (covering) {
+      fromX = Math.max(fromX, width - scale * MAP_WIDTH)
+      toX = Math.min(toX, 0)
+      fromY = Math.max(fromY, height - scale * MAP_HEIGHT)
+      toY = Math.min(toY, 0)
+    }
     if (fromX > toX || fromY > toY) continue
 
     let bestAtScale: { view: MapView; covered: number; distance: number } | undefined
@@ -135,7 +158,7 @@ function candidates(from: number, to: number, want: number): number[] {
 }
 
 function round(view: MapView): MapView {
-  return { scale: Math.round(view.scale * 100) / 100, x: Math.round(view.x), y: Math.round(view.y) }
+  return { scale: view.scale, x: Math.round(view.x), y: Math.round(view.y) }
 }
 
 const FALLBACK_LABEL_WIDTH = 240
