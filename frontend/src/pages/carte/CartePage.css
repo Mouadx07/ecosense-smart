@@ -16,6 +16,12 @@
   left: 16px;
   right: 16px;
   z-index: 10;
+  /* the row is as wide as the screen: only its pills should catch clicks, not the map between them */
+  pointer-events: none;
+}
+
+.carte__header .carte-header > * {
+  pointer-events: auto;
 }
 
 .carte__layers {
