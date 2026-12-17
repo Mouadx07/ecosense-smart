@@ -25,18 +25,24 @@
 .station-marker__ring {
   fill: var(--panel);
   fill-opacity: 0.6;
-  stroke: var(--border-strong);
+  stroke: var(--faint-2);
   stroke-width: 2;
 }
 
 .station-marker--secondary .station-marker__ring {
-  stroke: var(--text);
   stroke-width: 1.5;
+}
+
+/* only the station shown in the side panel gets a white ring */
+.station-marker--selected .station-marker__ring {
+  stroke: var(--text);
+  stroke-width: 2;
 }
 
 .station-marker__selection {
   fill: none;
-  stroke: var(--faint-2);
+  stroke: var(--text);
+  stroke-opacity: 0.35;
   stroke-width: 1;
 }
 
