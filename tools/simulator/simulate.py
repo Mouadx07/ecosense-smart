@@ -66,12 +66,23 @@ DATASETS = {
     ),
 }
 
-# A real CO rise from the test period (18/02/2005 12:00, CO 1.3 -> 4.8 mg/m3 in 8 h).
+# co-episode: a real CO rise from the test period (15/03/2005 10:00, CO 2.1 -> 6.3 mg/m3 at 19:00).
+# The GRU probability of exceeding the threshold at +6 h crosses tau around 12:00-13:00, so the
+# EARLY_WARNING comes about 6 simulated hours before the THRESHOLD alert.
+# co-breach: quiet night (08/02/2005 03:00, CO 0.4) with a 5-sigma spike one hour after the
+# first forecast, so a THRESHOLD alert fires within the first minute. It comes before
+# co-episode so both can be replayed in that order (forecasts use the latest rows).
 SCENARIOS = {
     "co-episode": {
         "dataset": "airq",
-        "episode_start": datetime(2005, 2, 18, 12, tzinfo=timezone.utc),
-        "hours_after": 18,
+        "episode_start": datetime(2005, 3, 15, 10, tzinfo=timezone.utc),
+        "hours_after": 12,
+    },
+    "co-breach": {
+        "dataset": "airq",
+        "episode_start": datetime(2005, 2, 8, 3, tzinfo=timezone.utc),
+        "hours_after": 6,
+        "anomaly_hour": 1,
     },
 }
 
@@ -215,10 +226,12 @@ def parse_args(argv=None):
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models")
     parser.add_argument("--inject-anomaly", action="store_true")
     parser.add_argument("--anomaly-sigma", type=float, default=5.0, help="K x residual sigma 1 h")
-    parser.add_argument("--anomaly-row", type=int, default=0, help="ligne (relative au départ) à perturber")
+    parser.add_argument("--anomaly-row", type=int, help="ligne (relative au départ) à perturber, défaut 0")
     args = parser.parse_args(argv)
     if args.scenario:
         args.dataset = SCENARIOS[args.scenario]["dataset"]
+        if "anomaly_hour" in SCENARIOS[args.scenario]:
+            args.inject_anomaly = True
     if not args.dataset:
         parser.error("--dataset ou --scenario requis")
     return args
@@ -241,14 +254,19 @@ def run(args) -> int:
     features = meta["features"]
     rows = read_hourly_rows(args.dataset, args.data_dir / dataset.csv_file, features)
 
+    warmup = 0
     if args.scenario:
         scenario = SCENARIOS[args.scenario]
-        # enough history before the episode for the first forecast
+        # enough history before the episode for the first forecast, sent without pause
         warmup = meta["input_rows_required"]
         start = scenario["episode_start"] - timedelta(hours=warmup)
         selected = select_rows(rows, 0, warmup + scenario["hours_after"] + 1, start)
+        if args.anomaly_row is None and "anomaly_hour" in scenario:
+            args.anomaly_row = warmup + scenario["anomaly_hour"]
     else:
         selected = select_rows(rows, args.start_row, args.rows)
+    if args.anomaly_row is None:
+        args.anomaly_row = 0
 
     if args.inject_anomaly:
         if not 0 <= args.anomaly_row < len(selected):
@@ -277,7 +295,7 @@ def run(args) -> int:
         sent += 1
         marker = " (anomalie)" if args.inject_anomaly and i == args.anomaly_row else ""
         print(f"{batch['timestamp']} accepted={result.get('accepted')} flagged={result.get('flagged')}{marker}")
-        if pause and i < len(selected) - 1:
+        if pause and warmup - 1 <= i < len(selected) - 1:
             time.sleep(pause)
     print(f"{sent} lots envoyés ({dataset.sensor_code})")
     return 0

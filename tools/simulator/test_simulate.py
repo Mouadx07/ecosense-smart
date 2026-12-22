@@ -70,6 +70,28 @@ class SimulatorTest(unittest.TestCase):
         simulate.inject_anomaly(row, meta["target"], meta["outlier"]["sigma_residual_1h_validation"], 4)
         self.assertAlmostEqual(row.values["CO(GT)"], 1.0 + 4 * meta["outlier"]["sigma_residual_1h_validation"])
 
+    def test_breach_scenario_spikes_after_warmup_without_waiting(self):
+        meta = simulate.load_metadata(simulate.DATASETS["airq"], self.models)
+        warmup = meta["input_rows_required"]
+        start = simulate.SCENARIOS["co-breach"]["episode_start"]
+        rows = [simulate.HourlyRow(start + simulate.timedelta(hours=h - warmup), {f: 1.0 for f in meta["features"]})
+                for h in range(warmup + 10)]
+        args = simulate.parse_args(["--scenario", "co-breach", "--speed", "360", "--client-secret", "s"])
+        self.assertTrue(args.inject_anomaly)
+        posted = []
+        with unittest.mock.patch.object(simulate, "read_hourly_rows", return_value=iter(rows)), \
+                unittest.mock.patch.object(simulate, "post_batch",
+                                           side_effect=lambda url, batch, token: posted.append(batch) or {}), \
+                unittest.mock.patch.object(simulate, "token_source", return_value=lambda: "t"), \
+                unittest.mock.patch.object(simulate.time, "sleep") as sleep, \
+                unittest.mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(simulate.run(args), 0)
+        co = [b["values"][0]["value"] for b in posted]
+        self.assertEqual(len(posted), warmup + 7)
+        self.assertGreater(co[warmup + 1], 4.10)
+        self.assertEqual(co.count(1.0), len(posted) - 1)
+        self.assertEqual(sleep.call_count, 7)
+
 
     def test_token_is_cached_and_renewed_before_expiry(self):
         calls = []
