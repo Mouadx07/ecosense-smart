@@ -65,6 +65,8 @@ docker compose --profile all down -v    # arrêt et suppression des données
 | Grafana (`admin`/`admin`) | http://localhost:3000 |
 | Zipkin | http://localhost:9411 |
 
+Les ports ne sont publiés que sur `127.0.0.1` : la pile n'est pas accessible depuis le réseau local.
+
 Les services sont aussi joignables directement : observation-service 8081, prediction-service 8082,
 environment-alert-service 8083 ; bases PostgreSQL 5433 (observations) et 5434 (prédictions),
 MongoDB 27017, Kafka 9092. Les ports se règlent dans `.env`, sauf celui de l'application web

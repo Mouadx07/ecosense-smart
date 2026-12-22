@@ -15,8 +15,11 @@ SONAR_URL = os.environ.get("SONAR_URL", "http://localhost:9999")
 ENV_FILE = Path(__file__).resolve().parent.parent / "jenkins" / ".env"
 UNITS = ["config-server", "observation-service", "prediction-service", "environment-alert-service",
          "api-gateway", "ai-inference", "frontend", "simulator"]
-OVERALL = ["ncloc", "coverage", "bugs", "vulnerabilities", "code_smells", "security_hotspots",
+OVERALL = ["ncloc", "coverage", "bugs", "code_smells", "security_hotspots",
            "duplicated_lines_density", "reliability_rating", "security_rating", "sqale_rating"]
+# reviewed findings leave the SonarQube count, so they are exported next to the open ones
+VULNERABILITIES = ["vulnerabilities_reported", "vulnerabilities_false_positive", "vulnerabilities_accepted",
+                   "vulnerabilities_open"]
 NEW_CODE = ["new_lines", "new_coverage", "new_violations", "new_duplicated_lines_density"]
 
 
@@ -35,6 +38,16 @@ def get(path, password, **params):
         return json.load(response)
 
 
+def vulnerabilities(key, password):
+    def count(statuses):
+        return get("issues/search", password, components=key, types="VULNERABILITY",
+                   issueStatuses=statuses, ps=1)["total"]
+
+    false_positive, accepted, still_open = count("FALSE_POSITIVE"), count("ACCEPTED"), count("OPEN,CONFIRMED")
+    return dict(zip(VULNERABILITIES,
+                    [false_positive + accepted + still_open, false_positive, accepted, still_open]))
+
+
 def row(unit, password):
     key = f"ecosense-{unit}"
     measures = get("measures/component", password, component=key, metricKeys=",".join(OVERALL + NEW_CODE))
@@ -47,7 +60,8 @@ def row(unit, password):
     gate = get("qualitygates/project_status", password, projectKey=key)["projectStatus"]["status"]
     analyses = get("project_analyses/search", password, project=key, ps=1)["analyses"]
     last = analyses[0] if analyses else {}
-    return {"project": key, "quality_gate": gate, **{m: values.get(m, "") for m in OVERALL + NEW_CODE},
+    return {"project": key, "quality_gate": gate, **{m: values.get(m, "") for m in OVERALL},
+            **vulnerabilities(key, password), **{m: values.get(m, "") for m in NEW_CODE},
             "last_analysis": last.get("date", ""), "revision": last.get("revision", "")[:7]}
 
 
@@ -56,10 +70,11 @@ def main():
         sys.exit(__doc__)
     password = admin_password()
     rows = [row(unit, password) for unit in UNITS]
+    total = {"project": "TOTAL", **{v: sum(r[v] for r in rows) for v in VULNERABILITIES}}
     with open(sys.argv[1], "w", newline="", encoding="utf-8") as output:
         writer = csv.DictWriter(output, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows([*rows, total])
 
 
 if __name__ == "__main__":
