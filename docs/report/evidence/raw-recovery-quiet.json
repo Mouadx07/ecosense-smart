@@ -1,0 +1,223 @@
+{
+ "A_before": {
+  "integrity": "{\"alerts\":1712,\"processed\":19207,\"dupAlerts\":[]}",
+  "offsets": {
+   "prediction.created": {
+    "committed": 254,
+    "end": 254,
+    "lag": 0
+   },
+   "observation.ingested": {
+    "committed": 18963,
+    "end": 18963,
+    "lag": 0
+   }
+  },
+  "dups": {
+   "observation.ingested": 0.0,
+   "prediction.created": 0.0
+  }
+ },
+ "A": {
+  "offsets_at_kill": {
+   "prediction.created": {
+    "committed": 254,
+    "end": 254,
+    "lag": 0
+   },
+   "observation.ingested": {
+    "committed": 19517,
+    "end": 19522,
+    "lag": 5
+   }
+  },
+  "manual_start_after_s": 5.5,
+  "healthy_after_kill_s": 58.1,
+  "state_timeline": [
+   [
+    0.9,
+    "exited|unhealthy|0|2026-12-22T00:21:06.129299326Z"
+   ],
+   [
+    3.9,
+    "exited|unhealthy|0|2026-12-22T00:21:06.129299326Z"
+   ],
+   [
+    26.6,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    30.1,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    33.4,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    36.8,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    40.2,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    43.8,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    47.2,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    50.9,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    54.4,
+    "running|starting|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    58.1,
+    "running|healthy|0|2026-12-22T00:33:22.925255112Z"
+   ],
+   [
+    58.1,
+    "running|healthy|0|2026-12-22T00:33:22.925255112Z"
+   ]
+  ],
+  "lag_samples": [
+   [
+    64.7,
+    612,
+    19533
+   ],
+   [
+    70.4,
+    679,
+    19533
+   ],
+   [
+    76.1,
+    766,
+    19533
+   ],
+   [
+    81.1,
+    852,
+    19533
+   ],
+   [
+    86.0,
+    937,
+    19533
+   ],
+   [
+    91.5,
+    1016,
+    19533
+   ],
+   [
+    95.7,
+    1016,
+    19533
+   ],
+   [
+    100.0,
+    446,
+    20103
+   ],
+   [
+    104.1,
+    446,
+    20103
+   ],
+   [
+    108.0,
+    446,
+    20103
+   ],
+   [
+    112.2,
+    0,
+    20549
+   ]
+  ],
+  "peak_lag": 1016,
+  "drained_after_kill_s": 112.2,
+  "offsets_after": {
+   "prediction.created": {
+    "committed": 254,
+    "end": 254,
+    "lag": 0
+   },
+   "observation.ingested": {
+    "committed": 20549,
+    "end": 20549,
+    "lag": 0
+   }
+  },
+  "dups_after": {
+   "observation.ingested": 0.0,
+   "prediction.created": 0.0
+  },
+  "integrity_after": "{\"alerts\":1712,\"processed\":20793,\"dupAlerts\":[]}",
+  "load_log_tail": [
+   "{'clients': 1, 'window_s': 117.1, 'batches_ok': 1505, 'errors': 0, 'batches_per_s': 12.9, 'measurements_per_s': 77.1, 'post_p50_ms': 63.6, 'post_p95_ms': 170.1, 'max_lag_any_group': 967}",
+   "rows left: 50406"
+  ]
+ },
+ "B": {
+  "rewound_events": 500,
+  "reset_output": [
+   "GROUP                          TOPIC                          PARTITION  NEW-OFFSET     alert-service                  observation.ingested           0          20049"
+  ],
+  "before": {
+   "integrity": "{\"alerts\":1712,\"processed\":20794,\"dupAlerts\":[]}",
+   "offsets": {
+    "prediction.created": {
+     "committed": 255,
+     "end": 255,
+     "lag": 0
+    },
+    "observation.ingested": {
+     "committed": 20549,
+     "end": 20549,
+     "lag": 0
+    }
+   }
+  },
+  "healthy_after_start_s": 31.0,
+  "drained_after_start_s": 38.9,
+  "lag_samples": [
+   [
+    34.8,
+    500,
+    20049
+   ],
+   [
+    38.9,
+    0,
+    20549
+   ]
+  ],
+  "dups_after": {
+   "observation.ingested": 500.0,
+   "prediction.created": 0.0
+  },
+  "integrity_after": "{\"alerts\":1712,\"processed\":20794,\"dupAlerts\":[]}",
+  "offsets_after": {
+   "prediction.created": {
+    "committed": 255,
+    "end": 255,
+    "lag": 0
+   },
+   "observation.ingested": {
+    "committed": 20549,
+    "end": 20549,
+    "lag": 0
+   }
+  }
+ }
+}

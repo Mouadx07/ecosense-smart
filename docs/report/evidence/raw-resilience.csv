@@ -1,0 +1,21 @@
+phase,t_s,http_status,roundtrip_ms,breaker_after,ai_inference,error
+baseline,0.0,201,172.9,closed,running/healthy,
+baseline,0.0,201,155.3,closed,running/healthy,
+baseline,0.0,201,193.1,closed,running/healthy,
+ai-down,0.0,503,6725.1,closed,exited/unhealthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+ai-down,7.92,503,4678.8,open,exited/unhealthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+open-probe,12.81,503,41.3,open,exited/unhealthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+open-probe,14.05,503,68.5,open,exited/unhealthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+open-probe,15.31,503,71.1,open,exited/unhealthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,1.46,503,48.1,open,running/starting,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,3.86,503,44.8,open,running/starting,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,6.29,503,60.2,open,running/starting,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,8.82,503,92.3,open,running/starting,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,11.34,503,85.0,open,running/starting,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,13.95,503,50.9,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,16.18,503,52.5,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,18.43,503,58.7,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,20.7,503,62.3,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,23.01,503,45.9,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,25.28,503,59.5,open,running/healthy,"{""status"": 503, ""error"": ""Service Unavailable"", ""message"": ""Prévision indisponible""}"
+recovering,27.53,201,308.0,closed,running/healthy,

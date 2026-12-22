@@ -1,0 +1,57 @@
+# run at 2026-12-21 23:15:39  up -d returned after 307.2947132587433s
+consul 16.1
+postgres-observation 16.1
+postgres-prediction 16.1
+prometheus 16.1
+zipkin 16.1
+mongo 19.6
+grafana 27.8
+kafka 39.6
+ai-inference 52.0
+kafka-init 67.9
+keycloak 97.7
+config-server 232.6
+environment-alert-service 287.5
+observation-service 287.5
+prediction-service 296.8
+api-gateway 306.8
+frontend 318.1
+TOTAL 318.1 missing=[]
+# run at 2026-12-22 00:17:29  up -d returned after 323.0102105140686s
+consul 28.0
+postgres-observation 28.0
+mongo 31.8
+postgres-prediction 31.8
+prometheus 31.8
+grafana 41.6
+zipkin 59.3
+ai-inference 66.1
+kafka 71.8
+kafka-init 91.1
+keycloak 105.9
+config-server 241.0
+environment-alert-service 274.2
+observation-service 285.9
+prediction-service 294.5
+api-gateway 322.5
+frontend 332.5
+TOTAL 332.5 missing=[]
+# run at 2026-12-22 00:23:31  up -d returned after 326.66853308677673s
+consul 19.3
+postgres-observation 19.3
+postgres-prediction 19.3
+prometheus 19.3
+mongo 21.8
+grafana 28.6
+zipkin 38.7
+kafka 40.3
+ai-inference 42.0
+kafka-init 56.4
+keycloak 77.8
+config-server 108.5
+environment-alert-service 272.9
+prediction-service 300.8
+observation-service 302.9
+api-gateway 326.2
+frontend 336.7
+TOTAL 336.7 missing=[]

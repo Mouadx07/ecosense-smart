@@ -1,0 +1,60 @@
+# run at 2026-12-22 01:08:18  up -d returned after 109.73019933700562s
+consul 14.1
+postgres-observation 14.1
+postgres-prediction 14.1
+prometheus 14.1
+zipkin 14.1
+mongo 15.3
+kafka 17.8
+ai-inference 25.1
+grafana 25.1
+kafka-init 30.0
+keycloak 54.4
+config-server 55.7
+environment-alert-service 82.7
+observation-service 88.0
+prediction-service 92.6
+api-gateway 108.1
+frontend 119.8
+TOTAL 119.8 missing=[]
+# config-server restarts=0 timeouts=0 Started ConfigServerApplication in 9.252 seconds
+# run at 2026-12-22 01:11:32  up -d returned after 171.26940178871155s
+postgres-observation 14.4
+postgres-prediction 14.4
+prometheus 14.4
+consul 16.1
+mongo 16.1
+zipkin 16.1
+grafana 25.6
+kafka 25.6
+ai-inference 27.0
+kafka-init 41.3
+keycloak 65.3
+config-server 69.1
+environment-alert-service 101.8
+observation-service 112.3
+prediction-service 126.5
+api-gateway 170.8
+frontend 180.6
+TOTAL 180.6 missing=[]
+# config-server restarts=0 timeouts=0 Started ConfigServerApplication in 10.236 seconds
+# run at 2026-12-22 01:14:50  up -d returned after 173.52939009666443s
+consul 14.9
+postgres-observation 14.9
+postgres-prediction 14.9
+prometheus 14.9
+mongo 17.5
+zipkin 21.8
+grafana 27.8
+kafka 32.0
+ai-inference 42.0
+kafka-init 48.2
+keycloak 78.3
+config-server 89.8
+environment-alert-service 136.3
+observation-service 145.7
+prediction-service 155.5
+api-gateway 173.0
+frontend 183.7
+TOTAL 183.7 missing=[]
+# config-server restarts=0 timeouts=0 Started ConfigServerApplication in 9.324 seconds
