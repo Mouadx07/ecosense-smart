@@ -21,8 +21,10 @@ Le service écoute sur le port 8081. Santé : `GET /actuator/health`, métriques
 
 ## Tester
 
-Les tests utilisent Testcontainers docker (Docker requis) :
+Les tests utilisent Testcontainers (Docker requis) :
 
 ```bash
 ./mvnw verify
 ```
+
+Le rapport de couverture JaCoCo est écrit dans `target/site/jacoco/index.html`.
