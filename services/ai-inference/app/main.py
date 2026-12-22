@@ -23,8 +23,10 @@ async def lifespan(app: FastAPI):
     registry.load_all(settings.models_dir, warm_up=settings.warm_up)
     app.state.registry = registry
     consul.register(settings)
-    yield
-    consul.deregister(settings)
+    try:
+        yield
+    finally:
+        consul.deregister(settings)
 
 
 app = FastAPI(title="EcoSense ai-inference", version="1.1.0", lifespan=lifespan)
