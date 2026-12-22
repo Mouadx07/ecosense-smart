@@ -1,0 +1,19 @@
+Quality gate demonstration, 22 December 2026
+
+The gate was tightened on purpose for this demonstration. The commit itself is a normal fix, not a bad change.
+
+1. Before the push, a temporary gate "demo-strict" (the "Sonar way" conditions plus overall coverage >= 99 %)
+   was assigned to the project ecosense-ai-inference through the SonarQube API.
+2. Build #8, commit a8b944c (consul deregistration on shutdown): overall coverage 94.3 % < 99 %, gate ERROR.
+   Image, Deploy, Smoke test and Publish did not run, no container was recreated, jenkins/cd = failure.
+   09-stage-view-gate-failed.png (Jenkins shows the skipped stages as failed), 10-sonar-gate-failed.png
+3. "Sonar way" was assigned to the project again and "demo-strict" was deleted.
+4. Build #9, same commit a8b944c, started by hand: gate OK, only ai-inference redeployed, jenkins/cd = success.
+   11-stage-view-gate-restored.png
+
+Other builds in stage-durations.csv
+#5 fcd6ad3  full build of the 8 units with the final pipeline. The first analysis of each project, which is the
+            reference for new code, comes from build #4 (95651f3). Test durations include the time spent waiting
+            for one of the two Testcontainers slots (paused_s).
+#6 50c5a20  documentation only (README of observation-service): no unit selected, nothing deployed, status green.
+#7 5757fe9  code change in observation-service only: one unit tested, analysed and redeployed.

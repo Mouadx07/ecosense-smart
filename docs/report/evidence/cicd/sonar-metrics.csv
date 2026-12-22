@@ -1,0 +1,9 @@
+project,quality_gate,ncloc,coverage,bugs,vulnerabilities,code_smells,security_hotspots,duplicated_lines_density,reliability_rating,security_rating,sqale_rating,new_lines,new_coverage,new_violations,new_duplicated_lines_density,last_analysis,revision
+ecosense-config-server,OK,108,33.3,0,0,0,0,0.0,A,A,A,0,,0,,2026-12-22T16:37:29+0000,fcd6ad3
+ecosense-observation-service,OK,2251,82.3,0,2,0,0,0.0,A,D,A,87,76.9,0,0.0,2026-12-22T16:49:38+0000,5757fe9
+ecosense-prediction-service,OK,2022,86.6,0,1,0,0,0.0,A,D,A,0,,0,,2026-12-22T16:41:41+0000,fcd6ad3
+ecosense-environment-alert-service,OK,2246,87.0,0,1,0,0,0.0,A,D,A,0,,0,,2026-12-22T16:42:41+0000,fcd6ad3
+ecosense-api-gateway,OK,836,91.7,0,0,0,0,0.0,A,A,A,0,,0,,2026-12-22T16:43:27+0000,fcd6ad3
+ecosense-ai-inference,OK,349,94.3,0,2,0,0,0.0,A,B,A,24,100.0,0,0.0,2026-12-22T16:53:22+0000,a8b944c
+ecosense-frontend,OK,11720,22.7,0,0,1,0,0.0,A,A,A,0,,0,,2026-12-22T16:37:19+0000,fcd6ad3
+ecosense-simulator,OK,252,86.7,0,0,0,0,0.0,A,A,A,0,,0,,2026-12-22T16:35:46+0000,fcd6ad3
