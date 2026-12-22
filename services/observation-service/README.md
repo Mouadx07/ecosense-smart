@@ -21,7 +21,7 @@ Le service écoute sur le port 8081. Santé : `GET /actuator/health`, métriques
 
 ## Tester
 
-Les tests utilisent Testcontainers (Docker requis) :
+Les tests utilisent Testcontainers docker (Docker requis) :
 
 ```bash
 ./mvnw verify
