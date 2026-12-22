@@ -266,7 +266,8 @@ def scanSources(String path) {
             rm -rf ${path}/.scannerwork
             docker run --rm --network ecosense-net --volumes-from "\$(hostname)" --user "\$(id -u):\$(id -g)" \\
                 -v sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache -e SONAR_HOST_URL -e SONAR_TOKEN \\
-                -w "\$WORKSPACE/${path}" sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+                -w "\$WORKSPACE/${path}" sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0 \\
+                -Dsonar.working.directory=.scannerwork
         """
     }
 }
@@ -274,8 +275,11 @@ def scanSources(String path) {
 def qualityGate(String name) {
     // waitForQualityGate checks the last analysis recorded in the build, whichever branch it came from:
     // record this unit's report and wait for its result while holding the lock
+    def report = UNITS[name].kind == 'java' ? 'target/sonar/report-task.txt' : '.scannerwork/report-task.txt'
     lock('sonar-quality-gate') {
         dir(UNITS[name].dir) {
+            // without a report the plugin would silently fall back to another unit's analysis
+            sh "grep -q 'projectKey=ecosense-${name}\$' ${report}"
             withSonarQubeEnv('sonarqube') { echo "Quality gate of ecosense-${name}" }
         }
         timeout(time: 5, unit: 'MINUTES') {
