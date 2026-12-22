@@ -173,6 +173,9 @@ services:
       <<: *java-env
       CONFIG_GIT_URI: /workspace
       CONFIG_GIT_LABEL: ${CONFIG_GIT_LABEL:-main}
+      # the entrypoint clones the mounted repository here with git; the server opens it and fetches
+      CONFIG_GIT_BASEDIR: /var/lib/config-repo
+      CONFIG_GIT_CLONE_ON_START: "false"
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
     ports:
