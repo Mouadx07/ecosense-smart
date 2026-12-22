@@ -11,4 +11,5 @@ credentials-binding
 lockable-resources
 junit
 pipeline-stage-view
+sonar
 timestamper

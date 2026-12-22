@@ -18,6 +18,12 @@ unclassified:
   gitHubPluginConfig:
     hookSecretConfigs:
       - credentialsId: "github-webhook-secret"
+  sonarGlobalConfiguration:
+    buildWrapperEnabled: true
+    installations:
+      - name: "sonarqube"
+        serverUrl: "http://sonarqube:9000"
+        credentialsId: "sonar-token"
   lockableResourcesManager:
     declaredResources:
       - name: "testcontainers-1"
@@ -40,6 +46,11 @@ credentials:
               id: "github-webhook-secret"
               description: "GitHub webhook shared secret"
               secret: "${GITHUB_WEBHOOK_SECRET}"
+          - string:
+              scope: GLOBAL
+              id: "sonar-token"
+              description: "SonarQube analysis token"
+              secret: "${SONAR_TOKEN}"
 
 jobs:
   - script: |

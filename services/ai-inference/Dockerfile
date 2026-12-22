@@ -10,7 +10,10 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY pytest.ini .
+COPY requirements-test.txt .
+RUN pip install --no-cache-dir -r requirements-test.txt
+
+COPY pytest.ini .coveragerc ./
 COPY app ./app
 COPY tests ./tests
 

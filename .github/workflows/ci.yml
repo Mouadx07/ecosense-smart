@@ -30,43 +30,44 @@ jobs:
       - uses: dorny/paths-filter@v3
         id: filter
         with:
+          # documentation never selects a unit
           filters: |
             shared: &shared
               - 'docker-compose.yml'
               - 'Jenkinsfile'
               - '.github/workflows/ci.yml'
-              - 'api/**'
-              - 'events/**'
-              - 'infra/config-repo/**'
-              - 'infra/keycloak/**'
-              - 'infra/keycloak-theme/**'
-              - 'infra/prometheus/**'
-              - 'infra/grafana/**'
+              - 'api/**/!(*.md)'
+              - 'events/**/!(*.md)'
+              - 'infra/config-repo/**/!(*.md)'
+              - 'infra/keycloak/**/!(*.md)'
+              - 'infra/keycloak-theme/**/!(*.md)'
+              - 'infra/prometheus/**/!(*.md)'
+              - 'infra/grafana/**/!(*.md)'
             config-server:
               - *shared
-              - 'infra/config-server/**'
+              - 'infra/config-server/**/!(*.md)'
             observation-service:
               - *shared
-              - 'services/observation-service/**'
+              - 'services/observation-service/**/!(*.md)'
             prediction-service:
               - *shared
-              - 'services/prediction-service/**'
+              - 'services/prediction-service/**/!(*.md)'
             environment-alert-service:
               - *shared
-              - 'services/environment-alert-service/**'
+              - 'services/environment-alert-service/**/!(*.md)'
             api-gateway:
               - *shared
-              - 'infra/api-gateway/**'
+              - 'infra/api-gateway/**/!(*.md)'
             ai-inference:
               - *shared
-              - 'services/ai-inference/**'
-              - 'models/**'
+              - 'services/ai-inference/**/!(*.md)'
+              - 'models/**/!(*.md)'
             frontend:
               - *shared
-              - 'frontend/**'
+              - 'frontend/**/!(*.md)'
             simulator:
               - *shared
-              - 'tools/simulator/**'
+              - 'tools/simulator/**/!(*.md)'
       - name: Java modules to build
         id: scope
         env:

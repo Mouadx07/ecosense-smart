@@ -8,6 +8,10 @@ __pycache__/
 .venv/
 .pytest_cache/
 coverage/
+coverage.xml
+.coverage
+.scannerwork/
+.sonar/
 
 # Environment and secrets
 .env

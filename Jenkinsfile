@@ -1,5 +1,5 @@
 // Continuous deployment on the local Docker Desktop host.
-// Only the services touched since the last successful build are tested, rebuilt and redeployed.
+// Only the services touched since the last successful build are tested, analysed, rebuilt and redeployed.
 
 import groovy.transform.Field
 
@@ -60,6 +60,8 @@ pipeline {
                     def scmVars = checkout scm
                     env.GIT_COMMIT = scmVars.GIT_COMMIT
                     env.SHORT_SHA = scmVars.GIT_COMMIT.take(7)
+                    // SonarQube dates each line with git blame to tell new code from old
+                    sh 'test "$(git rev-parse --is-shallow-repository)" = false'
                     // compose needs the stack variables even to build; the deployment clone holds the real ones
                     env.STACK_ENV_FILE = fileExists("${env.DEPLOY_DIR}/.env") ? "${env.DEPLOY_DIR}/.env" : "${env.WORKSPACE}/.env.example"
                     selected = selectUnits(scmVars.GIT_PREVIOUS_SUCCESSFUL_COMMIT)
@@ -80,6 +82,9 @@ pipeline {
                         def name = unit
                         branches[name] = {
                             stage("${name} · Test") { testUnit(name) }
+                            if (analysed()) {
+                                stage("${name} · Quality Gate") { qualityGate(name) }
+                            }
                             if (UNITS[name].deploy) {
                                 stage("${name} · Image") { buildImage(name) }
                                 if (params.SCAN) {
@@ -160,6 +165,7 @@ def selectUnits(String previous) {
         return all
     }
     def files = sh(returnStdout: true, script: "git diff --name-only ${previous} HEAD").tokenize('\n')
+        .findAll { !it.endsWith('.md') && !it.startsWith('docs/') }
     def shared = files.findAll { f -> SHARED.any { f == it || f.startsWith(it) } }
     if (shared) {
         selectionReason = "shared files changed (${shared.take(3).join(', ')})"
@@ -180,7 +186,13 @@ def testUnit(String name) {
             // Testcontainers starts databases and Kafka next to the running stack: two modules at a time
             lock(label: 'testcontainers', quantity: 1) {
                 try {
-                    dir(unit.dir) { sh './mvnw -B -ntp verify' }
+                    dir(unit.dir) {
+                        if (analysed()) {
+                            withSonar { sh './mvnw -B -ntp verify sonar:sonar' }
+                        } else {
+                            sh './mvnw -B -ntp verify'
+                        }
+                    }
                 } finally {
                     junit allowEmptyResults: true, testResults: "${unit.dir}/target/surefire-reports/*.xml"
                 }
@@ -191,10 +203,11 @@ def testUnit(String name) {
             try {
                 sh """
                     docker build -q -t ecosense/ai-inference:test-${env.SHORT_SHA} ${unit.dir}
-                    cid=\$(docker create ecosense/ai-inference:test-${env.SHORT_SHA} pytest -q --junitxml=/tmp/pytest.xml)
+                    cid=\$(docker create ecosense/ai-inference:test-${env.SHORT_SHA} pytest -q --junitxml=/tmp/pytest.xml --cov --cov-report=xml:/tmp/coverage.xml)
                     echo "\$cid" > reports/ai-inference.cid
                     docker cp models/. "\$cid":/models
                     docker start -a "\$cid"
+                    docker cp "\$cid":/tmp/coverage.xml ${unit.dir}/coverage.xml
                 """
             } finally {
                 sh '''
@@ -205,22 +218,69 @@ def testUnit(String name) {
                 '''
                 junit allowEmptyResults: true, testResults: 'reports/ai-inference-pytest.xml'
             }
+            scanSources(unit.dir)
             break
         case 'node':
             try {
                 dir(unit.dir) {
                     sh '''
                         npm ci --no-audit --no-fund
-                        npm test -- --reporter=default --reporter=junit --outputFile.junit=../reports/frontend-vitest.xml
+                        npm test -- --coverage --reporter=default --reporter=junit --outputFile.junit=../reports/frontend-vitest.xml
                         npm run build
                     '''
                 }
             } finally {
                 junit allowEmptyResults: true, testResults: 'reports/frontend-vitest.xml'
             }
+            scanSources(unit.dir)
             break
         default:
-            dir(unit.dir) { sh 'python3 -m unittest -v' }
+            dir(unit.dir) {
+                sh '''
+                    python3 -m coverage run -m unittest -v
+                    python3 -m coverage xml
+                '''
+            }
+            scanSources(unit.dir)
+    }
+}
+
+// SonarQube Community Build keeps a single branch per project
+def analysed() {
+    return env.BRANCH_NAME == 'main'
+}
+
+def withSonar(Closure body) {
+    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+        withEnv(['SONAR_HOST_URL=http://sonarqube:9000']) { body() }
+    }
+}
+
+def scanSources(String path) {
+    if (!analysed()) {
+        return
+    }
+    // the daemon cannot see the workspace: the scanner takes over the volumes of this container instead
+    withSonar {
+        sh """
+            rm -rf ${path}/.scannerwork
+            docker run --rm --network ecosense-net --volumes-from "\$(hostname)" --user "\$(id -u):\$(id -g)" \\
+                -v sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache -e SONAR_HOST_URL -e SONAR_TOKEN \\
+                -w "\$WORKSPACE/${path}" sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+        """
+    }
+}
+
+def qualityGate(String name) {
+    // waitForQualityGate checks the last analysis recorded in the build, whichever branch it came from:
+    // record this unit's report and wait for its result while holding the lock
+    lock('sonar-quality-gate') {
+        dir(UNITS[name].dir) {
+            withSonarQubeEnv('sonarqube') { echo "Quality gate of ecosense-${name}" }
+        }
+        timeout(time: 5, unit: 'MINUTES') {
+            waitForQualityGate abortPipeline: true
+        }
     }
 }
 

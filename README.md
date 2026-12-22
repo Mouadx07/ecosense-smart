@@ -98,12 +98,16 @@ configuration partagée relance tout) :
   `main` arrive par webhook GitHub (via un domaine ngrok qui n'expose que `/github-webhook/`), Jenkins teste,
   construit les images étiquetées avec le SHA du commit, redéploie les conteneurs concernés, vérifie leur état
   de santé et renvoie le résultat sur le commit GitHub.
+- **SonarQube** (`infra/sonarqube/`, http://localhost:9999, local uniquement) : chaque service modifié est analysé
+  avec sa couverture de tests, et une *quality gate* en échec bloque le déploiement.
 
 Le cloud suffit pour valider le code, mais seul un agent sur la machine cible peut redéployer la pile Docker
 locale ; Jenkins tourne lui-même dans un conteneur configuré par code (Configuration as Code).
 
 ```bash
 cp infra/jenkins/.env.example infra/jenkins/.env   # identifiants Jenkins et GitHub (non versionnés)
+docker compose --profile cicd up -d sonarqube      # http://localhost:9999
+bash infra/sonarqube/setup.sh                      # projets, webhook et jeton d'analyse (écrit dans ce .env)
 docker compose --profile cicd up -d jenkins        # http://localhost:8090
 ```
 
@@ -112,7 +116,7 @@ docker compose --profile cicd up -d jenkins        # http://localhost:8090
 | Dossier | Contenu |
 |---|---|
 | `services/` | Microservices métier et service d'inférence |
-| `infra/` | Passerelle, serveur de configuration, Keycloak, Prometheus, Grafana |
+| `infra/` | Passerelle, serveur de configuration, Keycloak, Prometheus, Grafana, Jenkins, SonarQube |
 | `frontend/` | Application web |
 | `tools/` | Téléchargement des données, simulateur de capteurs |
 | `api/` | Contrats OpenAPI 3.0 de chaque service |
