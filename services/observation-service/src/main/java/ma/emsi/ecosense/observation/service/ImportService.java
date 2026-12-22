@@ -10,6 +10,8 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,6 +28,8 @@ import ma.emsi.ecosense.observation.service.csv.CsvDatasetParser;
 
 @Service
 public class ImportService {
+
+	private static final Logger log = LoggerFactory.getLogger(ImportService.class);
 
 	private final SensorRepository sensorRepository;
 	private final ImportJobRepository importJobRepository;
@@ -62,8 +66,20 @@ public class ImportService {
 		List<String> variableCodes = sensor.getVariables().stream().map(v -> v.getVariable().getCode()).toList();
 
 		Path copy = copyToTempFile(file);
+		try {
+			return start(sensorCode, variableCodes, parser, copy, file.getOriginalFilename(), user);
+		}
+		catch (RuntimeException ex) {
+			// the runner deletes the copy, but only once it has started
+			deleteQuietly(copy);
+			throw ex;
+		}
+	}
+
+	private ImportJobResponse start(String sensorCode, List<String> variableCodes, CsvDatasetParser parser, Path copy,
+			String fileName, String user) {
 		ImportJob job = new ImportJob();
-		job.setFileName(file.getOriginalFilename() == null ? "upload.csv" : file.getOriginalFilename());
+		job.setFileName(fileName == null ? "upload.csv" : fileName);
 		job.setStatus(ImportStatus.PENDING);
 		job.setTotalRows(0);
 		job.setAcceptedRows(0);
@@ -90,6 +106,15 @@ public class ImportService {
 		}
 		catch (IOException ex) {
 			throw new UncheckedIOException("Cannot store the uploaded file", ex);
+		}
+	}
+
+	private static void deleteQuietly(Path file) {
+		try {
+			Files.deleteIfExists(file);
+		}
+		catch (IOException ex) {
+			log.warn("Cannot delete temporary file {}: {}", file, ex.getMessage());
 		}
 	}
 
