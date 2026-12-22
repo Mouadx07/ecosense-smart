@@ -85,6 +85,28 @@ curl -s -d grant_type=client_credentials -d client_id=ecosense-simulator \
   http://localhost:8180/realms/ecosense/protocol/openid-connect/token
 ```
 
+## Intégration et déploiement continus
+
+Deux chaînes complémentaires, organisées par service (seuls les services modifiés sont testés, reconstruits
+et redéployés ; une modification de `docker-compose.yml`, des contrats `api/` et `events/` ou de la
+configuration partagée relance tout) :
+
+- **GitHub Actions** (`.github/workflows/ci.yml`) : intégration continue dans le cloud à chaque push et pull
+  request (tests Maven, pytest dans l'image d'inférence, tests et build du frontend, simulateur), plus une
+  exécution complète hebdomadaire.
+- **Jenkins** (`Jenkinsfile`, `infra/jenkins/`) : déploiement continu sur la machine Docker Desktop. Un push sur
+  `main` arrive par webhook GitHub (via un domaine ngrok qui n'expose que `/github-webhook/`), Jenkins teste,
+  construit les images étiquetées avec le SHA du commit, redéploie les conteneurs concernés, vérifie leur état
+  de santé et renvoie le résultat sur le commit GitHub.
+
+Le cloud suffit pour valider le code, mais seul un agent sur la machine cible peut redéployer la pile Docker
+locale ; Jenkins tourne lui-même dans un conteneur configuré par code (Configuration as Code).
+
+```bash
+cp infra/jenkins/.env.example infra/jenkins/.env   # identifiants Jenkins et GitHub (non versionnés)
+docker compose --profile cicd up -d jenkins        # http://localhost:8090
+```
+
 ## Structure du dépôt
 
 | Dossier | Contenu |

@@ -1,0 +1,14 @@
+configuration-as-code
+job-dsl
+workflow-aggregator
+workflow-multibranch
+git
+github
+github-branch-source
+skip-notifications-trait
+docker-workflow
+credentials-binding
+lockable-resources
+junit
+pipeline-stage-view
+timestamper

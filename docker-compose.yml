@@ -167,7 +167,7 @@ services:
   config-server:
     <<: *core
     build: ./infra/config-server
-    image: ecosense/config-server
+    image: ecosense/config-server:${IMAGE_TAG:-latest}
     mem_limit: 512m
     environment:
       <<: *java-env
@@ -202,7 +202,7 @@ services:
   api-gateway:
     <<: *core
     build: ./infra/api-gateway
-    image: ecosense/api-gateway
+    image: ecosense/api-gateway:${IMAGE_TAG:-latest}
     mem_limit: 640m
     environment:
       <<: *java-env
@@ -246,7 +246,7 @@ services:
   observation-service:
     <<: *core
     build: ./services/observation-service
-    image: ecosense/observation-service
+    image: ecosense/observation-service:${IMAGE_TAG:-latest}
     mem_limit: 768m
     environment:
       <<: *java-env
@@ -291,7 +291,7 @@ services:
   prediction-service:
     <<: *core
     build: ./services/prediction-service
-    image: ecosense/prediction-service
+    image: ecosense/prediction-service:${IMAGE_TAG:-latest}
     mem_limit: 768m
     environment:
       <<: *java-env
@@ -339,7 +339,7 @@ services:
   environment-alert-service:
     <<: *core
     build: ./services/environment-alert-service
-    image: ecosense/environment-alert-service
+    image: ecosense/environment-alert-service:${IMAGE_TAG:-latest}
     mem_limit: 768m
     environment:
       <<: *java-env
@@ -384,7 +384,7 @@ services:
   ai-inference:
     <<: *core
     build: ./services/ai-inference
-    image: ecosense/ai-inference
+    image: ecosense/ai-inference:${IMAGE_TAG:-latest}
     mem_limit: 1536m
     environment:
       MODELS_DIR: /models
@@ -464,7 +464,7 @@ services:
         VITE_KEYCLOAK_URL: http://localhost:${KEYCLOAK_PORT}
         VITE_GRAFANA_URL: http://localhost:${GRAFANA_PORT}
         VITE_ZIPKIN_URL: http://localhost:${ZIPKIN_PORT}
-    image: ecosense/frontend
+    image: ecosense/frontend:${IMAGE_TAG:-latest}
     mem_limit: 64m
     ports:
       - "5173:80"
@@ -477,6 +477,35 @@ services:
       timeout: 5s
       retries: 10
 
+  jenkins:
+    profiles: [cicd]
+    build: ./infra/jenkins
+    image: ecosense/jenkins
+    restart: unless-stopped
+    networks: [ecosense-net]
+    # Jenkins itself needs ~1 GB; the rest is for the Maven/Surefire JVMs of the test stages
+    mem_limit: 3g
+    # the Docker Desktop socket is root:root 660
+    group_add: ["0"]
+    env_file:
+      - path: ./infra/jenkins/.env
+        required: false
+    environment:
+      DEPLOY_DIR: /run/desktop/mnt/host/c/ecosense-deploy
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+      MAVEN_OPTS: -Xmx384m
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8090:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      # mounted at the path the Docker Desktop daemon uses for C:\, so compose bind mounts resolve on both sides
+      - type: bind
+        source: C:/ecosense-deploy
+        target: /run/desktop/mnt/host/c/ecosense-deploy
+
 networks:
   ecosense-net:
     name: ecosense-net
@@ -488,3 +517,4 @@ volumes:
   kafka-data:
   prometheus-data:
   grafana-data:
+  jenkins-home:

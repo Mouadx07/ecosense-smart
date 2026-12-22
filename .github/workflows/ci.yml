@@ -4,24 +4,93 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      all: ${{ steps.scope.outputs.all }}
+      java: ${{ steps.scope.outputs.java }}
+      ai-inference: ${{ steps.filter.outputs.ai-inference }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+      simulator: ${{ steps.filter.outputs.simulator }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - 'docker-compose.yml'
+              - 'Jenkinsfile'
+              - '.github/workflows/ci.yml'
+              - 'api/**'
+              - 'events/**'
+              - 'infra/config-repo/**'
+              - 'infra/keycloak/**'
+              - 'infra/keycloak-theme/**'
+              - 'infra/prometheus/**'
+              - 'infra/grafana/**'
+            config-server:
+              - *shared
+              - 'infra/config-server/**'
+            observation-service:
+              - *shared
+              - 'services/observation-service/**'
+            prediction-service:
+              - *shared
+              - 'services/prediction-service/**'
+            environment-alert-service:
+              - *shared
+              - 'services/environment-alert-service/**'
+            api-gateway:
+              - *shared
+              - 'infra/api-gateway/**'
+            ai-inference:
+              - *shared
+              - 'services/ai-inference/**'
+              - 'models/**'
+            frontend:
+              - *shared
+              - 'frontend/**'
+            simulator:
+              - *shared
+              - 'tools/simulator/**'
+      - name: Java modules to build
+        id: scope
+        env:
+          CHANGES: ${{ steps.filter.outputs.changes }}
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+        run: |
+          all='["infra/config-server","services/observation-service","services/prediction-service","services/environment-alert-service","infra/api-gateway"]'
+          if [ "$FULL" = true ]; then
+            echo "all=true" >> "$GITHUB_OUTPUT"
+            echo "java=$all" >> "$GITHUB_OUTPUT"
+          else
+            echo "all=false" >> "$GITHUB_OUTPUT"
+            echo "java=$(echo "$all" | jq -c --argjson c "$CHANGES" '[.[] | select((split("/") | last) as $m | any($c[]; . == $m))]')" >> "$GITHUB_OUTPUT"
+          fi
+
   java:
     name: ${{ matrix.module }}
+    needs: changes
+    if: needs.changes.outputs.java != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        module:
-          - services/observation-service
-          - services/prediction-service
-          - services/environment-alert-service
-          - infra/api-gateway
-          - infra/config-server
+        module: ${{ fromJSON(needs.changes.outputs.java) }}
     defaults:
       run:
         working-directory: ${{ matrix.module }}
@@ -31,8 +100,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-          cache-dependency-path: ${{ matrix.module }}/pom.xml
+      # the wrapper's Maven distribution is cached too: a failed download of it broke a run
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/wrapper
+            ~/.m2/repository
+          key: m2-${{ matrix.module }}-${{ hashFiles(format('{0}/.mvn/wrapper/maven-wrapper.properties', matrix.module), format('{0}/pom.xml', matrix.module)) }}
+          restore-keys: m2-${{ matrix.module }}-
       - name: Build and test
         run: ./mvnw -B -ntp verify
       - name: Test reports
@@ -44,6 +119,8 @@ jobs:
           if-no-files-found: ignore
 
   ai-inference:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.ai-inference == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,6 +140,8 @@ jobs:
           ecosense/ai-inference:ci pytest -q
 
   frontend:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -77,3 +156,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  simulator:
+    needs: changes
+    if: needs.changes.outputs.all == 'true' || needs.changes.outputs.simulator == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/simulator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v

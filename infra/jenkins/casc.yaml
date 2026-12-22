@@ -1,0 +1,83 @@
+jenkins:
+  systemMessage: "EcoSense Smart: continuous deployment"
+  numExecutors: 2
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "${JENKINS_URL:-http://localhost:8090/}"
+  gitHubPluginConfig:
+    hookSecretConfigs:
+      - credentialsId: "github-webhook-secret"
+  lockableResourcesManager:
+    declaredResources:
+      - name: "testcontainers-1"
+        labels: "testcontainers"
+      - name: "testcontainers-2"
+        labels: "testcontainers"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "github"
+              description: "GitHub token (checkout, commit status, ghcr.io)"
+              username: "${GITHUB_USER}"
+              password: "${GITHUB_TOKEN}"
+          - string:
+              scope: GLOBAL
+              id: "github-webhook-secret"
+              description: "GitHub webhook shared secret"
+              secret: "${GITHUB_WEBHOOK_SECRET}"
+
+jobs:
+  - script: |
+      multibranchPipelineJob('ecosense-smart') {
+        displayName('ecosense-smart')
+        branchSources {
+          branchSource {
+            source {
+              github {
+                id('ecosense-smart-github')
+                credentialsId('github')
+                repoOwner('Mouadx07')
+                repository('ecosense-smart')
+                repositoryUrl('https://github.com/Mouadx07/ecosense-smart')
+                configuredByUrl(true)
+                traits {
+                  gitHubBranchDiscovery {
+                    strategyId(3)
+                  }
+                  githubSkipNotifications()
+                }
+              }
+            }
+          }
+        }
+        factory {
+          workflowBranchProjectFactory {
+            scriptPath('Jenkinsfile')
+          }
+        }
+        orphanedItemStrategy {
+          discardOldItems {
+            numToKeep(5)
+          }
+        }
+        triggers {
+          periodicFolderTrigger {
+            interval('1d')
+          }
+        }
+      }
