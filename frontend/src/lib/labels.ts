@@ -47,7 +47,8 @@ const ERROR_MESSAGES: Record<number, string> = {
   503: 'Prévision indisponible pour le moment',
 }
 
-export function errorMessage(status: number): string {
+export function errorMessage(status: number, path = ''): string {
+  if (status === 503 && path.startsWith('/api/alert')) return 'Alertes indisponibles pour le moment'
   return ERROR_MESSAGES[status] ?? 'Une erreur est survenue'
 }
 

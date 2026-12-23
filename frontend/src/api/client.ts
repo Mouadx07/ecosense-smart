@@ -7,8 +7,8 @@ export class ApiError extends Error {
   readonly status: number
   readonly body: ErrorResponse | null
 
-  constructor(status: number, body: ErrorResponse | null) {
-    super(errorMessage(status))
+  constructor(status: number, body: ErrorResponse | null, path: string) {
+    super(errorMessage(status, path))
     this.name = 'ApiError'
     this.status = status
     this.body = body
@@ -46,7 +46,7 @@ async function request<T>(method: string, path: string, options: { query?: Query
     } catch {
       error = null
     }
-    throw new ApiError(response.status, error)
+    throw new ApiError(response.status, error, path)
   }
   if (response.status === 204) return undefined as T
   const text = await response.text()

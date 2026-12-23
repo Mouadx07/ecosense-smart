@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../../api/client'
 import type {
@@ -12,6 +12,7 @@ import type {
   TrendResponse,
   VariableDto,
 } from '../../api/types'
+import { useOnConnect, type Connection } from '../../lib/reconnect'
 import { createBatcher, createKeyedDebounce, createKeyedThrottle } from '../../lib/throttle'
 import { useSse } from '../../lib/useSse'
 
@@ -256,15 +257,15 @@ export function useActivityFeed(): ActivityFeed {
 
   const { connected } = useSse<ActivityEvent>('/api/activity/stream', { event: 'activity', onMessage })
 
-  const connection = useRef({ previous: false, dropped: false })
   const { refetch } = recent
-  useEffect(() => {
-    const state = connection.current
-    if (state.previous && !connected) state.dropped = true
-    // after a drop, pick up what was missed; rows already shown stay until the answer arrives
-    if (connected && !state.previous && state.dropped) void refetch()
-    state.previous = connected
-  }, [connected, refetch])
+  // after a drop, pick up what was missed; rows already shown stay until the answer arrives
+  const onConnect = useCallback(
+    (connection: Connection) => {
+      if (connection === 'reconnected') void refetch()
+    },
+    [refetch],
+  )
+  useOnConnect(connected, onConnect)
 
   const events = useMemo(() => mergeEvents(live, recent.data ?? []), [live, recent.data])
   const liveIds = useMemo(() => new Set(live.map((e) => e.eventId)), [live])

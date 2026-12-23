@@ -4,7 +4,7 @@ import { apiUrl } from '../api/client'
 import { getValidToken, refreshToken } from '../auth/keycloak'
 
 const MIN_DELAY_MS = 1_000
-const MAX_DELAY_MS = 30_000
+const MAX_DELAY_MS = 5_000
 
 class StreamClosed extends Error {}
 class Unauthorized extends Error {}
