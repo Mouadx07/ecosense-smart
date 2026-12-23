@@ -31,7 +31,7 @@ import {
 } from '../carte/model'
 import { HOUR, useLatestObservations, useLatestPredictions, useModels, useSensors, useSeries, useVariables } from '../carte/useCarteData'
 import { ComparisonPanel } from './ComparisonPanel'
-import { productionRows, realError, testScores } from './comparison'
+import { productionRows, realError } from './comparison'
 import { ForecastTiles } from './ForecastTiles'
 import { OtherVariables, type OtherVariable } from './OtherVariables'
 import { useEvaluation, useLatestPrediction, useRunPrediction } from './usePrevisionsData'
@@ -123,8 +123,7 @@ export function PrevisionsPage() {
   const risky = typeof probability === 'number' && tau !== undefined && probability >= tau
   const decimals = valueDecimals(threshold ?? forecast[0]?.value)
 
-  const scores = useMemo(() => testScores(datasetModels), [datasetModels])
-  const production = evaluation && mainVariable ? productionRows(evaluation, scores.models.map((s) => s.model), mainVariable) : undefined
+  const production = evaluation && mainVariable ? productionRows(evaluation, available, mainVariable) : undefined
 
   const others: OtherVariable[] = (sensor?.variableCodes ?? [])
     .filter((code) => code !== mainVariable)
@@ -287,9 +286,7 @@ export function PrevisionsPage() {
       />
 
       <ComparisonPanel
-        scores={scores}
-        mainLabel={mainPhrase}
-        unit={unit}
+        dataset={dataset}
         production={production}
         productionAllowed={analyst}
         productionError={evaluationQuery.error?.message}

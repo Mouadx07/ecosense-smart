@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { ActivityEvent, ModelType, SensorDto } from '../../api/types'
 import { DATASET_LABELS, STATION_DISPLAY, project } from '../../config/stationDisplay'
+import { formatUnit } from '../../lib/format'
 import { useOpenAlerts } from '../../lib/useOpenAlerts'
 import { Button } from '../../ui'
 import { ActivityFeed } from './ActivityFeed'
@@ -56,7 +57,7 @@ export function CartePage() {
   const [modelOverride, setModelOverride] = useState<Record<string, ModelType>>({})
 
   const units = useMemo(() => new Map((variables ?? []).map((v) => [v.code, v.unit])), [variables])
-  const unitOf = useCallback((code: string) => units.get(code) ?? '', [units])
+  const unitOf = useCallback((code: string) => formatUnit(units.get(code)), [units])
 
   const stations = useMemo(
     () =>

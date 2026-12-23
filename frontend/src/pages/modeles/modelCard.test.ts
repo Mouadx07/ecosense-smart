@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AlertResponse, EvaluationResponse, ModelInfo, PredictionResponse } from '../../api/types'
 import { testScores } from '../previsions/comparison'
 import {
+  baselineSentence,
   bestBadge,
   coverageOf,
   latencySummary,
@@ -49,6 +50,50 @@ describe('verdictSentence', () => {
 
   it('has nothing to say without numbers', () => {
     expect(verdictSentence({ 1: null, 6: null, 24: null }, h(1, 1, 1))).toBeNull()
+  })
+})
+
+describe('baselineSentence', () => {
+  const references = (persistence: ReturnType<typeof h>, sameHour: ReturnType<typeof h>) => [
+    { key: 'persistence', label: 'Persistance', mae: persistence },
+    { key: 'same_hour_yesterday', label: 'Même heure la veille', mae: sameHour },
+  ]
+  const co = references(h(0.5147, 1.3817, 0.7855), h(0.7745, 0.7766, 0.7855))
+  const missing = { 1: null, 6: null, 24: null }
+
+  it('names the horizons where a baseline is at least as good as both models', () => {
+    expect(baselineSentence(co, h(0.4844, 0.784, 0.9188), h(0.5499, 0.9004, 0.8409))).toBe(
+      'Une référence simple fait aussi bien ou mieux que les deux modèles à +6 h et +24 h',
+    )
+  })
+
+  it('compares unrounded values and counts a tie for the baseline', () => {
+    const models = h(0.4844, 0.7764, 0.7855)
+    expect(baselineSentence(co, models, models)).toBe('Une référence simple fait aussi bien ou mieux que les deux modèles à +24 h')
+  })
+
+  it('says when both models beat every baseline', () => {
+    const temperature = references(h(0.6846, 3.0321, 2.5059), h(2.5104, 2.5105, 2.5059))
+    expect(baselineSentence(temperature, h(0.5649, 1.4929, 2.2879), h(0.4914, 1.4155, 2.2697))).toBe(
+      'Les deux modèles font mieux que les références simples à tous les horizons',
+    )
+  })
+
+  it('does not credit both models when only one beats the baselines', () => {
+    expect(baselineSentence(co, h(0.4844, 0.7, 0.7), h(0.5499, 0.7, 0.7))).toBe(
+      'Au moins un des deux modèles fait mieux que les références simples à tous les horizons',
+    )
+  })
+
+  it('leaves out the horizons with a missing value', () => {
+    expect(baselineSentence(co, { 1: 0.4, 6: null, 24: 0.7 }, h(0.4, 0.7, 0.7))).toBe(
+      'Les deux modèles font mieux que les références simples à +1 h et +24 h',
+    )
+    expect(baselineSentence(references(h(0.5, 1.3, 0.8), { 1: null, 6: 0.7, 24: 0.8 }), h(0.4, 0.6, 0.7), h(0.4, 0.6, 0.7))).toBe(
+      'Les deux modèles font mieux que les références simples à +6 h et +24 h',
+    )
+    expect(baselineSentence(co, missing, h(0.4, 0.7, 0.7))).toBeNull()
+    expect(baselineSentence([], h(0.4, 0.7, 0.7), h(0.4, 0.7, 0.7))).toBeNull()
   })
 })
 

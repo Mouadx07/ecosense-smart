@@ -134,7 +134,13 @@ export function ModelesPage() {
         <p className="modeles__empty">Aucun modèle chargé pour ce jeu de données.</p>
       ) : (
         <>
-          <VerdictPanel verdict={verdictValue} mainName={view.mainName} unit={view.unit} caption={view.scores.caption} />
+          <VerdictPanel
+            verdict={verdictValue}
+            references={view.scores.references}
+            mainName={view.mainName}
+            unit={view.unit}
+            caption={view.scores.caption}
+          />
           <ModelStrip scores={view.scores} models={view.models} mainName={view.mainName} unit={view.unit} />
           <TechSheet
             datasetPhrase={DATASET_PHRASES[dataset]}
@@ -157,7 +163,7 @@ export function ModelesPage() {
         <StatStrip cells={production} label="En production" />
       </section>
 
-      <Evidence />
+      {dataset === 'UCI_AIR_QUALITY' ? <Evidence /> : null}
     </div>
   )
 }

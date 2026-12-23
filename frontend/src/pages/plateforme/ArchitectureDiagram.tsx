@@ -13,11 +13,11 @@ interface Box {
 
 const BOXES: Box[] = [
   { name: 'api-gateway', left: 200, top: 128, width: 160, height: 64 },
-  { name: 'observation-service', left: 430, top: 40, width: 180, height: 64 },
-  { name: 'prediction-service', left: 430, top: 128, width: 180, height: 64 },
-  { name: 'environment-alert-service', left: 430, top: 218, width: 180, height: 64 },
-  { name: 'ai-inference', left: 680, top: 128, width: 170, height: 64 },
-  { name: 'kafka', left: 680, top: 230, width: 170, height: 58 },
+  { name: 'observation-service', left: 430, top: 40, width: 240, height: 64 },
+  { name: 'prediction-service', left: 430, top: 128, width: 240, height: 64 },
+  { name: 'environment-alert-service', left: 430, top: 218, width: 240, height: 64 },
+  { name: 'ai-inference', left: 740, top: 128, width: 180, height: 64 },
+  { name: 'kafka', left: 740, top: 230, width: 180, height: 64 },
 ]
 
 const SOCLE = ['keycloak', 'consul', 'config-server']
@@ -36,10 +36,10 @@ const EDGES: Edge[] = [
   { from: 'api-gateway', to: 'observation-service', d: 'M360,160 C395,160 395,72 430,72', traffic: { component: 'observation-service' } },
   { from: 'api-gateway', to: 'prediction-service', d: 'M360,160 L430,160', traffic: { component: 'prediction-service' } },
   { from: 'api-gateway', to: 'environment-alert-service', d: 'M360,160 C395,160 395,250 430,250', traffic: { component: 'environment-alert-service' } },
-  { from: 'prediction-service', to: 'ai-inference', d: 'M610,160 L680,160', traffic: { component: 'ai-inference' } },
-  { from: 'observation-service', to: 'kafka', d: 'M610,72 C650,72 640,262 680,262', traffic: { topic: 'observation.ingested' } },
-  { from: 'prediction-service', to: 'kafka', d: 'M610,168 C645,168 645,258 680,258', traffic: { topic: 'prediction.created' } },
-  { from: 'environment-alert-service', to: 'kafka', d: 'M610,250 L680,254', traffic: { topic: 'alert.raised' } },
+  { from: 'prediction-service', to: 'ai-inference', d: 'M670,160 L740,160', traffic: { component: 'ai-inference' } },
+  { from: 'observation-service', to: 'kafka', d: 'M670,72 C710,72 700,262 740,262', traffic: { topic: 'observation.ingested' } },
+  { from: 'prediction-service', to: 'kafka', d: 'M670,168 C705,168 705,258 740,258', traffic: { topic: 'prediction.created' } },
+  { from: 'environment-alert-service', to: 'kafka', d: 'M670,250 L740,254', traffic: { topic: 'alert.raised' } },
 ]
 
 interface ArchitectureDiagramProps {
@@ -62,7 +62,7 @@ export function ArchitectureDiagram({ components, topics }: ArchitectureDiagramP
   return (
     <div className="architecture">
       <div className="architecture__canvas">
-        <svg width="1080" height="310" viewBox="0 0 1080 310" aria-hidden="true" className="architecture__edges">
+        <svg width="1180" height="310" viewBox="0 0 1180 310" aria-hidden="true" className="architecture__edges">
           <g className="architecture__edge">
             {EDGES.map((edge) => (
               <path key={edge.d} d={edge.d} />

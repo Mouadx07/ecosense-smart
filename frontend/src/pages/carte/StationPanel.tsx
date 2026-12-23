@@ -6,7 +6,7 @@ import { MODEL_ORDER } from '../../config/models'
 import { formatDateHour, formatLatency, formatNumber, formatRelative } from '../../lib/format'
 import { modelTypeLabel } from '../../lib/labels'
 import { Panel, Segmented, useTechView } from '../../ui'
-import { forecastOf, formatProbability, formatValue, valueDecimals, type VariableRole } from './model'
+import { forecastLink, forecastOf, formatProbability, formatValue, valueDecimals, type VariableRole } from './model'
 import { PanelChart } from './PanelChart'
 import { HOUR, type ObservationRow, type SeriesPoint } from './useCarteData'
 import './StationPanel.css'
@@ -114,7 +114,7 @@ export function StationPanel(props: StationPanelProps) {
             {tau !== undefined ? <span className="risk-block__tick" style={{ left: `${tau * 100}%` }} /> : null}
           </div>
           <span className="risk-block__caption">
-            τ = {formatNumber(tau, 2)}
+            seuil de décision {formatNumber(tau, 2)}
             {props.earlyWarning ? ` · alerte anticipée levée à ${formatClock(props.earlyWarning.raisedAt)}` : null}
           </span>
         </div>
@@ -208,7 +208,7 @@ export function StationPanel(props: StationPanelProps) {
             ? `prévision ${prediction.id.slice(0, 8)} · ${formatLatency(prediction.latencyMs)}`
             : `Mis à jour ${formatRelative(props.updatedAt, props.now)}`}
         </span>
-        <Link to={`/previsions?sensor=${sensor.id}`} className="station-panel__more">
+        <Link to={forecastLink(sensor.code, props.model)} className="station-panel__more">
           Analyse complète →
         </Link>
       </div>

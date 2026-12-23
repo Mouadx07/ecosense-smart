@@ -1,6 +1,6 @@
 import type { AlertResponse, EvaluationResponse, ModelInfo, ModelType, PredictionResponse } from '../../api/types'
 import { formatNumber } from '../../lib/format'
-import { HORIZONS, MIN_EVALUATION_COUNT, testMetrics, type ByHorizon, type Horizon } from '../previsions/comparison'
+import { HORIZONS, MIN_EVALUATION_COUNT, testMetrics, type ByHorizon, type Horizon, type ReferenceScores } from '../previsions/comparison'
 
 type Json = Record<string, unknown>
 
@@ -61,6 +61,36 @@ export function verdictSentence(gru: ByHorizon, transformer: ByHorizon): string 
   return gruWins.length > transformerWins.length
     ? `Le GRU fait mieux à ${horizonList(gruWins)}, le Transformer à ${horizonList(transformerWins)}`
     : `Le Transformer fait mieux à ${horizonList(transformerWins)}, le GRU à ${horizonList(gruWins)}`
+}
+
+/**
+ * Where the simple baselines stand against GRU and Transformer. A baseline counts as ahead when it is at least
+ * as good as the better of the two; horizons with a missing value are left out.
+ */
+export function baselineSentence(references: ReferenceScores[], gru: ByHorizon, transformer: ByHorizon): string | null {
+  const baselineWins: Horizon[] = []
+  const compared: Horizon[] = []
+  let bothAhead = true
+  for (const h of HORIZONS) {
+    const g = gru[h]
+    const t = transformer[h]
+    const known = references.map((r) => r.mae[h]).filter((v): v is number => v !== null)
+    if (g === null || t === null || !known.length) continue
+    const lowest = Math.min(...known)
+    if (lowest <= Math.min(g, t)) {
+      baselineWins.push(h)
+      continue
+    }
+    if (known.length < references.length) continue
+    compared.push(h)
+    if (lowest <= Math.max(g, t)) bothAhead = false
+  }
+  if (baselineWins.length) return `Une référence simple fait aussi bien ou mieux que les deux modèles à ${horizonList(baselineWins)}`
+  if (!compared.length) return null
+  const where = compared.length === HORIZONS.length ? 'à tous les horizons' : `à ${horizonList(compared)}`
+  return bothAhead
+    ? `Les deux modèles font mieux que les références simples ${where}`
+    : `Au moins un des deux modèles fait mieux que les références simples ${where}`
 }
 
 export interface VerdictRow {

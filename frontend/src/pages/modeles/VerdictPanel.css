@@ -65,6 +65,19 @@
   color: var(--text);
 }
 
+.verdict__references tr:first-child > * {
+  border-top: 1px solid var(--border);
+}
+
+.verdict__table .verdict__references th {
+  color: var(--muted);
+}
+
+.verdict__table .verdict__references td {
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
 .verdict__sentence {
   margin: 0;
   font-size: 15px;

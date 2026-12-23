@@ -1,11 +1,13 @@
 package ma.emsi.ecosense.gateway.platform;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
 
@@ -17,10 +19,13 @@ import java.net.ServerSocket;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -106,6 +111,27 @@ class PlatformControllerTest {
 			.body("kafkaTopics[2].consumers", empty())
 			.body("resilience.aiInferenceBreaker", equalTo("OPEN"))
 			.body("resilience.duplicatesIgnored", equalTo(3));
+	}
+
+	@Test
+	void liveConnectionsAreLeftOutOfTheLatencyOnly() {
+		Pattern latencyExclusion = excludedUris("httpP95");
+		Pattern trafficExclusion = excludedUris("httpTraffic");
+
+		for (String stream : List.of("/api/alerts/stream", "/api/activity/stream")) {
+			assertThat(latencyExclusion.matcher(stream).matches(), is(true));
+			assertThat(trafficExclusion.matcher(stream).matches(), is(false));
+		}
+		for (String uri : List.of("/api/alerts", "/api/alerts/{id}", "UNKNOWN")) {
+			assertThat(latencyExclusion.matcher(uri).matches(), is(false));
+		}
+		assertThat(latencyExclusion.matcher("/actuator/health").matches(), is(true));
+	}
+
+	private static Pattern excludedUris(String query) {
+		Matcher selector = Pattern.compile("uri!~\"([^\"]+)\"").matcher(PlatformService.QUERIES.get(query));
+		assertThat(selector.find(), is(true));
+		return Pattern.compile(selector.group(1));
 	}
 
 	@Test

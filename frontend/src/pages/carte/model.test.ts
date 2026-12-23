@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ModelInfo, SensorDto } from '../../api/types'
-import { datasetOf, mainVariableOf, markerAriaLabel, markerState, variableRole } from './model'
+import { datasetOf, forecastLink, mainVariableOf, markerAriaLabel, markerState, variableRole } from './model'
 
 const airq: SensorDto = {
   id: 'a',
@@ -36,6 +36,17 @@ const jenaModel: ModelInfo = {
   variables: ['p (mbar)', 'T (degC)', 'rh (%)', 'VPmax (mbar)', 'wv (m/s)', 'rho (g/m**3)'],
   target: 'T (degC)',
 }
+
+describe('forecast link', () => {
+  it('opens the station on the displayed model', () => {
+    expect(forecastLink('JENA-01', 'TRANSFORMER_MT')).toBe('/previsions?capteur=JENA-01&modele=TRANSFORMER_MT')
+  })
+
+  it('leaves the model out when none is displayed', () => {
+    expect(forecastLink('AIRQ-01')).toBe('/previsions?capteur=AIRQ-01')
+    expect(forecastLink('AIRQ-01', undefined)).toBe('/previsions?capteur=AIRQ-01')
+  })
+})
 
 describe('main variable', () => {
   it('maps the model target to the sensor variable by position, whatever the names', () => {

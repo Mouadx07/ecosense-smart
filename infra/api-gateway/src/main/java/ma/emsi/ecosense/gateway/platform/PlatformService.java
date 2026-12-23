@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import ma.emsi.ecosense.gateway.LiveStreamObservationConvention;
 import ma.emsi.ecosense.gateway.platform.dto.ComponentStatus;
 import ma.emsi.ecosense.gateway.platform.dto.ComponentStatus.Kind;
 import ma.emsi.ecosense.gateway.platform.dto.ComponentStatus.Status;
@@ -59,9 +60,14 @@ public class PlatformService {
 
 	private static final String BUSINESS_HTTP = "{uri!~\"/actuator.*\"}";
 
+	// a live connection stays open for its whole lifetime and would read as a request of 30 s
+	private static final String ANSWERED_HTTP = "{uri!~\"/actuator.*|"
+			+ LiveStreamObservationConvention.ALERTS_STREAM + "|" + LiveStreamObservationConvention.ACTIVITY_STREAM
+			+ "\"}";
+
 	static final Map<String, String> QUERIES = Map.of(
 			HTTP_P95, "histogram_quantile(0.95, sum by (le, service) (rate(http_server_requests_seconds_bucket"
-					+ BUSINESS_HTTP + "[5m])))",
+					+ ANSWERED_HTTP + "[5m])))",
 			HTTP_TRAFFIC, "sum by (service) (increase(http_server_requests_seconds_count" + BUSINESS_HTTP + "[1m]))",
 			INFERENCE_P95, "histogram_quantile(0.95, sum by (le) (rate(ecosense_inference_latency_seconds_bucket[5m])))",
 			INFERENCE_TRAFFIC, "sum(increase(ecosense_inference_latency_seconds_count[1m]))",

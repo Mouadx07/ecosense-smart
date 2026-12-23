@@ -113,28 +113,6 @@ export function testScores(models: ModelInfo[]): TestScores {
   return { source: useSeedMean ? 'seed_mean' : 'served', caption, models: scores, references, best }
 }
 
-function niceStep(raw: number): number {
-  const magnitude = 10 ** Math.floor(Math.log10(raw))
-  const normalized = raw / magnitude
-  return (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 2.5 ? 2.5 : normalized <= 5 ? 5 : 10) * magnitude
-}
-
-/** Axis of the dot plot: every displayed MAE and reference, rounded out to a round step. */
-export function dotPlotScale(scores: TestScores): { domain: [number, number]; ticks: number[] } {
-  const values = [...scores.models.flatMap((s) => HORIZONS.map((h) => s.mae[h])), ...scores.references.flatMap((r) => HORIZONS.map((h) => r.mae[h]))].filter(
-    (v): v is number => v !== null,
-  )
-  if (!values.length) return { domain: [0, 1], ticks: [0, 0.5, 1] }
-  const low = Math.min(...values)
-  const high = Math.max(...values)
-  const step = niceStep(Math.max(high - low, 0.1) / 4)
-  const min = Math.floor(low / step) * step
-  const max = Math.ceil(high / step) * step
-  const ticks: number[] = []
-  for (let v = min; v <= max + step / 2; v += step) ticks.push(Number(v.toFixed(6)))
-  return { domain: [ticks[0], ticks[ticks.length - 1]], ticks }
-}
-
 export interface ProductionRow {
   model: ModelType
   mae: ByHorizon

@@ -34,7 +34,7 @@ export function Evidence() {
     <section className="evidence" aria-labelledby="evidence-title">
       <div className="evidence__head">
         <h2 id="evidence-title">Preuves</h2>
-        <span>figures du notebook, jeu de test</span>
+        <span>prévision du CO · figures du notebook, jeu de test</span>
       </div>
       <div className="evidence__grid">
         {FIGURES.map((figure) => (

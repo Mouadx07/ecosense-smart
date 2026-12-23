@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { SensorDto, VariableDto } from '../../api/types'
 import { DATA_TIME_ZONE } from '../../config/stationDisplay'
-import { formatDate, formatNumber, formatPercent, formatTime } from '../../lib/format'
+import { formatDate, formatNumber, formatPercent, formatTime, formatUnit } from '../../lib/format'
 import { PageHeader, Panel, Segmented, StatStrip, TechSwitch, useTechView, type SegmentedOption, type StatCell } from '../../ui'
 import { datasetOf, mainVariableOf, sensorOption } from '../carte/model'
 import { useModels, useSensors, useVariables } from '../carte/useCarteData'
@@ -157,7 +157,7 @@ export function CapteursPage() {
                 key={code}
                 code={code}
                 label={variable?.label ?? code}
-                unit={variable?.unit ?? ''}
+                unit={formatUnit(variable?.unit)}
                 latest={latestValid(slots.get(code))}
                 buckets={bucketsOf(code)}
                 validRatio={q && measurementsQuery.data ? q.valid / (q.expected || 1) : null}
@@ -174,7 +174,7 @@ export function CapteursPage() {
       {selected ? (
         <TrendDetail
           label={selectedVariable?.label ?? selected}
-          unit={selectedVariable?.unit ?? ''}
+          unit={formatUnit(selectedVariable?.unit)}
           spec={spec}
           buckets={bucketsOf(selected)}
           main={selected === mainVariable}
@@ -187,7 +187,7 @@ export function CapteursPage() {
           key={`${sensor?.id}-${selected}-${period}`}
           label={selectedVariable?.label ?? selected}
           code={selected}
-          unit={selectedVariable?.unit ?? ''}
+          unit={formatUnit(selectedVariable?.unit)}
           missingCode={selectedVariable?.missingCode}
           rows={selectedRows}
           technical={technical}

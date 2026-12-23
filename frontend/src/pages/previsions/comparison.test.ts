@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { EvaluationResponse, ModelInfo } from '../../api/types'
-import { dotPlotScale, productionRows, testScores } from './comparison'
+import { productionRows, testScores } from './comparison'
 
 function model(modelType: string, metrics: Record<string, unknown>, windowSize = 48): ModelInfo {
   return {
@@ -62,13 +62,6 @@ describe('test scores', () => {
       model('TRANSFORMER_MT', served([0.4, 0.5, 0.6])),
     ])
     expect(scores.best).toEqual({ 1: 'GRU', 6: 'GRU', 24: 'TRANSFORMER' })
-  })
-
-  it('scales the dot plot around every value', () => {
-    const scores = testScores([model('GRU', { ...served([0.482, 0.777, 0.96]), references })])
-    const { domain, ticks } = dotPlotScale(scores)
-    expect(domain).toEqual([0.25, 1.5])
-    expect(ticks).toEqual([0.25, 0.5, 0.75, 1, 1.25, 1.5])
   })
 })
 

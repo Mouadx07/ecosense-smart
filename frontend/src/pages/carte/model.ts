@@ -16,6 +16,13 @@ export function sensorOption(sensor: SensorDto): string {
   return phrase ? `${sensor.code} · ${phrase}` : `${sensor.code} · ${sensor.name}`
 }
 
+/** Address of the Prévisions page for a station, on the model shown on the map when there is one. */
+export function forecastLink(stationCode: string, model?: ModelType): string {
+  const query = new URLSearchParams({ capteur: stationCode })
+  if (model) query.set('modele', model)
+  return `/previsions?${query}`
+}
+
 export function findModel(models: ModelInfo[] | undefined, dataset: string | undefined, modelType: string | undefined) {
   if (!models || !dataset || !modelType) return undefined
   return models.find((m) => m.dataset.toUpperCase() === dataset && m.modelType.toUpperCase() === modelType)

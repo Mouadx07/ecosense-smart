@@ -17,7 +17,7 @@ microservices ».
 | `ai-inference` | Service des 6 modèles de prévision | Python, FastAPI, TensorFlow | 8000 (interne) |
 | `api-gateway` | Point d'entrée unique, contrôle des jetons JWT | Spring Cloud Gateway | 8080 |
 | `config-server` | Configuration centralisée (dépôt Git) | Spring Cloud Config | 8888 |
-| `frontend` | Interface web (7 pages) | React, TypeScript, Vite | 5173 |
+| `frontend` | Interface web (8 pages) | React, TypeScript, Vite | 5173 |
 
 Infrastructure : Consul (découverte de services), Keycloak (OAuth2 / OpenID Connect), Apache Kafka
 (événements `observation.ingested`, `prediction.created`, `alert.raised`), Prometheus, Grafana et Zipkin.

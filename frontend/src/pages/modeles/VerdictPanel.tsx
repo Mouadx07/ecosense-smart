@@ -1,24 +1,27 @@
 import { MODELS } from '../../config/models'
 import { formatNumber } from '../../lib/format'
 import { Panel } from '../../ui'
-import { HORIZONS, formatScore } from '../previsions/comparison'
-import type { Verdict } from './modelCard'
+import { HORIZONS, formatScore, type ReferenceScores } from '../previsions/comparison'
+import { baselineSentence, type Verdict } from './modelCard'
 import './VerdictPanel.css'
 
 interface VerdictPanelProps {
   verdict: Verdict | null
+  references: ReferenceScores[]
   mainName: string
   unit: string
   /** Where the Transformer's numbers come from (« moyenne de 3 graines (42, 123, 456) »). */
   caption: string
 }
 
-export function VerdictPanel({ verdict, mainName, unit, caption }: VerdictPanelProps) {
+export function VerdictPanel({ verdict, references, mainName, unit, caption }: VerdictPanelProps) {
   const lowest = (h: (typeof HORIZONS)[number]) => {
     if (!verdict) return null
     const values = verdict.rows.map((r) => r.mae[h]).filter((v): v is number => v !== null)
     return values.length === 2 && values[0] !== values[1] ? Math.min(...values) : null
   }
+
+  const baselines = verdict ? baselineSentence(references, verdict.rows[0].mae, verdict.rows[1].mae) : null
 
   return (
     <Panel className="verdict" aria-labelledby="verdict-title">
@@ -60,8 +63,21 @@ export function VerdictPanel({ verdict, mainName, unit, caption }: VerdictPanelP
                 </tr>
               ))}
             </tbody>
+            {references.length ? (
+              <tbody className="verdict__references">
+                {references.map((reference) => (
+                  <tr key={reference.key}>
+                    <th scope="row">{reference.label}</th>
+                    {HORIZONS.map((h) => (
+                      <td key={h}>{formatScore(reference.mae[h])}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ) : null}
           </table>
           {verdict.sentence ? <p className="verdict__sentence">{verdict.sentence}.</p> : null}
+          {baselines ? <p className="verdict__sentence">{baselines}.</p> : null}
           {verdict.kind === 'same-window' && verdict.tuned ? (
             <p className="verdict__note">
               Fenêtre optimisée par modèle : GRU {verdict.tuned.window} h → {formatScore(verdict.tuned.mae6)} à +6 h
