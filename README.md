@@ -26,6 +26,7 @@ pressure, humidity and other variables). A simulator replays them as if they cam
 - [Technical stack](#technical-stack)
 - [Getting started](#getting-started)
 - [Usage](#usage)
+- [Demo video](#demo-video)
 - [Screenshots](#screenshots)
 - [API documentation](#api-documentation)
 - [Forecasting models](#forecasting-models)
@@ -176,6 +177,10 @@ docker compose start ai-inference
 
 The simulator has other scenarios and options: see [`tools/simulator/README.md`](tools/simulator/README.md).
 
+## Demo video
+
+The replay of a real CO peak, its early warning, the forecasts, and the recovery after an outage of the alert service.
+
 ## Screenshots
 
 The interface is in French.
@@ -311,8 +316,8 @@ Bugs and questions are welcome in the [issues](https://github.com/Mouadx07/ecose
 ## Authors and contact
 
 - Mouad HANDAJI ([@Mouadx07](https://github.com/Mouadx07)), mouad.handaji@emsi-edu.ma
-- Mohammed Amine NABIL
-- Zakaria LAALYEJ
+- Mohammed Amine NABIL ([@Mamine197](https://github.com/Mamine197))
+- Zakaria LAALYEJ ([@Zakaria-Laalyej](https://github.com/Zakaria-Laalyej))
 
 École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech, Morocco.
 
