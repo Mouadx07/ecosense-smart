@@ -251,7 +251,7 @@
             }
           ],
           "color": {
-            "mode": "thresholds"
+            "mode": "palette-classic"
           },
           "thresholds": {
             "mode": "absolute",
@@ -259,6 +259,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
               }
             ]
           }
@@ -266,7 +274,7 @@
         "overrides": []
       },
       "options": {
-        "showValue": "never",
+        "showValue": "auto",
         "mergeValues": true
       }
     },
