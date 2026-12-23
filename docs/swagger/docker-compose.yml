@@ -1,0 +1,19 @@
+# Swagger UI for the OpenAPI contracts of api/ (read only):
+#   docker compose -f docs/swagger/docker-compose.yml up -d   ->  http://localhost:8088
+name: ecosense-swagger
+
+services:
+  swagger-ui:
+    image: swaggerapi/swagger-ui:v5.17.14
+    ports:
+      - "127.0.0.1:8088:8080"
+    volumes:
+      - ../../api:/usr/share/nginx/html/contracts:ro
+    environment:
+      URLS: >-
+        [{"url": "contracts/observation-service.openapi.yaml", "name": "observation-service"},
+         {"url": "contracts/prediction-service.openapi.yaml", "name": "prediction-service"},
+         {"url": "contracts/environment-alert-service.openapi.yaml", "name": "environment-alert-service"},
+         {"url": "contracts/api-gateway.openapi.yaml", "name": "api-gateway"},
+         {"url": "contracts/ai-inference.openapi.yaml", "name": "ai-inference (internal)"}]
+      SUPPORTED_SUBMIT_METHODS: "[]"
