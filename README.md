@@ -181,6 +181,10 @@ The simulator has other scenarios and options: see [`tools/simulator/README.md`]
 
 The replay of a real CO peak, its early warning, the forecasts, and the recovery after an outage of the alert service.
 
+
+https://github.com/user-attachments/assets/79e3c232-2046-4122-a97f-79271f2d48b7
+
+
 ## Screenshots
 
 The interface is in French.
