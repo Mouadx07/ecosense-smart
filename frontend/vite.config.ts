@@ -19,7 +19,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text-summary', 'lcov'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/api/generated/**', 'src/**/*.test.{ts,tsx}', 'src/**/*.d.ts'],
+      exclude: ['src/api/generated/**', 'src/test/**', 'src/**/*.test.{ts,tsx}', 'src/**/*.d.ts'],
     },
   },
 })
