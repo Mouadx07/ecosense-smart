@@ -320,7 +320,7 @@ Bugs and questions are welcome in the [issues](https://github.com/Mouadx07/ecose
 ## Authors and contact
 
 - Mouad HANDAJI ([@Mouadx07](https://github.com/Mouadx07)), mouad.handaji@emsi-edu.ma
-- Mohammed Amine NABIL ([@Mamine197](https://github.com/Mamine197))
+- Mohammed Amine NABIL ([@Mamine197](https://github.com/Mamine197)),mohamedamine.nabil@emsi-edu.ma
 - Zakaria LAALYEJ ([@Zakaria-Laalyej](https://github.com/Zakaria-Laalyej)),Zakaria.Laalyej@emsi-edu.ma
 
 École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech, Morocco.
